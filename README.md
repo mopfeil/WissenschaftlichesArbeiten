@@ -40,8 +40,8 @@ der Woche vorwegnimmt.
   - Sammeldateien: [alle Teil A](pdf/WuZ_WissArbeiten_Uebungsblaetter_A.pdf),
     [alle Teil B](pdf/WuZ_WissArbeiten_Uebungsblaetter_B.pdf),
     [alle Zusammenfassungen](pdf/WuZ_WissArbeiten_Zusammenfassungen.pdf)
-- Englische Übungsblätter (Worksheets A/B) für LE 1–8, Worksheet C für LE 4 (SIFT-Quellen)
-  und LE 6 (Abfüllanlage, Bayes-Mittelwert, Schlüssel, Quellen), dazu die beiden
+- Englische Übungsblätter (Worksheets A/B) für LE 1–8, Worksheet C für LE 4 (SIFT-Quellen),
+  LE 6 (Abfüllanlage, Bayes-Mittelwert, Schlüssel, Quellen) und LE 8 (Bias-Rechner), dazu die beiden
   LE-6-Handouts auf Englisch (`LE06_Handout.pdf`):
   [pdf/Worksheets_EN/](pdf/Worksheets_EN/), Quelltext in `handouts/en/`
 
@@ -63,8 +63,9 @@ Zu LE 6 gibt es Live-Material in [material/LE06/](material/LE06/):
   `$(PPTXPY) tools/le06_live_folien.py`, `python3 tools/le06_live_notebook.py`
 
 Zu LE 8 gibt es den **Bias-Rechner** [material/LE08/bias_rechner.html](material/LE08/bias_rechner.html):
-eine einzelne HTML-Datei, läuft offline in jedem Browser. Sie rechnet die sieben Schritte von
-Übungsblatt Teil C mit (Bauchgefühl, Basisrate, Belege mit Bayes-Faktoren, Lücke, Gegenprobe,
+eine einzelne HTML-Datei, läuft offline in jedem Browser, auf Deutsch und Englisch (Umschalter oben,
+oder `#en` an die Adresse hängen). Sie rechnet die sieben Schritte von
+Übungsblatt Teil C bzw. Worksheet C mit (Bauchgefühl, Basisrate, Belege mit Bayes-Faktoren, Lücke, Gegenprobe,
 Faktor bis 50 %) und enthält die beiden Beispiele des Blatts. Eingaben bleiben im Browser.
 
 | LE | Thema                              | Staunmoment                        | Kernbegriff                 |

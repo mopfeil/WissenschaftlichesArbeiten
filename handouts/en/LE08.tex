@@ -1,5 +1,5 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Englische Fassung des Uebungsblatts zu Lehreinheit 8 (Teil A und B).
+% Englische Fassung des Uebungsblatts zu Lehreinheit 8 (Teil A, B und C).
 % Vorlage: handouts/LE08.tex. Nur in handouts.tex mit \def\wuzsprache{en}.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \begin{uebungsblatt}{Cognitive Biases}
@@ -101,3 +101,235 @@ a second coder, a stopping criterion fixed in advance), not a good
 intention.
 \end{lehrhinweis}
 \end{uebungsblattb}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Worksheet C: the bias calculator (English version of Teil C in
+% handouts/LE08.tex; same numbers, decimal points instead of commas).
+% Browser version: material/LE08/bias_rechner.html (switch to EN).
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\providecommand{\luecke}[1][28mm]{\rule[-0.6mm]{#1}{0.3pt}}
+\providecommand{\beispielkopf}[1]{\par\medskip\noindent{\bfseries\color{rwucyandark}#1}\par\smallskip}
+\providecommand{\lz}{\par\vspace{2.5mm}\noindent}% new line with blanks
+\begin{uebungsblattc}{The Bias Calculator}
+\setcounter{wuzaufgabe}{4}%
+\noindent{\small \wuzpersonname: \rule{55mm}{0.3pt}\hfill \wuzdatumname: \rule{30mm}{0.3pt}}\par\medskip
+\noindent A bias does not go away when you know about it. But you can make
+it visible: write down your gut feeling and, next to it, calculate with
+Bayes in odds form from Unit~6. The gap between the two shows how strong
+the bias is, and the calculation shows where it comes from. The numbers
+are estimates. That is intended: estimates that are written down can be
+compared, checked and corrected. A browser version that does every step
+with you is \texttt{bias\_rechner.html} (from your lecturer; switch the
+language to EN; works offline).
+
+\begin{center}
+\fbox{\parbox{0.95\textwidth}{\small
+\textbf{The bias calculator in seven steps}
+\begin{enumerate}\itemsep 1pt
+  \item \textbf{Belief.} Write down $H$ (\enquote{I believe that \ldots})
+    and its opposite, \enquote{not $H$}.
+  \item \textbf{Gut feeling.} Write down how sure you are, in percent,
+    \emph{before} you calculate. Do not change it afterwards.
+  \item \textbf{Base rate (outside view).} Choose comparable cases
+    (reference class). Out of 100 such cases, $H$ is true in $a$ and false
+    in $b=100-a$. Prior odds $=a:b$ (you may reduce: $10:90=1:9$).
+  \item \textbf{Evidence.} Two numbers per piece of evidence: \enquote{If
+    $H$ is true, I would see this in $x$ out of 10 cases. If $H$ is false,
+    in $y$ out of 10 cases.} Factor $F=x\mathbin{/}y$. Rules: never enter 0
+    (at least 0.5); at least one piece of evidence \emph{against} $H$
+    (factor below 1); only independent evidence; copies of the same
+    evidence get $F=1$.
+  \item \textbf{Calculate.} Total factor $G=F_1\times F_2\times\ldots$;
+    posterior odds $=a\cdot G:b$; probability
+    $P=a G\mathbin{/}(a G+b)\times100\,\%$.
+  \item \textbf{Measure the bias.} Gap $=$ gut feeling $-P$ (in
+    percentage points). Cross-check: the same calculation with half and
+    with double the prior odds ($\tfrac a2:b$ and $2a:b$).
+  \item \textbf{Reduce it.} Factor to 50\,\% $=b\mathbin{/}(a G)$. Which
+    piece of evidence would be that strong, and with which
+    \emph{procedure} can you obtain it?
+\end{enumerate}
+\textbf{Rules of thumb} if $x$ and $y$ are hard to estimate: $\times10$
+strong, $\times3$ clear, $\times1$ no evidence, $\times\tfrac13$ clear,
+$\times\tfrac1{10}$ strong evidence against.}}
+\end{center}
+
+\beispielkopf{Example 1 (worked): \enquote{My flatmate is annoyed with me}}
+\textit{The example is made up.}
+\begin{enumerate}\itemsep 1pt
+  \item $H$: My flatmate is annoyed with me today. Not $H$: She is not
+    (tired, busy, in a bad mood for another reason).
+  \item Gut feeling: \textbf{80\,\%}.
+  \item Reference class: ordinary days in our flat. On about 10 out of
+    100 days she is annoyed with me: $a=10$, $b=90$, prior odds
+    $10:90=1:9$.
+  \item Evidence:
+\end{enumerate}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{0.43\textwidth}cccc@{}}
+\toprule
+\textbf{Evidence} & \textbf{$x$ of 10} & \textbf{$y$ of 10} & \textbf{$F=x/y$} & \textbf{odds after} \\
+\midrule
+answers my message with just \enquote{ok} & 6 & 3 & 2 & $1\cdot2:9=2:9$ \\
+has closed her door (she almost always does) & 9 & 9 & 1 & $2:9$ \\
+says little at breakfast & 6 & 4 & 1.5 & $3:9$ \\
+brings me a coffee unasked (counter-evidence) & 1 & 4 & 0.25 & $0.75:9$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}\setcounter{enumi}{4}\itemsep 1pt
+  \item $G=2\times1\times1.5\times0.25=0.75$. Posterior odds
+    $1\cdot0.75:9=0.75:9$. $P=0.75\mathbin{/}(0.75+9)=0.75\mathbin{/}9.75
+    =0.077$, i.e.\ \textbf{8\,\%}.
+  \item Gap: $80-8=72$ percentage points. Where from? If you calculate
+    like the gut feeling, with odds $1:1$, the door counted as evidence and
+    without the coffee, you get $1\cdot2\cdot1\cdot1.5=3:1$, i.e.\ 75\,\%.
+    The bias has three parts: base rate ignored, a piece of evidence with
+    factor~1 counted as confirmation, the counter-evidence overlooked.
+    Cross-check: half the prior odds, $0.5:9$, gives $0.375:9$, i.e.\
+    4\,\%; double, $2:9$, gives $1.5:9$, i.e.\ 14\,\%. The gut feeling is
+    far outside.
+  \item Factor to 50\,\% $=9\mathbin{/}0.75=12$. Only a direct statement
+    is that strong. Procedure: ask instead of reading signs. If she answers
+    \enquote{No, everything's fine} (if annoyed: 3 out of 10, if not: 9
+    out of 10, $F=\tfrac13$), the odds drop to $0.25:9$, i.e.\ 3\,\%.
+\end{enumerate}
+
+\beispielkopf{Example 2 (worked): \enquote{Baroque music boosts concentration}}
+The fictitious report from Worksheet~A, Task~1: of twelve measures of
+concentration, one is significant, and only that one is reported.
+\begin{enumerate}\itemsep 1pt
+  \item $H$: The effect is real. Not $H$: There is no effect; the finding
+    is chance.
+  \item Gut feeling: \enquote{$p<0.05$, so 95\,\% certain}:
+    \textbf{95\,\%} (the misreading of the p-value from Unit~6).
+  \item Reference class: surprising effects from small studies. About 10
+    out of 100 hold up: prior odds $1:9$.
+  \item Evidence: \enquote{one of twelve measures significant}. If $H$ is
+    true, with twelve measures at least one becomes significant in about
+    80\,\% of cases (assumption). If $H$ is false, in
+    $1-0.95^{12}=1-0.54=46\,\%$ of cases. $F=0.80\mathbin{/}0.46\approx1.74$.
+    The eleven unreported measures are the counter-evidence: they are
+    hidden in the 46\,\%. For comparison: with a single measure fixed in
+    advance (power 0.35, $\alpha=0.05$), $F=0.35\mathbin{/}0.05=7$.
+  \item $G=1.74$; posterior odds $1.74:9$; $P=1.74\mathbin{/}10.74=0.16$,
+    i.e.\ \textbf{16\,\%}. With a measure fixed in advance: $7:9$, i.e.\
+    44\,\%.
+  \item Gap: $95-16=79$ percentage points. Where from? The p-value was
+    read as the probability of $H$, the base rate was ignored, and the
+    evidence feels stronger than it is after twelve attempts.
+    Cross-check: $0.87:9$ gives 9\,\%, $3.48:9$ gives 28\,\%.
+  \item Factor to 50\,\% $=9\mathbin{/}1.74\approx5.2$. A preregistered
+    replication with one measure and power 0.80 provides this: significant
+    $F=0.80\mathbin{/}0.05=16$, odds $27.8:9$, i.e.\ 76\,\%; not
+    significant $F=0.20\mathbin{/}0.95=0.21$, odds $0.37:9$, i.e.\ 4\,\%.
+    Procedure: preregistration, blind marking, fixed sample size.
+\end{enumerate}
+
+\clearpage
+\aufgabe{My own bias: the bias calculator as a gap-fill}[homework, step~8 with a second person]
+Choose a belief you feel fairly sure about and whose truth matters to
+you. Examples: \enquote{My research question will confirm my
+hypothesis}, \enquote{The exam will go badly}, \enquote{Person X thinks
+little of me}, \enquote{This study method works for me}. Fill in the
+blanks in order. Calculate with decimals and round only the final result
+to whole percent.
+
+\medskip\textbf{Step 1 -- Belief.}
+\lz I believe that \luecke[138mm]
+\lz \luecke[160mm]\quad($H$).
+\lz The opposite would be: \luecke[118mm]\quad(not $H$).
+
+\medskip\textbf{Step 2 -- Gut feeling} (before calculating; do not change it afterwards).
+\lz I am \luecke[15mm]\,\% sure that $H$ is true.
+
+\medskip\textbf{Step 3 -- Base rate.}
+\lz Comparable cases (reference class) are: \luecke[105mm]
+\lz Out of 100 such cases, $H$ is true in about $a=$\,\luecke[12mm] and
+false in $b=100-a=$\,\luecke[12mm].
+\lz Prior odds $a:b=$\,\luecke[14mm]$\,:\,$\luecke[14mm].
+
+\medskip\textbf{Step 4 -- Evidence.} At least three, at least one of them
+against $H$. For each piece of evidence: if $H$ is true, I would see it in
+$x$ out of 10 cases; if $H$ is false, in $y$ out of 10 cases.
+$F=x\mathbin{/}y$. The last column multiplies the left part of the odds by
+$F$; the right part $b$ stays.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{2.1}
+\begin{tabular}{|p{0.38\textwidth}|p{0.07\textwidth}|p{0.07\textwidth}|p{0.09\textwidth}|p{0.2\textwidth}|}
+\hline
+\textbf{Evidence} & \textbf{$x$} & \textbf{$y$} & \textbf{$F$} & \textbf{odds after} \\
+\hline
+Start: prior odds & & & & \hfill$:$\hfill\null \\ \hline
+1 & & & & \hfill$:$\hfill\null \\ \hline
+2 & & & & \hfill$:$\hfill\null \\ \hline
+3 & & & & \hfill$:$\hfill\null \\ \hline
+4 & & & & \hfill$:$\hfill\null \\ \hline
+\end{tabular}
+\end{center}
+Mark evidence with $F$ between 0.8 and 1.25: it feels like evidence but
+says almost nothing. Copies of the same evidence (same source, same
+conversation) get $F=1$.
+
+\newpage\textbf{Step 5 -- Calculate.}
+\lz Total factor $G=F_1\times F_2\times F_3\times F_4=$\,\luecke[25mm]
+\lz Posterior odds $a\cdot G:b=$\,\luecke[18mm]$\,:\,$\luecke[18mm]
+\lz $P=a G\mathbin{/}(a G+b)=$\,\luecke[18mm]$\,\mathbin{/}\,$\luecke[18mm]$\,=$\,\luecke[18mm],
+\quad so $P=$\,\luecke[14mm]\,\%.
+
+\medskip\textbf{Step 6 -- Measure the bias.}
+\lz Gap $=$ gut feeling $-\,P=$ \luecke[14mm]$\,-\,$\luecke[14mm]$\,=$\,\luecke[14mm] percentage points.
+\lz Gut calculation (prior odds $1:1$, only evidence with $F>1$):
+\lz $G_{\text{gut}}=$\,\luecke[18mm],\quad
+$P_{\text{gut}}=G_{\text{gut}}\mathbin{/}(G_{\text{gut}}+1)=$\,\luecke[14mm]\,\%.
+\lz Cross-check: with $\tfrac a2:b$, $P=$\,\luecke[14mm]\,\%; with
+$2a:b$, $P=$\,\luecke[14mm]\,\%.
+\lz My gut feeling lies
+$\square$~inside\enspace$\square$~outside this range.
+\lz My bias comes mainly from (tick):
+\lz $\square$~ignoring the base rate \qquad
+$\square$~counting evidence with $F\approx1$ \qquad
+$\square$~overlooking counter-evidence
+\lz $\square$~counting evidence twice \qquad
+$\square$~gut feeling was \emph{below} the calculation, because \luecke[40mm]
+
+\medskip\textbf{Step 7 -- Reduce it.}
+\lz Factor to 50\,\% $=b\mathbin{/}(a G)=$
+\luecke[14mm]$\,\mathbin{/}\,$\luecke[14mm]$\,=$\,\luecke[18mm]
+\lz {\small(If $P$ is above 50\,\%, the factor is below 1: it describes the
+counter-evidence that would bring you down to 50\,\%.)}
+\lz A piece of evidence that would be this strong: \luecke[95mm]
+\lz I will obtain it with this \emph{procedure} (an action, not an intention):
+\lz \luecke[135mm]\quad by \luecke[22mm]
+
+\medskip\textbf{Step 8 -- Second opinion (decision hygiene).} Give a
+second person only your evidence from step~4, not your numbers. They
+enter $x$ and $y$ independently.
+\lz Their factors: \luecke[60mm];\quad their result $P=$\,\luecke[14mm]\,\%.
+\lz For which piece of evidence are you furthest apart, and why?
+\schreiblinien{2}
+
+\begin{lehrhinweis}[Expected answers, Worksheet C]
+\textbf{Task~5.} Open; completeness and the calculation are checked.
+(1)~$H$ is testable, and the opposite is a real alternative. (2)~The gut
+feeling comes before the calculation; values corrected afterwards are
+hindsight bias. (3)~The reference class is named; the most common
+weakness is a base rate that already contains the gut feeling. Ask: how
+often is this true for \emph{others} in the same situation? (4)~Both
+numbers for every piece of evidence; at least one factor below~1;
+factor-1 evidence marked. Typical mistakes: $y=0$, several pieces of
+evidence from the same source. (5)~Only the left part of the odds is
+multiplied; $P=aG/(aG+b)$, not $aG/b$. (6)~A gut calculation close to
+the gut feeling is normal and a good result. A gut feeling \emph{below}
+the calculation (e.g.\ exam anxiety) is also a bias (pessimism,
+catastrophising). (7)~A \emph{procedure} is required: ask, test, measure,
+write a mock exam under exam conditions, preregister. (8)~Differences
+between two people are noise; they show which estimate is least robust.
+For very personal topics it is enough to hand in the calculation and keep
+the content of $H$ private.
+\end{lehrhinweis}
+\end{uebungsblattc}

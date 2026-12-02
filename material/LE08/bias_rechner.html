@@ -2,368 +2,469 @@
 <html lang="de">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="claude:viewport-fit-sides" content="cover">
 <title>Bias-Rechner</title>
 <!--
-  Bias-Rechner zu LE 8 (Kognitive Verzerrungen), Wissenschaftliches Arbeiten (WuZ).
-  Bayes in Chancenform aus LE 6, angewandt auf ein eigenes Urteil.
-  Die sieben Schritte entsprechen Übungsblatt LE 8, Teil C.
-  Eine Datei, keine externen Abhängigkeiten, läuft offline in jedem Browser.
-  Eingaben bleiben nur im eigenen Browser (localStorage), nichts wird gesendet.
+  Bias-Rechner / Bias Calculator zu LE 8 (Kognitive Verzerrungen),
+  Wissenschaftliches Arbeiten (WuZ). Bayes in Chancenform aus LE 6, angewandt
+  auf ein eigenes Urteil. Die sieben Schritte entsprechen Übungsblatt LE 8,
+  Teil C (deutsch) bzw. Worksheet C (englisch); Sprache oben rechts umschalten
+  oder #en an die Adresse hängen. Eine Datei, keine externen Abhängigkeiten,
+  läuft offline. Eingaben bleiben im eigenen Browser (localStorage).
 -->
 <style>
-:root {
-  --violet: #6638b6; --violet-light: #9b7dd4; --cyan: #00a9ce; --cyan-dark: #00799a;
-  --bg: #faf9fc; --card: #ffffff; --ink: #1d1a24; --muted: #6b6676; --line: #dcd6e6;
-  --good: #1f8a4c; --warn: #b45309; --bad: #b42318; --soft: #f1ecfa; --soft2: #e6f6fa;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #15131a; --card: #1e1b25; --ink: #ece9f2; --muted: #a59fb2; --line: #393444;
-    --violet: #a283e0; --violet-light: #b9a1ea; --cyan: #3cc6e6; --cyan-dark: #63d3ec;
-    --good: #4cc483; --warn: #f0a24a; --bad: #f2786d; --soft: #2a2336; --soft2: #1b2d33;
-  }
-}
-* { box-sizing: border-box; }
-body { margin: 0; background: var(--bg); color: var(--ink);
+/* VOICE everyday: a study tool for students, calm and exact
+   IDEA the printed worksheet C, stepped through and calculated live
+   PICTURE the 0-100 % scale with gut feeling, calculation and cross-check band
+   COLOUR RWU violet leads, cyan supports, amber marks the gut feeling
+   TYPE Barlow Semi Condensed (RWU house face) with system fallback
+   LAYOUT one column of numbered step cards; result figures large in step 5 */
+:root { color-scheme: light dark;
+  --violet: light-dark(#6638b6, #a283e0); --cyan: light-dark(#00a9ce, #3cc6e6); --cyan-dark: light-dark(#00799a, #63d3ec);
+  --bg: light-dark(#faf9fc, #15131a); --card: light-dark(#ffffff, #1e1b25); --ink: light-dark(#1d1a24, #ece9f2);
+  --muted: light-dark(#625d6e, #a59fb2); --line: light-dark(#dcd6e6, #393444); --warn: light-dark(#a8510a, #f0a24a);
+  --soft: light-dark(#f1ecfa, #2a2336); --soft2: light-dark(#e6f6fa, #1b2d33); --nullbg: light-dark(#fff3e0, #3a2a14);
+  --head: light-dark(#6638b6, #3b2470); }
+:root[data-theme=light] { color-scheme: light; }
+:root[data-theme=dark] { color-scheme: dark; }
+* { box-sizing: border-box; min-width: 0; }
+body { margin: 0; background: var(--bg); color: var(--ink); overflow-x: clip;
   font: 16px/1.5 "Barlow Semi Condensed", "Segoe UI", system-ui, -apple-system, sans-serif; }
-header { background: var(--violet); color: #fff; padding: 18px 16px 14px; }
-header .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
-header h1 { margin: 0; font-size: 1.7rem; letter-spacing: .01em; }
-header p { margin: 0; opacity: .9; font-size: .95rem; }
+.pad { padding-left: max(5vw, 16px, env(safe-area-inset-left, 0px)); padding-right: max(5vw, 16px, env(safe-area-inset-right, 0px)); }
 .wrap { max-width: 960px; margin: 0 auto; }
-main { padding: 16px; }
+header { background: var(--head); color: #fff; margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: calc(env(safe-area-inset-top, 0px) + 20px); padding-bottom: 16px; }
+header .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
+header h1 { margin: 0; font-size: 2rem; line-height: 1.05; letter-spacing: -.01em; }
+header p { margin: 0; opacity: .92; flex: 1 1 18em; }
+.lang { display: flex; gap: 4px; }
+.lang button { border-color: #fff; color: #fff; background: transparent; padding: 3px 10px; }
+.lang button[aria-pressed=true] { background: #fff; color: var(--head); }
+main { padding-block: 16px; }
 .toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
 button { font: inherit; border: 1px solid var(--violet); background: var(--card); color: var(--violet);
-  border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+  border-radius: 6px; padding: 6px 12px; cursor: pointer; min-height: 36px; }
 button:hover { background: var(--soft); }
-button.primary { background: var(--violet); color: #fff; }
-button.small { padding: 2px 8px; font-size: .85rem; }
-.intro { color: var(--muted); margin: 0 0 16px; }
+button:focus-visible, input:focus-visible, textarea:focus-visible { outline: 2px solid var(--cyan); outline-offset: 1px; }
+button.danger { border-color: var(--warn); color: var(--warn); }
+button.small { padding: 2px 9px; font-size: .9rem; min-height: 30px; }
+.intro { color: var(--muted); margin: 0 0 16px; max-width: 70ch; }
 .step { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--cyan);
   border-radius: 8px; padding: 14px 16px; margin: 0 0 14px; }
-.step h2 { margin: 0 0 8px; font-size: 1.15rem; color: var(--cyan-dark); }
+.step h2 { margin: 0 0 8px; font-size: 1.2rem; color: var(--cyan-dark); }
 .step h2 .n { display: inline-block; min-width: 1.6em; height: 1.6em; line-height: 1.6em; text-align: center;
   border-radius: 50%; background: var(--cyan); color: #fff; margin-right: 8px; font-size: .95rem; }
-.hint { color: var(--muted); font-size: .92rem; margin: 4px 0 8px; }
+.hint { color: var(--muted); font-size: .95rem; margin: 4px 0 8px; }
 label { display: block; font-weight: 600; margin: 8px 0 3px; }
 input[type=text], input[type=number], textarea {
-  font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line);
+  font: inherit; font-size: 16px; color: var(--ink); background: var(--bg); border: 1px solid var(--line);
   border-radius: 5px; padding: 5px 8px; width: 100%; }
 input[type=number] { width: 6.5em; }
 input:disabled { opacity: .75; }
 textarea { min-height: 2.4em; resize: vertical; }
 .row { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: end; }
-.row > div { min-width: 0; }
-.calc { font-variant-numeric: tabular-nums; background: var(--soft); border-radius: 6px;
-  padding: 8px 10px; margin-top: 8px; }
+.calc { font-variant-numeric: tabular-nums; background: var(--soft); border-radius: 6px; padding: 8px 10px; margin-top: 8px; overflow-wrap: anywhere; }
 .calc b { color: var(--violet); }
 .tablewrap { overflow-x: auto; }
-table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
-th, td { border-bottom: 1px solid var(--line); padding: 6px 6px; text-align: left; vertical-align: middle; }
-th { font-size: .85rem; color: var(--muted); font-weight: 600; }
-td.num, th.num { text-align: right; white-space: nowrap; }
-td input[type=number] { width: 4.6em; }
-td input[type=text] { min-width: 16em; }
+table { border-collapse: collapse; width: 100%; }
+th, td { border-bottom: 1px solid var(--line); padding: 6px; text-align: left; vertical-align: middle; }
+th { font-size: .88rem; color: var(--muted); font-weight: 600; }
 th.ev { width: 42%; }
-.tag { display: inline-block; font-size: .78rem; padding: 1px 7px; border-radius: 10px; white-space: nowrap; }
+td.num, th.num { text-align: right; white-space: nowrap; font-variant-numeric: tabular-nums; }
+td input[type=number] { width: 4.8em; }
+td input[type=text] { min-width: 16em; }
+.tag { display: inline-block; font-size: .8rem; padding: 1px 7px; border-radius: 10px; white-space: nowrap; }
 .tag.pro { background: var(--soft2); color: var(--cyan-dark); }
-.tag.null { background: #fff3e0; color: var(--warn); }
+.tag.null { background: var(--nullbg); color: var(--warn); }
 .tag.contra { background: var(--soft); color: var(--violet); }
-@media (prefers-color-scheme: dark) { .tag.null { background: #3a2a14; } }
-.big { font-size: 2rem; font-weight: 700; color: var(--violet); line-height: 1.1; }
-.kpis { display: flex; flex-wrap: wrap; gap: 12px 32px; }
-.kpis .lbl { color: var(--muted); font-size: .85rem; }
-.scale { position: relative; height: 64px; margin: 18px 4px 6px; }
+.big { font-size: clamp(2rem, 6vw, 2.8rem); font-weight: 700; color: var(--violet); line-height: 1.05; }
+.big.gut { color: var(--warn); }
+.kpis { display: flex; flex-wrap: wrap; gap: 12px 36px; }
+.kpis .lbl { color: var(--muted); font-size: .9rem; }
+.scale { position: relative; height: 70px; margin: 20px 6px 6px; }
 .scale .axis { position: absolute; left: 0; right: 0; top: 30px; height: 6px; background: var(--line); border-radius: 3px; }
-.scale .band { position: absolute; top: 26px; height: 14px; background: var(--cyan); opacity: .3; border-radius: 3px; }
+.scale .band { position: absolute; top: 26px; height: 14px; background: var(--cyan); opacity: .35; border-radius: 3px; }
 .scale .mark { position: absolute; top: 18px; width: 3px; height: 30px; margin-left: -1.5px; border-radius: 2px; }
-.scale .mark span { position: absolute; top: -18px; transform: translateX(-50%); white-space: nowrap; font-size: .8rem; font-weight: 600; }
-.scale .mark.gut { background: var(--warn); } .scale .mark.gut span { color: var(--warn); }
-.scale .mark.calc2 { background: var(--violet); } .scale .mark.calc2 span { color: var(--violet); top: 34px; }
-.scale .tick { position: absolute; top: 40px; font-size: .72rem; color: var(--muted); transform: translateX(-50%); white-space: nowrap; }
-.scale .tick:first-of-type { transform: none; } .scale .tick.last { transform: translateX(-100%); }
-ul.diag { margin: 6px 0 0; padding-left: 1.2em; }
-ul.diag li { margin: 3px 0; }
+.scale .mark span { position: absolute; top: -20px; transform: translateX(-50%); white-space: nowrap; font-size: .85rem; font-weight: 600; }
+.scale .mark.gut { background: var(--warn); }
+.scale .mark.gut span { color: var(--warn); }
+.scale .mark.res { background: var(--violet); }
+.scale .mark.res span { color: var(--violet); top: 34px; }
+.scale .tick { position: absolute; top: 42px; font-size: .78rem; color: var(--muted); transform: translateX(-50%); white-space: nowrap; }
+.scale .tick.first { transform: none; }
+.scale .tick.last { transform: translateX(-100%); }
+ul.diag { margin: 8px 0 0; padding-left: 1.2em; }
+ul.diag li { margin: 4px 0; }
 .warn { color: var(--warn); }
-footer { color: var(--muted); font-size: .85rem; padding: 8px 16px 24px; }
-@media (max-width: 600px) { .big { font-size: 1.6rem; } header h1 { font-size: 1.4rem; } }
-@media print {
-  header { background: none; color: var(--ink); border-bottom: 2px solid var(--violet); }
-  .toolbar, button { display: none !important; }
-  .step { break-inside: avoid; }
-  body { background: #fff; }
-}
+footer { color: var(--muted); font-size: .9rem; padding-bottom: 28px; }
+@media (max-width: 600px) { header h1 { font-size: 1.6rem; } .scale .mark span { font-size: .78rem; } td input[type=text] { min-width: 11em; } td input[type=number] { width: 4em; } th, td { padding: 5px 3px; } }
+@media print { header { background: none; color: var(--ink); } .toolbar, .lang, button { display: none !important; } .step { break-inside: avoid; } }
 </style>
 </head>
 <body>
-<header><div class="wrap">
-  <h1>Bias-Rechner</h1>
-  <p>LE 8 · Kognitive Verzerrungen · Bayes in Chancenform aus LE 6 · Übungsblatt Teil C</p>
+<header class="pad"><div class="wrap">
+  <h1 data-t="title"></h1>
+  <p data-t="sub"></p>
+  <div class="lang" role="group" aria-label="Sprache / Language">
+    <button id="lang-de" class="small" aria-pressed="true">DE</button>
+    <button id="lang-en" class="small" aria-pressed="false">EN</button>
+  </div>
 </div></header>
 
-<main class="wrap">
-<p class="intro">Ein Bias verschwindet nicht, wenn man von ihm weiß. Schreiben Sie Ihr Bauchgefühl auf und
-rechnen Sie daneben: Die Lücke zeigt, wie stark der Bias ist, die Rechnung zeigt, woher er kommt.
-Alle Zahlen sind Schätzungen. Ihre Eingaben bleiben in diesem Browser.</p>
+<main class="pad"><div class="wrap">
+<p class="intro" data-t="intro"></p>
 
 <div class="toolbar">
-  <button id="ex1">Beispiel 1: Mitbewohnerin</button>
-  <button id="ex2">Beispiel 2: Barockmusik</button>
-  <button id="clear">Leeren</button>
-  <button id="print">Drucken</button>
+  <button id="ex1" data-t="ex1"></button>
+  <button id="ex2" data-t="ex2"></button>
+  <button id="clear" data-t="clear"></button>
 </div>
 
 <section class="step">
-  <h2><span class="n">1</span>Überzeugung</h2>
-  <label for="h">Ich glaube, dass … (H)</label>
+  <h2><span class="n">1</span><span data-t="s1"></span></h2>
+  <label for="h" data-t="hLbl"></label>
   <textarea id="h" rows="2"></textarea>
-  <label for="nh">Das Gegenteil wäre … (nicht H)</label>
+  <label for="nh" data-t="nhLbl"></label>
   <textarea id="nh" rows="2"></textarea>
 </section>
 
 <section class="step">
-  <h2><span class="n">2</span>Bauchgefühl</h2>
-  <p class="hint">Vor dem Rechnen aufschreiben und dann festhalten. Wer es nachträglich anpasst, rechnet sich den Rückschaufehler ein.</p>
+  <h2><span class="n">2</span><span data-t="s2"></span></h2>
+  <p class="hint" data-t="s2hint"></p>
   <div class="row">
-    <div><label for="gut">Ich bin mir sicher zu (%)</label><input type="number" id="gut" min="0" max="100" step="1"></div>
-    <div><button id="lock" class="small">festhalten</button></div>
+    <div><label for="gut" data-t="gutLbl"></label><input type="number" id="gut" min="0" max="100" step="1"></div>
+    <div><button id="lock" class="small"></button></div>
   </div>
 </section>
 
 <section class="step">
-  <h2><span class="n">3</span>Basisrate (Außensicht)</h2>
-  <p class="hint">Wie oft trifft H bei <em>anderen</em> in derselben Lage zu? Nicht Ihr Fall, sondern vergleichbare Fälle.</p>
-  <label for="ref">Vergleichbare Fälle sind …</label>
+  <h2><span class="n">3</span><span data-t="s3"></span></h2>
+  <p class="hint" data-t="s3hint"></p>
+  <label for="ref" data-t="refLbl"></label>
   <input type="text" id="ref">
-  <div class="row">
-    <div><label for="a">Von 100 solchen Fällen trifft H zu in a =</label><input type="number" id="a" min="0" max="100" step="any"></div>
-  </div>
+  <label for="a" data-t="aLbl"></label>
+  <input type="number" id="a" min="0" max="100" step="any">
   <div class="calc" id="out3"></div>
 </section>
 
 <section class="step">
-  <h2><span class="n">4</span>Belege</h2>
-  <p class="hint">Je Beleg: Wenn H stimmt, sähe ich ihn in <b>x</b> von 10 Fällen; wenn H nicht stimmt, in <b>y</b> von 10.
-  Faktor F = x ÷ y. Mindestens ein Beleg gegen H. Nie 0 eintragen (höchstens 0,5).
-  Ist ein Beleg nur eine Kopie eines anderen (dieselbe Quelle, dasselbe Gespräch), zählt er mit F = 1.
-  Faustwerte: ×10 stark, ×3 deutlich, ×1 kein Beleg, ×⅓ deutlich dagegen, ×⅒ stark dagegen.</p>
+  <h2><span class="n">4</span><span data-t="s4"></span></h2>
+  <p class="hint" data-t="s4hint"></p>
   <div class="tablewrap">
   <table>
-    <thead><tr><th class="ev">Beleg</th><th class="num">x von 10</th><th class="num">y von 10</th><th>Kopie?</th>
-      <th class="num">F</th><th></th><th class="num">Chance danach</th><th></th></tr></thead>
+    <thead><tr><th class="ev" data-t="thEv"></th><th class="num" data-t="thX"></th><th class="num" data-t="thY"></th>
+      <th data-t="thCopy"></th><th class="num">F</th><th></th><th class="num" data-t="thOdds"></th><th></th></tr></thead>
     <tbody id="ev"></tbody>
   </table>
   </div>
-  <p><button id="add" class="small">+ Beleg</button></p>
+  <p><button id="add" class="small" data-t="add"></button></p>
 </section>
 
 <section class="step">
-  <h2><span class="n">5</span>Rechnen</h2>
+  <h2><span class="n">5</span><span data-t="s5"></span></h2>
   <div class="kpis">
-    <div><div class="lbl">Rechnung</div><div class="big" id="pbig">–</div></div>
-    <div><div class="lbl">Bauchgefühl</div><div class="big" style="color:var(--warn)" id="gbig">–</div></div>
+    <div><div class="lbl" data-t="calcLbl"></div><div class="big" id="pbig">–</div></div>
+    <div><div class="lbl" data-t="gutShort"></div><div class="big gut" id="gbig">–</div></div>
   </div>
   <div class="calc" id="out5"></div>
 </section>
 
 <section class="step">
-  <h2><span class="n">6</span>Bias messen</h2>
+  <h2><span class="n">6</span><span data-t="s6"></span></h2>
   <div class="scale" id="scale" aria-hidden="true"></div>
   <div class="calc" id="out6"></div>
   <ul class="diag" id="diag"></ul>
 </section>
 
 <section class="step">
-  <h2><span class="n">7</span>Lindern</h2>
+  <h2><span class="n">7</span><span data-t="s7"></span></h2>
   <div class="calc" id="out7"></div>
-  <label for="beleg">Ein Beleg, der so stark wäre:</label>
+  <label for="beleg" data-t="belegLbl"></label>
   <input type="text" id="beleg">
-  <label for="verf">Mit diesem Verfahren komme ich an ihn (eine Handlung, kein Vorsatz), bis wann:</label>
+  <label for="verf" data-t="verfLbl"></label>
   <input type="text" id="verf">
-  <p class="hint">Schritt 8 auf dem Übungsblatt: Geben Sie einer zweiten Person nur Ihre Belege, nicht Ihre Zahlen,
-  und lassen Sie sie x und y unabhängig eintragen.</p>
+  <p class="hint" data-t="s8hint"></p>
 </section>
-</main>
+</div></main>
 
-<footer class="wrap">Wissenschaftliches Arbeiten (WuZ) · Prof. Dr. Markus Pfeil · RWU.
-Rechenweg: Chance nachher = a·G : b mit G = Produkt der Faktoren; P = a·G ÷ (a·G + b).</footer>
+<footer class="pad"><div class="wrap" data-t="foot"></div></footer>
 
 <script>
-(function () {
-  "use strict";
-  var KEY = "wuz-bias-rechner-v1";
-  var EXAMPLES = {
-    ex1: {
-      h: "Meine Mitbewohnerin ist heute sauer auf mich.",
-      nh: "Sie ist es nicht (müde, beschäftigt, schlechte Laune aus anderem Grund).",
-      gut: 80, locked: true, ref: "gewöhnliche Tage in unserer WG", a: 10,
-      ev: [
-        { t: "antwortet auf meine Nachricht nur mit „ok“", x: 6, y: 3, c: false },
-        { t: "hat ihre Zimmertür zugemacht (macht sie fast immer)", x: 9, y: 9, c: false },
-        { t: "sagt beim Frühstück wenig", x: 6, y: 4, c: false },
-        { t: "bringt mir ungefragt einen Kaffee mit", x: 1, y: 4, c: false }
-      ],
-      beleg: "Sie sagt mir direkt, ob etwas ist.",
-      verf: "Heute Abend fragen: „Ist zwischen uns etwas?“ statt Zeichen zu deuten."
+{
+  const KEY = "wuz-bias-rechner-v1";
+  const T = {
+    de: {
+      title: "Bias-Rechner", sub: "LE 8 · Kognitive Verzerrungen · Bayes in Chancenform aus LE 6 · Übungsblatt Teil C",
+      intro: "Ein Bias verschwindet nicht, wenn man von ihm weiß. Schreiben Sie Ihr Bauchgefühl auf und rechnen Sie daneben: Die Lücke zeigt, wie stark der Bias ist, die Rechnung zeigt, woher er kommt. Alle Zahlen sind Schätzungen. Ihre Eingaben bleiben in diesem Browser.",
+      ex1: "Beispiel 1: Mitbewohnerin", ex2: "Beispiel 2: Barockmusik", clear: "Leeren", clearSure: "Wirklich alles löschen?",
+      s1: "Überzeugung", hLbl: "Ich glaube, dass … (H)", nhLbl: "Das Gegenteil wäre … (nicht H)",
+      s2: "Bauchgefühl", s2hint: "Vor dem Rechnen aufschreiben und dann festhalten. Wer es nachträglich anpasst, rechnet sich den Rückschaufehler ein.",
+      gutLbl: "Ich bin mir sicher zu (%)", lock: "festhalten", unlock: "wieder freigeben",
+      s3: "Basisrate (Außensicht)", s3hint: "Wie oft trifft H bei anderen in derselben Lage zu? Nicht Ihr Fall, sondern vergleichbare Fälle.",
+      refLbl: "Vergleichbare Fälle sind …", aLbl: "Von 100 solchen Fällen trifft H zu in a =",
+      s4: "Belege", s4hint: "Je Beleg: Wenn H stimmt, sähe ich ihn in x von 10 Fällen; wenn H nicht stimmt, in y von 10. Faktor F = x ÷ y. Mindestens ein Beleg gegen H. Nie 0 eintragen (höchstens 0,5). Ist ein Beleg nur eine Kopie eines anderen (dieselbe Quelle, dasselbe Gespräch), zählt er mit F = 1. Faustwerte: ×10 stark, ×3 deutlich, ×1 kein Beleg, ×⅓ deutlich dagegen, ×⅒ stark dagegen.",
+      thEv: "Beleg", thX: "x von 10", thY: "y von 10", thCopy: "Kopie?", thOdds: "Chance danach", add: "+ Beleg", del: "Beleg entfernen",
+      tagPro: "für H", tagNull: "sagt fast nichts", tagContra: "gegen H", copy: "(Kopie)",
+      s5: "Rechnen", calcLbl: "Rechnung", gutShort: "Bauchgefühl",
+      s6: "Bias messen", s7: "Lindern",
+      belegLbl: "Ein Beleg, der so stark wäre:", verfLbl: "Mit diesem Verfahren komme ich an ihn (eine Handlung, kein Vorsatz), bis wann:",
+      s8hint: "Schritt 8 auf dem Übungsblatt: Geben Sie einer zweiten Person nur Ihre Belege, nicht Ihre Zahlen, und lassen Sie sie x und y unabhängig eintragen.",
+      foot: "Wissenschaftliches Arbeiten (WuZ) · Prof. Dr. Markus Pfeil · RWU. Rechenweg: Chance nachher = a·G : b mit G = Produkt der Faktoren; P = a·G ÷ (a·G + b).",
+      odds: "Chance", prior: "Chance vorher", post: "Chance nachher", thatIs: "das sind", so: "also",
+      aBad: "Bitte a zwischen 0 und 100 eintragen (nicht genau 0 oder 100: Niemand ist sich vorher völlig sicher).",
+      noEv: "1 (noch keine Belege)",
+      clamped: "Werte unter 0,5 wurden als 0,5 gerechnet: Ein Beleg, der unter H oder nicht H unmöglich ist, wäre ein Beweis, kein Indiz.",
+      gap: "Lücke = Bauchgefühl − P", pp: "Prozentpunkte", noGut: "Tragen Sie in Schritt 2 Ihr Bauchgefühl ein.",
+      gutCalc: "Bauchrechnung (Chance 1 : 1, nur Belege mit F > 1, Kopien mitgezählt)",
+      cross: "Gegenprobe: halbe Chance vorher", dbl: "doppelte",
+      mRes: "Rechnung", mGut: "Bauch",
+      dAbove: (r) => `Ihr Bauchgefühl liegt <b>über</b> dem ganzen Bereich der Gegenprobe (${r}). Die Gewissheit stammt nicht aus den Belegen.`,
+      dBelow: (r) => `Ihr Bauchgefühl liegt <b>unter</b> dem Bereich der Gegenprobe (${r}). Auch das ist ein Bias, etwa Pessimismus oder Katastrophisieren.`,
+      dIn: (r) => `Ihr Bauchgefühl liegt im Bereich der Gegenprobe (${r}). Hier zeigt sich kein großer Bias – oder die Schätzungen in Schritt 3 und 4 tragen ihn schon in sich. Lassen Sie sie von einer zweiten Person prüfen.`,
+      dGutCloser: (p) => `Die Bauchrechnung (${p}) liegt näher an Ihrem Gefühl als die Rechnung. Ihr Gefühl rechnet vermutlich ohne Basisrate und ohne Gegenbelege.`,
+      dBase: (o) => `<b>Basisrate:</b> Mit 1 : 1 statt ${o} käme deutlich mehr heraus. Wer die Außensicht übergeht, überschätzt seltene Erklärungen.`,
+      dNull: (n) => `<b>${n} ${n === 1 ? "Beleg sagt" : "Belege sagen"} fast nichts</b> (F zwischen 0,8 und 1,25). Sie wären auch ohne H zu erwarten; als Bestätigung gezählt, sind sie Bestätigungsfehler beim Bewerten.`,
+      dNoContra: `<span class="warn"><b>Kein Gegenbeleg.</b></span> Suchen Sie mindestens einen Beleg, der gegen H spricht. Fehlt er, ist das oft der Bestätigungsfehler beim Suchen.`,
+      dCopy: (n) => `<b>${n} ${n === 1 ? "Kopie" : "Kopien"}</b> mit F = 1 gerechnet. Zehnmal dieselbe Quelle ist ein Beleg, nicht zehn.`,
+      dFew: "Das Übungsblatt verlangt mindestens drei Belege.",
+      need: "Faktor bis 50 % = b ÷ (a·G)",
+      needUp: (s) => `Ein Beleg mit diesem Faktor würde Sie auf 50 % bringen. Er müsste ${s} für H sprechen.`,
+      strengths: ["nur mäßig", "deutlich", "sehr stark"],
+      needDown: (f, o) => `Er ist kleiner als 1: So stark müsste ein Gegenbeleg sein, um Sie auf 50 % herunterzuholen (×${f} entspricht 1 : ${o}).`
     },
-    ex2: {
-      h: "Barockmusik steigert die Konzentration (der Effekt aus dem Bericht ist echt).",
-      nh: "Es gibt keinen Effekt; der signifikante Befund ist Zufall.",
-      gut: 95, locked: true, ref: "überraschende Effekte aus kleinen Studien", a: 10,
-      ev: [
-        { t: "eines von zwölf Maßen signifikant, nur dieses berichtet (mit Effekt ca. 80 %, ohne 1 − 0,95¹² = 46 %)", x: 8, y: 4.6, c: false }
-      ],
-      beleg: "Präregistrierte Replikation, ein Maß, Power 0,80 (signifikant: ×16; nicht signifikant: ×0,21).",
-      verf: "Replikation mit Präregistrierung, Blindbewertung und fester Stichprobengröße planen."
+    en: {
+      title: "Bias Calculator", sub: "Unit 8 · Cognitive biases · Bayes in odds form from Unit 6 · Worksheet C",
+      intro: "A bias does not go away when you know about it. Write down your gut feeling and calculate next to it: the gap shows how strong the bias is, the calculation shows where it comes from. All numbers are estimates. Your entries stay in this browser.",
+      ex1: "Example 1: flatmate", ex2: "Example 2: baroque music", clear: "Clear", clearSure: "Really delete everything?",
+      s1: "Belief", hLbl: "I believe that … (H)", nhLbl: "The opposite would be … (not H)",
+      s2: "Gut feeling", s2hint: "Write it down before calculating, then lock it. Adjusting it afterwards builds hindsight bias into the result.",
+      gutLbl: "I am sure to (%)", lock: "lock", unlock: "unlock",
+      s3: "Base rate (outside view)", s3hint: "How often is H true for others in the same situation? Not your case, but comparable cases.",
+      refLbl: "Comparable cases are …", aLbl: "Out of 100 such cases, H is true in a =",
+      s4: "Evidence", s4hint: "For each piece of evidence: if H is true, I would see it in x out of 10 cases; if H is false, in y out of 10. Factor F = x ÷ y. At least one piece of evidence against H. Never enter 0 (at least 0.5). If a piece of evidence is just a copy of another (same source, same conversation), it counts with F = 1. Rules of thumb: ×10 strong, ×3 clear, ×1 no evidence, ×⅓ clear against, ×⅒ strong against.",
+      thEv: "Evidence", thX: "x of 10", thY: "y of 10", thCopy: "Copy?", thOdds: "Odds after", add: "+ Evidence", del: "Remove evidence",
+      tagPro: "for H", tagNull: "says almost nothing", tagContra: "against H", copy: "(copy)",
+      s5: "Calculate", calcLbl: "Calculation", gutShort: "Gut feeling",
+      s6: "Measure the bias", s7: "Reduce it",
+      belegLbl: "A piece of evidence that would be this strong:", verfLbl: "I will obtain it with this procedure (an action, not an intention), by when:",
+      s8hint: "Step 8 on the worksheet: give a second person only your evidence, not your numbers, and let them enter x and y independently.",
+      foot: "Academic Research Methods (WuZ) · Prof. Dr. Markus Pfeil · RWU. Calculation: posterior odds = a·G : b with G = product of the factors; P = a·G ÷ (a·G + b).",
+      odds: "Odds", prior: "Prior odds", post: "Posterior odds", thatIs: "that is", so: "so",
+      aBad: "Please enter a between 0 and 100 (not exactly 0 or 100: nobody is completely sure beforehand).",
+      noEv: "1 (no evidence yet)",
+      clamped: "Values below 0.5 were calculated as 0.5: evidence that is impossible under H or not H would be proof, not an indication.",
+      gap: "Gap = gut feeling − P", pp: "percentage points", noGut: "Enter your gut feeling in step 2.",
+      gutCalc: "Gut calculation (odds 1 : 1, only evidence with F > 1, copies counted)",
+      cross: "Cross-check: half the prior odds", dbl: "double",
+      mRes: "Calculation", mGut: "Gut",
+      dAbove: (r) => `Your gut feeling lies <b>above</b> the whole cross-check range (${r}). The certainty does not come from the evidence.`,
+      dBelow: (r) => `Your gut feeling lies <b>below</b> the cross-check range (${r}). That is a bias too, such as pessimism or catastrophising.`,
+      dIn: (r) => `Your gut feeling lies within the cross-check range (${r}). No large bias shows here – or the estimates in steps 3 and 4 already contain it. Have a second person check them.`,
+      dGutCloser: (p) => `The gut calculation (${p}) is closer to your feeling than the calculation. Your feeling probably works without base rate and without counter-evidence.`,
+      dBase: (o) => `<b>Base rate:</b> with 1 : 1 instead of ${o} the result would be much higher. Ignoring the outside view overrates rare explanations.`,
+      dNull: (n) => `<b>${n} piece${n === 1 ? "" : "s"} of evidence say${n === 1 ? "s" : ""} almost nothing</b> (F between 0.8 and 1.25). You would expect ${n === 1 ? "it" : "them"} without H too; counted as confirmation, this is confirmation bias in evaluating.`,
+      dNoContra: `<span class="warn"><b>No counter-evidence.</b></span> Look for at least one piece of evidence against H. If it is missing, that is often confirmation bias in searching.`,
+      dCopy: (n) => `<b>${n} cop${n === 1 ? "y" : "ies"}</b> calculated with F = 1. The same source ten times is one piece of evidence, not ten.`,
+      dFew: "The worksheet asks for at least three pieces of evidence.",
+      need: "Factor to 50 % = b ÷ (a·G)",
+      needUp: (s) => `Evidence with this factor would bring you to 50 %. It would have to speak ${s} for H.`,
+      strengths: ["only moderately", "clearly", "very strongly"],
+      needDown: (f, o) => `It is below 1: counter-evidence would have to be this strong to bring you down to 50 % (×${f} equals 1 : ${o}).`
     }
   };
-  var EMPTY = { h: "", nh: "", gut: "", locked: false, ref: "", a: "", ev: [ { t: "", x: "", y: "", c: false }, { t: "", x: "", y: "", c: false }, { t: "", x: "", y: "", c: false } ], beleg: "", verf: "" };
+  const EX = {
+    de: {
+      ex1: { h: "Meine Mitbewohnerin ist heute sauer auf mich.", nh: "Sie ist es nicht (müde, beschäftigt, schlechte Laune aus anderem Grund).",
+        gut: 80, locked: true, ref: "gewöhnliche Tage in unserer WG", a: 10,
+        ev: [ { t: "antwortet auf meine Nachricht nur mit „ok“", x: 6, y: 3, c: false },
+              { t: "hat ihre Zimmertür zugemacht (macht sie fast immer)", x: 9, y: 9, c: false },
+              { t: "sagt beim Frühstück wenig", x: 6, y: 4, c: false },
+              { t: "bringt mir ungefragt einen Kaffee mit", x: 1, y: 4, c: false } ],
+        beleg: "Sie sagt mir direkt, ob etwas ist.", verf: "Heute Abend fragen: „Ist zwischen uns etwas?“ statt Zeichen zu deuten." },
+      ex2: { h: "Barockmusik steigert die Konzentration (der Effekt aus dem Bericht ist echt).", nh: "Es gibt keinen Effekt; der signifikante Befund ist Zufall.",
+        gut: 95, locked: true, ref: "überraschende Effekte aus kleinen Studien", a: 10,
+        ev: [ { t: "eines von zwölf Maßen signifikant, nur dieses berichtet (mit Effekt ca. 80 %, ohne 1 − 0,95¹² = 46 %)", x: 8, y: 4.6, c: false } ],
+        beleg: "Präregistrierte Replikation, ein Maß, Power 0,80 (signifikant: ×16; nicht signifikant: ×0,21).",
+        verf: "Replikation mit Präregistrierung, Blindbewertung und fester Stichprobengröße planen." }
+    },
+    en: {
+      ex1: { h: "My flatmate is annoyed with me today.", nh: "She is not (tired, busy, in a bad mood for another reason).",
+        gut: 80, locked: true, ref: "ordinary days in our flat", a: 10,
+        ev: [ { t: "answers my message with just “ok”", x: 6, y: 3, c: false },
+              { t: "has closed her door (she almost always does)", x: 9, y: 9, c: false },
+              { t: "says little at breakfast", x: 6, y: 4, c: false },
+              { t: "brings me a coffee unasked", x: 1, y: 4, c: false } ],
+        beleg: "She tells me directly whether something is wrong.", verf: "Ask tonight: “Is something up between us?” instead of reading signs." },
+      ex2: { h: "Baroque music boosts concentration (the effect in the report is real).", nh: "There is no effect; the significant finding is chance.",
+        gut: 95, locked: true, ref: "surprising effects from small studies", a: 10,
+        ev: [ { t: "one of twelve measures significant, only this one reported (with effect about 80 %, without 1 − 0.95¹² = 46 %)", x: 8, y: 4.6, c: false } ],
+        beleg: "Preregistered replication, one measure, power 0.80 (significant: ×16; not significant: ×0.21).",
+        verf: "Plan a replication with preregistration, blind marking and a fixed sample size." }
+    }
+  };
+  const blankEv = () => ({ t: "", x: "", y: "", c: false });
+  const EMPTY = { h: "", nh: "", gut: "", locked: false, ref: "", a: "", ev: [blankEv(), blankEv(), blankEv()], beleg: "", verf: "" };
+  const $ = (id) => document.getElementById(id);
+  const clone = (o) => JSON.parse(JSON.stringify(o));
+  let state, lang = "de", clearArmed = false;
 
-  var $ = function (id) { return document.getElementById(id); };
-  var state;
-
-  function fmt(v, d) {
+  const fmt = (v, d) => {
     if (!isFinite(v)) return "–";
     if (d === undefined) d = Math.abs(v) >= 100 ? 0 : Math.abs(v) >= 10 ? 1 : 2;
-    var s = v.toFixed(d);
+    let s = v.toFixed(d);
     if (s.indexOf(".") >= 0) s = s.replace(/0+$/, "").replace(/\.$/, "");
-    return s.replace(".", ",");
-  }
-  function pct(p) { return isFinite(p) ? Math.round(p * 100) + " %" : "–"; }
-  function num(v) { var n = parseFloat(String(v).replace(",", ".")); return isFinite(n) ? n : NaN; }
-  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    return lang === "de" ? s.replace(".", ",") : s;
+  };
+  const pct = (p) => isFinite(p) ? Math.round(p * 100) + " %" : "–";
+  const num = (v) => { const n = parseFloat(String(v).replace(",", ".")); return isFinite(n) ? n : NaN; };
+  const esc = (s) => String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
-  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* ohne Speicher weiterrechnen */ } }
+  function save() { try { localStorage.setItem(KEY, JSON.stringify({ state, lang })); } catch (e) { /* ohne Speicher weiter */ } }
   function load() {
-    try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.ev) return s; } catch (e) { /* leer starten */ }
-    return JSON.parse(JSON.stringify(EMPTY));
+    try { const s = JSON.parse(localStorage.getItem(KEY)); if (s && s.state && s.state.ev) { lang = s.lang === "en" ? "en" : "de"; return s.state; } if (s && s.ev) return s; } catch (e) { /* leer starten */ }
+    return clone(EMPTY);
+  }
+
+  function texts() {
+    const t = T[lang];
+    document.documentElement.lang = lang;
+    document.title = t.title;
+    document.querySelectorAll("[data-t]").forEach((el) => { el.textContent = t[el.dataset.t]; });
+    $("lang-de").setAttribute("aria-pressed", lang === "de");
+    $("lang-en").setAttribute("aria-pressed", lang === "en");
+    $("clear").textContent = clearArmed ? t.clearSure : t.clear;
+    $("clear").className = clearArmed ? "danger" : "";
   }
 
   function fill() {
-    ["h", "nh", "ref", "beleg", "verf"].forEach(function (k) { $(k).value = state[k] || ""; });
+    const t = T[lang];
+    texts();
+    ["h", "nh", "ref", "beleg", "verf"].forEach((k) => { $(k).value = state[k] || ""; });
     $("gut").value = state.gut; $("a").value = state.a;
     $("gut").disabled = !!state.locked;
-    $("lock").textContent = state.locked ? "wieder freigeben" : "festhalten";
-    var tb = $("ev"); tb.innerHTML = "";
-    state.ev.forEach(function (e, i) {
-      var tr = document.createElement("tr");
-      tr.innerHTML =
-        '<td><input type="text" data-i="' + i + '" data-k="t" value="' + esc(e.t) + '" aria-label="Beleg ' + (i + 1) + '"></td>' +
-        '<td class="num"><input type="number" min="0.5" max="10" step="0.1" data-i="' + i + '" data-k="x" value="' + esc(e.x) + '" aria-label="x von 10"></td>' +
-        '<td class="num"><input type="number" min="0.5" max="10" step="0.1" data-i="' + i + '" data-k="y" value="' + esc(e.y) + '" aria-label="y von 10"></td>' +
-        '<td><input type="checkbox" data-i="' + i + '" data-k="c"' + (e.c ? " checked" : "") + ' aria-label="Kopie eines anderen Belegs"></td>' +
-        '<td class="num" id="f' + i + '"></td><td id="tag' + i + '"></td><td class="num" id="ch' + i + '"></td>' +
-        '<td><button class="small" data-del="' + i + '" aria-label="Beleg entfernen">×</button></td>';
-      tb.appendChild(tr);
-    });
+    $("lock").textContent = state.locked ? t.unlock : t.lock;
+    $("ev").innerHTML = state.ev.map((e, i) =>
+      `<tr><td><input type="text" id="ev-t-${i}" data-i="${i}" data-k="t" value="${esc(e.t)}" aria-label="${esc(t.thEv)} ${i + 1}"></td>` +
+      `<td class="num"><input type="number" id="ev-x-${i}" min="0.5" max="10" step="0.1" data-i="${i}" data-k="x" value="${esc(e.x)}" aria-label="${esc(t.thX)}"></td>` +
+      `<td class="num"><input type="number" id="ev-y-${i}" min="0.5" max="10" step="0.1" data-i="${i}" data-k="y" value="${esc(e.y)}" aria-label="${esc(t.thY)}"></td>` +
+      `<td><input type="checkbox" id="ev-c-${i}" data-i="${i}" data-k="c"${e.c ? " checked" : ""} aria-label="${esc(t.thCopy)}"></td>` +
+      `<td class="num" id="f${i}"></td><td id="tag${i}"></td><td class="num" id="ch${i}"></td>` +
+      `<td><button class="small" data-del="${i}" aria-label="${esc(t.del)}">×</button></td></tr>`).join("");
     compute();
   }
 
   function compute() {
-    var a = num(state.a), gut = num(state.gut) / 100;
-    var out3 = $("out3");
-    var ok = isFinite(a) && a > 0 && a < 100;
-    var b = 100 - a;
-    out3.innerHTML = ok ? "Chance vorher a : b = <b>" + fmt(a) + " : " + fmt(b) + "</b>" +
-      (a <= 50 ? " = 1 : " + fmt(b / a) : " = " + fmt(a / b) + " : 1") + " · das sind " + pct(a / 100)
-      : '<span class="warn">Bitte a zwischen 0 und 100 eintragen (nicht genau 0 oder 100: Niemand ist sich vorher völlig sicher).</span>';
+    const t = T[lang];
+    const a = num(state.a), gut = num(state.gut) / 100;
+    const ok = isFinite(a) && a > 0 && a < 100, b = 100 - a;
+    $("out3").innerHTML = ok
+      ? `${t.prior} a : b = <b>${fmt(a)} : ${fmt(b)}</b>` + (a <= 50 ? ` = 1 : ${fmt(b / a)}` : ` = ${fmt(a / b)} : 1`) + ` · ${t.thatIs} ${pct(a / 100)}`
+      : `<span class="warn">${t.aBad}</span>`;
 
-    var G = 1, Gb = 1, nNull = 0, nContra = 0, nCopy = 0, clamped = false, lines = [], left = a;
-    state.ev.forEach(function (e, i) {
-      var x = num(e.x), y = num(e.y), fEl = $("f" + i), tEl = $("tag" + i), cEl = $("ch" + i);
+    let G = 1, Gb = 1, nNull = 0, nContra = 0, nCopy = 0, clamped = false, left = a;
+    const lines = [];
+    state.ev.forEach((e, i) => {
+      let x = num(e.x), y = num(e.y);
+      const fEl = $("f" + i), tEl = $("tag" + i), cEl = $("ch" + i);
       if (!isFinite(x) || !isFinite(y)) { fEl.textContent = ""; tEl.innerHTML = ""; cEl.textContent = ""; return; }
       if (x < 0.5 || y < 0.5) { clamped = true; x = Math.max(x, 0.5); y = Math.max(y, 0.5); }
-      var raw = x / y, f = e.c ? 1 : raw;
+      const raw = x / y, f = e.c ? 1 : raw;
       if (raw > 1) Gb *= raw;
       G *= f;
       if (e.c) nCopy++;
-      var tag;
-      if (f >= 0.8 && f <= 1.25) { nNull++; tag = '<span class="tag null">sagt fast nichts</span>'; }
-      else if (f > 1) tag = '<span class="tag pro">für H</span>';
-      else { nContra++; tag = '<span class="tag contra">gegen H</span>'; }
-      fEl.textContent = "×" + fmt(f) + (e.c ? " (Kopie)" : "");
+      let tag;
+      if (f >= 0.8 && f <= 1.25) { nNull++; tag = `<span class="tag null">${t.tagNull}</span>`; }
+      else if (f > 1) tag = `<span class="tag pro">${t.tagPro}</span>`;
+      else { nContra++; tag = `<span class="tag contra">${t.tagContra}</span>`; }
+      fEl.textContent = "×" + fmt(f) + (e.c ? " " + t.copy : "");
       tEl.innerHTML = tag;
       left *= f;
-      cEl.textContent = ok ? fmt(left) + " : " + fmt(b) : "";
+      cEl.textContent = ok ? `${fmt(left)} : ${fmt(b)}` : "";
       lines.push(fmt(f));
     });
 
-    var post = a * G, P = post / (post + b);
-    var nEv = lines.length;
+    const post = a * G, P = post / (post + b), nEv = lines.length;
     $("pbig").textContent = ok ? pct(P) : "–";
     $("gbig").textContent = isFinite(gut) ? pct(gut) : "–";
-    $("out5").innerHTML = ok ?
-      "G = " + (nEv ? lines.join(" × ") : "1 (noch keine Belege)") + " = <b>" + fmt(G) + "</b><br>" +
-      "Chance nachher a·G : b = " + fmt(a) + " · " + fmt(G) + " : " + fmt(b) + " = <b>" + fmt(post) + " : " + fmt(b) + "</b><br>" +
-      "P = a·G ÷ (a·G + b) = " + fmt(post) + " ÷ " + fmt(post + b) + " = " + fmt(P, 3) + ", also <b>" + pct(P) + "</b>" +
-      (clamped ? '<br><span class="warn">Werte unter 0,5 wurden als 0,5 gerechnet: Ein Beleg, der unter H oder nicht H unmöglich ist, wäre ein Beweis, kein Indiz.</span>' : "")
+    $("out5").innerHTML = ok
+      ? `G = ${nEv ? lines.join(" × ") : t.noEv} = <b>${fmt(G)}</b><br>` +
+        `${t.post} a·G : b = ${fmt(a)} · ${fmt(G)} : ${fmt(b)} = <b>${fmt(post)} : ${fmt(b)}</b><br>` +
+        `P = a·G ÷ (a·G + b) = ${fmt(post)} ÷ ${fmt(post + b)} = ${fmt(P, 3)}, ${t.so} <b>${pct(P)}</b>` +
+        (clamped ? `<br><span class="warn">${t.clamped}</span>` : "")
       : "";
 
-    // Schritt 6
-    var lo = (a / 2) * G, hi = (2 * a) * G;
-    var Plo = lo / (lo + b), Phi = hi / (hi + b), Pb = Gb / (Gb + 1);
-    var out6 = $("out6"), diag = $("diag"), sc = $("scale");
+    const sc = $("scale"), diag = $("diag");
     diag.innerHTML = ""; sc.innerHTML = "";
-    if (!ok) { out6.innerHTML = ""; $("out7").innerHTML = ""; save(); return; }
-    var gap = isFinite(gut) ? Math.round(gut * 100) - Math.round(P * 100) : NaN;
-    out6.innerHTML =
-      (isFinite(gap) ? "Lücke = Bauchgefühl − P = " + pct(gut) + " − " + pct(P) + " = <b>" + (gap > 0 ? "+" : "") + gap + " Prozentpunkte</b><br>" : "Tragen Sie in Schritt 2 Ihr Bauchgefühl ein.<br>") +
-      "Bauchrechnung (Chance 1 : 1, nur Belege mit F > 1, Kopien mitgezählt): G = " + fmt(Gb) + ", P = " + pct(Pb) + "<br>" +
-      "Gegenprobe: halbe Chance vorher " + fmt(a / 2) + " : " + fmt(b) + " → " + pct(Plo) +
-      "; doppelte " + fmt(2 * a) + " : " + fmt(b) + " → " + pct(Phi);
+    if (!ok) { $("out6").innerHTML = ""; $("out7").innerHTML = ""; save(); return; }
+    const lo = (a / 2) * G, hi = 2 * a * G;
+    const Plo = lo / (lo + b), Phi = hi / (hi + b), Pb = Gb / (Gb + 1);
+    const gap = isFinite(gut) ? Math.round(gut * 100) - Math.round(P * 100) : NaN;
+    $("out6").innerHTML =
+      (isFinite(gap) ? `${t.gap} = ${pct(gut)} − ${pct(P)} = <b>${gap > 0 ? "+" : ""}${gap} ${t.pp}</b><br>` : `${t.noGut}<br>`) +
+      `${t.gutCalc}: G = ${fmt(Gb)}, P = ${pct(Pb)}<br>` +
+      `${t.cross} ${fmt(a / 2)} : ${fmt(b)} → ${pct(Plo)}; ${t.dbl} ${fmt(2 * a)} : ${fmt(b)} → ${pct(Phi)}`;
 
-    var html = '<div class="axis"></div><div class="band" style="left:' + (Plo * 100) + '%;width:' + Math.max(0.6, (Phi - Plo) * 100) + '%"></div>';
-    [0, 25, 50, 75, 100].forEach(function (t) { html += '<div class="tick' + (t === 100 ? ' last' : '') + '" style="left:' + t + '%">' + t + ' %</div>'; });
-    html += '<div class="mark calc2" style="left:' + (P * 100) + '%"><span>Rechnung</span></div>';
-    if (isFinite(gut)) html += '<div class="mark gut" style="left:' + (gut * 100) + '%"><span>Bauch</span></div>';
+    let html = `<div class="axis"></div><div class="band" style="left:${Plo * 100}%;width:${Math.max(0.6, (Phi - Plo) * 100)}%"></div>`;
+    html += [0, 25, 50, 75, 100].map((v) => `<div class="tick${v === 0 ? " first" : v === 100 ? " last" : ""}" style="left:${v}%">${v} %</div>`).join("");
+    html += `<div class="mark res" style="left:${P * 100}%"><span>${t.mRes}</span></div>`;
+    if (isFinite(gut)) html += `<div class="mark gut" style="left:${Math.min(100, Math.max(0, gut * 100))}%"><span>${t.mGut}</span></div>`;
     sc.innerHTML = html;
 
-    var d = [];
+    const d = [], range = `${pct(Plo)}–${pct(Phi)}`;
     if (isFinite(gut)) {
-      if (gut > Phi + 0.005) d.push("Ihr Bauchgefühl liegt <b>über</b> dem ganzen Bereich der Gegenprobe (" + pct(Plo) + "–" + pct(Phi) + "). Die Gewissheit stammt nicht aus den Belegen.");
-      else if (gut < Plo - 0.005) d.push("Ihr Bauchgefühl liegt <b>unter</b> dem Bereich der Gegenprobe (" + pct(Plo) + "–" + pct(Phi) + "). Auch das ist ein Bias, etwa Pessimismus oder Katastrophisieren.");
-      else d.push("Ihr Bauchgefühl liegt im Bereich der Gegenprobe (" + pct(Plo) + "–" + pct(Phi) + "). Hier zeigt sich kein großer Bias – oder die Schätzungen in Schritt 3 und 4 tragen ihn schon in sich. Lassen Sie sie von einer zweiten Person prüfen.");
-      if (Math.abs(gut - Pb) < Math.abs(gut - P)) d.push("Die Bauchrechnung (" + pct(Pb) + ") liegt näher an Ihrem Gefühl als die Rechnung. Ihr Gefühl rechnet vermutlich ohne Basisrate und ohne Gegenbelege.");
+      if (gut > Phi + 0.005) d.push(t.dAbove(range));
+      else if (gut < Plo - 0.005) d.push(t.dBelow(range));
+      else d.push(t.dIn(range));
+      if (Math.abs(gut - Pb) < Math.abs(gut - P)) d.push(t.dGutCloser(pct(Pb)));
     }
-    if (a < 50 && Pb > P + 0.1) d.push("<b>Basisrate:</b> Mit 1 : 1 statt " + fmt(a) + " : " + fmt(b) + " käme deutlich mehr heraus. Wer die Außensicht übergeht, überschätzt seltene Erklärungen.");
-    if (nNull) d.push("<b>" + nNull + (nNull === 1 ? " Beleg sagt" : " Belege sagen") + " fast nichts</b> (F zwischen 0,8 und 1,25). Sie wären auch ohne H zu erwarten; als Bestätigung gezählt, sind sie Bestätigungsfehler beim Bewerten.");
-    if (nEv && !nContra) d.push('<span class="warn"><b>Kein Gegenbeleg.</b></span> Suchen Sie mindestens einen Beleg, der gegen H spricht. Fehlt er, ist das oft der Bestätigungsfehler beim Suchen.');
-    if (nCopy) d.push("<b>" + nCopy + (nCopy === 1 ? " Kopie" : " Kopien") + "</b> mit F = 1 gerechnet. Zehnmal dieselbe Quelle ist ein Beleg, nicht zehn.");
-    if (nEv < 3) d.push("Das Übungsblatt verlangt mindestens drei Belege.");
-    diag.innerHTML = d.map(function (s) { return "<li>" + s + "</li>"; }).join("");
+    if (a < 50 && Pb > P + 0.1) d.push(t.dBase(`${fmt(a)} : ${fmt(b)}`));
+    if (nNull) d.push(t.dNull(nNull));
+    if (nEv && !nContra) d.push(t.dNoContra);
+    if (nCopy) d.push(t.dCopy(nCopy));
+    if (nEv < 3) d.push(t.dFew);
+    diag.innerHTML = d.map((s) => `<li>${s}</li>`).join("");
 
-    // Schritt 7
-    var need = b / post;
-    $("out7").innerHTML = "Faktor bis 50 % = b ÷ (a·G) = " + fmt(b) + " ÷ " + fmt(post) + " = <b>×" + fmt(need) + "</b><br>" +
-      (need > 1 ? "Ein Beleg mit diesem Faktor würde Sie auf 50 % bringen. Er müsste " + (need >= 10 ? "sehr stark" : need >= 3 ? "deutlich" : "nur mäßig") + " für H sprechen."
-                : "Er ist kleiner als 1: So stark müsste ein Gegenbeleg sein, um Sie auf 50 % herunterzuholen (×" + fmt(need) + " entspricht 1 : " + fmt(1 / need) + ").");
+    const need = b / post;
+    $("out7").innerHTML = `${t.need} = ${fmt(b)} ÷ ${fmt(post)} = <b>×${fmt(need)}</b><br>` +
+      (need > 1 ? t.needUp(t.strengths[need >= 10 ? 2 : need >= 3 ? 1 : 0]) : t.needDown(fmt(need), fmt(1 / need)));
     save();
   }
 
-  document.addEventListener("input", function (ev) {
-    var t = ev.target;
-    if (t.dataset && t.dataset.k) {
-      var e = state.ev[+t.dataset.i];
-      if (t.dataset.k === "c") e.c = t.checked; else e[t.dataset.k] = t.value;
+  function setLang(l) { lang = l; clearArmed = false; fill(); }
+
+  document.addEventListener("input", (ev) => {
+    const el = ev.target;
+    if (el.dataset && el.dataset.k) {
+      const e = state.ev[+el.dataset.i];
+      if (el.dataset.k === "c") e.c = el.checked; else e[el.dataset.k] = el.value;
       compute(); return;
     }
-    if (["h", "nh", "ref", "beleg", "verf", "gut", "a"].indexOf(t.id) >= 0) { state[t.id] = t.value; compute(); }
+    if (["h", "nh", "ref", "beleg", "verf", "gut", "a"].includes(el.id)) { state[el.id] = el.value; compute(); }
   });
-  document.addEventListener("click", function (ev) {
-    var t = ev.target;
-    if (t.dataset && t.dataset.del !== undefined) { state.ev.splice(+t.dataset.del, 1); fill(); }
+  document.addEventListener("click", (ev) => {
+    const el = ev.target;
+    if (el.dataset && el.dataset.del !== undefined) { state.ev.splice(+el.dataset.del, 1); fill(); }
+    if (el.id !== "clear" && clearArmed) { clearArmed = false; texts(); }
   });
-  $("add").onclick = function () { state.ev.push({ t: "", x: "", y: "", c: false }); fill(); };
-  $("lock").onclick = function () { state.locked = !state.locked; fill(); };
-  $("ex1").onclick = function () { state = JSON.parse(JSON.stringify(EXAMPLES.ex1)); fill(); };
-  $("ex2").onclick = function () { state = JSON.parse(JSON.stringify(EXAMPLES.ex2)); fill(); };
-  $("clear").onclick = function () { if (confirm("Alle Eingaben löschen?")) { state = JSON.parse(JSON.stringify(EMPTY)); fill(); } };
-  $("print").onclick = function () { window.print(); };
+  $("add").onclick = () => { state.ev.push(blankEv()); fill(); };
+  $("lock").onclick = () => { state.locked = !state.locked; fill(); };
+  $("ex1").onclick = () => { state = clone(EX[lang].ex1); fill(); };
+  $("ex2").onclick = () => { state = clone(EX[lang].ex2); fill(); };
+  $("clear").onclick = () => {
+    if (clearArmed) { state = clone(EMPTY); clearArmed = false; fill(); }
+    else { clearArmed = true; texts(); }
+  };
+  $("lang-de").onclick = () => setLang("de");
+  $("lang-en").onclick = () => setLang("en");
 
   state = load();
+  if (location.hash === "#en") lang = "en";
+  if (location.hash === "#de") lang = "de";
+  const fresh = !state.h && !state.a && state.ev.every((e) => !e.t && e.x === "" && e.y === "");
+  if (fresh) state = clone(EX[lang].ex1);
   fill();
-})();
+}
 </script>
 </body>
 </html>
