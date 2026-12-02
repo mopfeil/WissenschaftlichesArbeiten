@@ -35,6 +35,7 @@ lindern.
   \ite Bias und Noise -- und was dagegen hilft
   \ite die Replikationskrise
   \ite Bayes gegen Bias: der Bias-Rechner
+  \ite was allgemein gegen Biases hilft
   \ite Bias-Jagd in einem echten Artikel
 \ei
 \end{description}
@@ -57,9 +58,21 @@ lindern.
   \item Den Ablauf an einer Testperson ausprobieren: Erst den Stapel heben,
     dann das Gewicht in Gramm schätzen und notieren, dann Gummiband
     lösen und nur die oberste Schachtel heben.
-  \item \textbf{Artikel für die Bias-Jagd auswählen} (siehe unten) und
-    eine Woche vorher als PDF verschicken mit der Bitte, ihn einmal zu
-    lesen.
+  \item \textbf{Material für die Bias-Jagd.} Vorschlag, auf Übungsblatt
+    Teil~A mit QR-Codes: der frei zugängliche Zeitungsartikel
+    \enquote{Darum sollte man sein Smartphone nie auf den Tisch legen}
+    \parencite{deutschbein2026techbook} und die Studie dahinter
+    \parencite{ward2017braindrain}. Der Artikel spitzt eine Einzelstudie
+    zu einer Verhaltensregel zu und erwähnt keine der späteren
+    Replikationen, die keinen Effekt fanden
+    \parencite{hartmann2020smartphone,ruizpardo2022braindrain}. Die
+    Gruppe sieht damit beide Ebenen: Verzerrung in der Studie und in der
+    Berichterstattung. Englische Fassung: die Pressemitteilung der
+    Universität \parencite{utnews2017braindrain}. Den Artikel vorher
+    aufrufen und als PDF sichern, falls er offline geht oder hinter einer
+    Bezahlschranke verschwindet; den Link eine Woche vorher verschicken
+    mit der Bitte, ihn einmal zu lesen.
+  \item Alternativ einen Fachartikel nach den Kriterien unten auswählen.
 \end{checkliste}
 
 \textbf{Auswahlkriterien für den Artikel der Bias-Jagd}
@@ -130,11 +143,14 @@ Artikel wird zur Hausaufgabe.
   Misdirection; Noise und Entscheidungshygiene; Gegenmittel
   (Blind-Design, Präregistrierung); Replikationskrise; Bias-Rechner mit
   dem Beispiel Mitbewohnerin (5~Min.; das Barockmusik-Beispiel nach dem
-  Aufwärmen auflösen).
+  Aufwärmen auflösen; die Herleitung des Bayes-Faktors nur zeigen, wenn
+  LE~6 nicht mehr präsent ist); Überblick über allgemeine Gegenmittel
+  (2~Min., Rest zum Nachlesen).
 \item[55--80 · Bias-Jagd.] Aufwärmen am fiktiven Kurztext (5~Min.), dann
-  identifizieren Zweiergruppen im ausgewählten Artikel mindestens zwei
-  Bias-anfällige Stellen und begründen sie (Raster auf dem Übungsblatt
-  Teil~A, Aufgaben~1 und~2).
+  identifizieren Zweiergruppen im Zeitungsartikel zur Smartphone-Studie
+  und in der Studie selbst mindestens zwei Bias-anfällige Stellen und
+  begründen sie (Raster auf dem Übungsblatt Teil~A, Aufgaben~1 und~2).
+  Zum Schluss die Auflösung: die Replikationen.
 \item[80--90 · Selbstbezug.] Übungsblatt Teil~B und Teil~C austeilen.
   Welcher Bias droht im \emph{eigenen} geplanten Forschungsprozess, und
   wie begrenze ich ihn? (Aufgabe~3) Den Bias-Rechner an einer eigenen
@@ -556,17 +572,72 @@ für einen eigenen Bias (Übungsblatt Teil~C) sowie eine Browser-Fassung
 (\texttt{material/LE08/bias\_rechner.html}), die alle Schritte
 mitrechnet.}
 \begin{description}
-\item[{\rot\bf Erinnerung LE 6: Bayes in Chancenform}]~\\[-\lblskip]
+\item[{\rot\bf Der Bayes-Faktor, kurz hergeleitet}]~\\
+\small
+Satz von Bayes (LE~6), einmal für $H$ und einmal für das Gegenteil
+$\bar H$ (\enquote{nicht $H$}), jeweils nach einem Beleg $E$:
 \[
-\text{Chance nachher} \;=\; \text{Chance vorher (Basisrate)} \;\times\;
-\underbrace{\frac{P(\text{Beleg}\mid H)}{P(\text{Beleg}\mid \text{nicht }H)}}_{\text{Bayes-Faktor}}
+P(H\mid E)=\frac{P(E\mid H)\cdot P(H)}{P(E)}
+\qquad\qquad
+P(\bar H\mid E)=\frac{P(E\mid \bar H)\cdot P(\bar H)}{P(E)}
+\]
+Die linke Gleichung durch die rechte teilen; $P(E)$ kürzt sich weg:
+\[
+\underbrace{\frac{P(H\mid E)}{P(\bar H\mid E)}}_{\text{Chance nachher}}
+\;=\;
+\underbrace{\frac{P(H)}{P(\bar H)}}_{\text{Chance vorher}}
+\;\times\;
+\underbrace{\frac{P(E\mid H)}{P(E\mid \bar H)}}_{\text{Bayes-Faktor } F}
 \]
 \bi
-  \ite Chance $a:b$ heißt Wahrscheinlichkeit $a\,/\,(a+b)$
-  \ite Faktor über 1: Beleg spricht für $H$; genau 1: Beleg sagt
-    \emph{nichts}; unter 1: Beleg spricht gegen $H$
-  \ite mehrere \textbf{unabhängige} Belege: Faktoren multiplizieren
+  \ite man muss nicht wissen, wie häufig der Beleg \emph{insgesamt} ist --
+    nur, wie typisch er \emph{unter $H$} und \emph{unter $\bar H$} ist
+  \ite Chance $a:b$ heißt Wahrscheinlichkeit $a\,/\,(a+b)$; zwei
+    unabhängige Belege: $F_1\times F_2$
 \ei
+\normalsize
+\nsl{Die Herleitung braucht nur den Satz von Bayes aus LE~6, zweimal
+hingeschrieben. Teilt man die Gleichung für $H$ durch die für das
+Gegenteil, fällt der unbequemste Term heraus: $P(E)$, die
+Gesamthäufigkeit des Belegs, die man im Alltag fast nie kennt. Übrig
+bleiben die Chance vorher und der Bayes-Faktor. Der Bayes-Faktor fragt
+nicht, ob ein Beleg \emph{zu} $H$ passt, sondern ob er zu $H$
+\emph{besser} passt als zum Gegenteil. Genau diese zweite Hälfte der
+Frage lässt der Bestätigungsfehler weg. Dass man bei mehreren Belegen
+multiplizieren darf, setzt voraus, dass sie (gegeben $H$ und gegeben
+$\bar H$) unabhängig sind; deshalb zählen Kopien mit Faktor~1.}
+\os{\newpage}
+
+\item[{\rot\bf Was die Zahlen in Worten heißen}]~\\[-\lblskip]
+\small
+\begin{center}
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{0.2\textwidth}p{0.7\textwidth}@{}}
+\toprule
+\textbf{Zeichen} & \textbf{in Worten} \\
+\midrule
+$P(E\mid H)$ & \enquote{Wahrscheinlichkeit des Belegs, \emph{gegeben} $H$}: Wie typisch ist der Beleg, \emph{wenn} $H$ stimmt? \\
+$x$ von 10 & dasselbe als Häufigkeit: \enquote{An 10 Tagen, an denen $H$ stimmt, sähe ich den Beleg an $x$.} $\;x=10\cdot P(E\mid H)$ \\
+$y$ von 10 & \enquote{An 10 Tagen, an denen $H$ \emph{nicht} stimmt, sähe ich ihn an $y$.} $\;y=10\cdot P(E\mid\bar H)$ \\
+$F=x/y$ & \enquote{Der Beleg ist unter $H$ $F$-mal so typisch wie ohne $H$.} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\bi
+  \ite $F>1$: spricht für $H$ \quad $F\approx1$: sagt nichts, egal wie
+    gut er passt \quad $F<1$: spricht dagegen
+  \ite Vorsicht, nicht umdrehen: $P(E\mid H)\neq P(H\mid E)$. \enquote{Wer
+    sauer ist, sagt oft wenig} heißt nicht \enquote{Wer wenig sagt, ist
+    sauer}
+\ei
+\normalsize
+\nsl{Die Häufigkeitsform \enquote{$x$ von 10} folgt dem Befund von
+\textcite{gigerenzerhoffrage1995} aus LE~6: Natürliche Häufigkeiten
+werden viel öfter richtig verarbeitet als bedingte Wahrscheinlichkeiten.
+Der senkrechte Strich wird \enquote{gegeben} oder \enquote{unter der
+Bedingung} gelesen. Die häufigste Verwechslung ist die Umkehrung der
+Bedingung; sie steckt auch hinter der Fehldeutung des p-Werts im zweiten
+Beispiel.}
 \os{\newpage}
 
 \item[{\rot\bf Wo der Bias in der Rechnung steckt}]~\\[-\lblskip]
@@ -605,83 +676,190 @@ Rückschaufehler & Bauchgefühl nie notiert & Bauchgefühl \emph{vor} dem Rechne
 \end{enumerate}
 \os{\newpage}
 
-\item[{\rot\bf Beispiel: \enquote{Meine Mitbewohnerin ist sauer auf mich}}]~\\[-\lblskip]
-\begin{center}
-\small
-\renewcommand{\arraystretch}{1.15}
-\begin{tabular}{@{}p{0.47\textwidth}ccc@{}}
-\toprule
-\textbf{Schritt} & \textbf{$x$ : $y$ (von 10)} & \textbf{Faktor} & \textbf{Chance} \\
-\midrule
-Bauchgefühl (notiert) & & & 80\,\% \\
-Basisrate: an etwa 10 von 100 Tagen ist sie sauer auf mich & & & $1:9$ \\
-antwortet auf meine Nachricht nur mit \enquote{ok} & $6:3$ & $\times2$ & $2:9$ \\
-hat ihre Zimmertür zugemacht (macht sie fast immer) & $9:9$ & $\times1$ & $2:9$ \\
-sagt beim Frühstück wenig & $6:4$ & $\times1{,}5$ & $3:9$ \\
-bringt mir ungefragt einen Kaffee mit & $1:4$ & $\times0{,}25$ & $0{,}75:9$ \\
-\midrule
-Rechnung: $0{,}75\,/\,9{,}75$ & & & \textbf{8\,\%} \\
-\bottomrule
-\end{tabular}
-\end{center}
+\item[{\rot\bf Beispiel 1: \enquote{Meine Mitbewohnerin ist sauer auf mich}}]~\\[-\lblskip]
 \bi
-  \ite \enquote{Bauchrechnung}: Chance $1:1$, Tür mitgezählt, Kaffee
-    vergessen: $1\cdot2\cdot1\cdot1{,}5 = 3:1$, also 75\,\%
-  \ite Lindern: Faktor bis 50\,\% $= 9/0{,}75 = 12$ -- nur eine direkte
-    Aussage wäre so stark. Verfahren: fragen statt deuten
+  \ite $H$: Sie ist heute sauer auf mich. \quad $\bar H$: Sie ist es nicht
+    (müde, im Stress, schlechte Laune aus anderem Grund).
+  \ite \textbf{Bauchgefühl}, notiert \emph{vor} dem Rechnen: \textbf{80\,\%}
+  \ite \textbf{Basisrate} in Worten: \enquote{Wenn ich an 100 gewöhnliche
+    WG-Tage denke, ist sie an etwa 10 sauer auf mich und an 90 nicht.}
+  \ite Chance vorher $10:90=1:9$: auf einen \enquote{sauren} Tag kommen neun
+    normale; das sind 10\,\%
 \ei
-\nsl{Das Beispiel ist erfunden, die Muster sind es nicht. Die
-\enquote{Bauchrechnung} zeigt, wie aus 8\,\% gefühlte 80\,\% werden: Die
-Basisrate wird übergangen, die zugemachte Tür fühlt sich wie ein Beleg an,
-obwohl sie es an jedem anderen Tag genauso wäre, und der Kaffee, der
-nicht ins Bild passt, wird gar nicht erst gezählt. Mit halber Basisrate
-($0{,}5:9$ vorher) ergibt die Rechnung 4\,\%, mit doppelter 14\,\%; das
-Bauchgefühl liegt weit außerhalb. Die Rechnung beweist nicht, dass die
-Mitbewohnerin nicht sauer ist. Sie zeigt, dass die eigene Gewissheit
-nicht aus den Belegen stammt, und sie sagt, welcher Beleg die Frage
-klären würde. Antwortet sie auf die direkte Frage \enquote{Nein, alles
-gut} ($3:9$ von 10, Faktor $\tfrac13$), sinkt die Chance auf $1:36$, also
-knapp 3\,\%.}
+\begin{center}
+\begin{tikzpicture}[x=9mm,y=9mm]
+  \foreach \i in {0,...,9}{
+    \ifnum\i=0 \fill[rwuviolet] (\i,0) rectangle +(0.8,0.8);
+    \else \fill[rwugray!35] (\i,0) rectangle +(0.8,0.8); \fi}
+  \node[right,font=\sffamily\small] at (10,0.4) {1 von 10 Tagen: Chance $1:9$};
+\end{tikzpicture}
+\end{center}
+\nsl{Das Beispiel ist erfunden, die Muster sind es nicht. Die Basisrate
+ist der Schritt, den das Bauchgefühl am häufigsten überspringt: Im
+konkreten Moment fühlt sich die Frage wie ein Münzwurf an (\enquote{sie
+ist sauer oder nicht}), also $1:1$. Die Außensicht fragt dagegen, wie oft
+so etwas an gewöhnlichen Tagen vorkommt.}
 \os{\newpage}
 
-\item[{\rot\bf Beispiel: \enquote{Barockmusik steigert die Konzentration}}]~\\[-\lblskip]
-\begin{center}
+\item[{\rot\bf Beispiel 1: die Belege in Worten (1)}]~\\
 \small
+\textbf{Beleg 1: Sie antwortet auf meine Nachricht nur mit \enquote{ok}.}
+\bi
+  \ite $x=6$: \enquote{An 10 Tagen, an denen sie sauer ist, antwortet sie an
+    etwa 6 so knapp} -- $P(\text{ok}\mid\text{sauer})=0{,}6$
+  \ite $y=3$: \enquote{An 10 normalen Tagen antwortet sie an etwa 3 so
+    knapp (Vorlesung, Stress)} -- $P(\text{ok}\mid\text{nicht sauer})=0{,}3$
+  \ite $F=6/3=2$: \enquote{ok} ist an sauren Tagen doppelt so typisch.
+    Chance $1:9\times2=\mathbf{2:9}$, also 18\,\%
+\ei
+\textbf{Beleg 2: Sie hat ihre Zimmertür zugemacht.}
+\bi
+  \ite $x=9$, $y=9$: Die Tür ist an 9 von 10 Tagen zu, \emph{ob sie sauer
+    ist oder nicht}
+  \ite $F=9/9=1$: Der Beleg passt perfekt zu $H$ -- aber genauso gut zum
+    Gegenteil. Chance bleibt $\mathbf{2:9}$
+  \ite hier wirkt der Bestätigungsfehler beim Bewerten: \enquote{passt zu
+    $H$} wird mit \enquote{spricht für $H$} verwechselt
+\ei
+\normalsize
+\os{\newpage}
+
+\item[{\rot\bf Beispiel 1: die Belege in Worten (2)}]~\\
+\small
+\textbf{Beleg 3: Sie sagt beim Frühstück wenig.}
+\bi
+  \ite $x=6$: an 6 von 10 sauren Tagen; \quad $y=4$: an 4 von 10 normalen
+    Tagen (morgens ist sie oft müde)
+  \ite $F=6/4=1{,}5$: ein schwacher Beleg. Chance $2:9\times1{,}5=\mathbf{3:9}$,
+    also 25\,\%
+\ei
+\textbf{Beleg 4: Sie bringt mir ungefragt einen Kaffee mit.}
+\bi
+  \ite $x=1$: \enquote{An 10 Tagen, an denen sie sauer ist, macht sie das
+    höchstens an einem}; \quad $y=4$: an etwa 4 von 10 normalen Tagen
+  \ite $F=1/4=0{,}25$: Der Kaffee ist an normalen Tagen viermal so typisch,
+    ein \textbf{Gegenbeleg}. Chance $3:9\times0{,}25=\mathbf{0{,}75:9}$
+\ei
+\textbf{Ergebnis:} $G=2\times1\times1{,}5\times0{,}25=0{,}75$; \;
+$P=0{,}75\,/\,(0{,}75+9)=0{,}75\,/\,9{,}75\approx\mathbf{8\,\%}$
+\normalsize
+\nsl{Der Kaffee ist der Beleg, den das Bauchgefühl gar nicht erst
+\enquote{sieht}, weil er nicht zur Frage passt: Bestätigungsfehler beim
+Suchen. Erst die Regel \enquote{mindestens ein Gegenbeleg} holt ihn in
+die Rechnung.}
+\os{\newpage}
+
+\item[{\rot\bf Beispiel 1: Woher kommen die 80\,\%?}]~\\[-\lblskip]
+\small
+\begin{center}
 \renewcommand{\arraystretch}{1.15}
-\begin{tabular}{@{}p{0.5\textwidth}ccc@{}}
+\begin{tabular}{@{}p{0.42\textwidth}p{0.22\textwidth}p{0.22\textwidth}@{}}
 \toprule
-\textbf{Schritt} & \textbf{$P(E\mid H)$ : $P(E\mid\text{nicht }H)$} & \textbf{Faktor} & \textbf{$P(H)$} \\
+ & \textbf{Bauchrechnung} & \textbf{Rechnung} \\
 \midrule
-Bauchgefühl: \enquote{signifikant, also zu 95\,\% wahr} & & & 95\,\% \\
-Basisrate: überraschender Effekt aus kleiner Studie, $1:9$ & & & 10\,\% \\
-signifikant in \emph{einem vorab festgelegten} Maß & $0{,}35:0{,}05$ & $\times7$ & 44\,\% \\
-signifikant in einem von \emph{zwölf} Maßen (Teil~A) & $0{,}80:0{,}46$ & $\times1{,}7$ & \textbf{16\,\%} \\
+Chance vorher & $1:1$ (Münzwurf) & $1:9$ (Außensicht) \\
+\enquote{ok}, Frühstück & $\times2\times1{,}5$ & $\times2\times1{,}5$ \\
+Tür & als Beleg gefühlt & $\times1$ \\
+Kaffee & nicht bemerkt & $\times0{,}25$ \\
 \midrule
-präregistrierte Replikation signifikant & $0{,}80:0{,}05$ & $\times16$ & 76\,\% \\
-\quad \ldots{} oder nicht signifikant & $0{,}20:0{,}95$ & $\times0{,}21$ & 4\,\% \\
+Ergebnis & $3:1$, also \textbf{75\,\%} & $0{,}75:9$, also \textbf{8\,\%} \\
 \bottomrule
 \end{tabular}
 \end{center}
 \bi
-  \ite zwölf Maße: Ohne Effekt wird mindestens eines in
-    $1-0{,}95^{12}=46\,\%$ der Fälle signifikant -- p-Hacking schrumpft
-    den Faktor
-  \ite Lindern: Faktor bis 50\,\% $=9/1{,}7\approx5$; eine
-    präregistrierte Replikation liefert ihn
+  \ite Lücke $80-8=72$ Prozentpunkte; Gegenprobe mit halber und doppelter
+    Basisrate: 4--14\,\%
+  \ite \textbf{Lindern:} Faktor bis 50\,\% $=9/0{,}75=12$ -- ein Beleg, der
+    an sauren Tagen zwölfmal so typisch ist. Das leistet nur eine direkte
+    Auskunft. \emph{Verfahren:} fragen statt Zeichen deuten
+  \ite Antwort \enquote{Nein, alles gut}: $x=3$, $y=9$, $F=\tfrac13$
+    $\Rightarrow$ $0{,}25:9$, knapp 3\,\%
 \ei
-\nsl{Das Beispiel greift den fiktiven Kurzbericht aus Teil~A und die
-Tabelle \enquote{Wie viele signifikante Befunde stimmen?} aus LE~6 auf.
-Power 0,35 entspricht einer typisch kleinen Studie. Mit einem einzigen,
-vorab festgelegten Maß ist ein signifikanter Befund ein Beleg mit Faktor~7;
-bei zwölf Maßen, von denen nur das signifikante berichtet wird, liegt die
-Chance auf einen Zufallstreffer ohne Effekt bei 46\,\%, und auch mit
-Effekt wird nicht jedes Mal eines signifikant (hier mit 80\,\% angesetzt).
-Der Faktor sinkt auf etwa~1,7. Das nachträgliche Aufstocken der
-Stichprobe würde ihn weiter drücken. Die zweite Hälfte der Tabelle
-rechnet von 16\,\% weiter: Eine präregistrierte Replikation mit Power
-0,80 ist der Beleg, der die Frage in die eine oder andere Richtung
-entscheidet. Hier wird sichtbar, warum Präregistrierung ein Gegenmittel
-ist: Sie hält den Bayes-Faktor eines signifikanten Befunds groß.}
+\normalsize
+\nsl{Die Bauchrechnung landet bei 75\,\% und damit fast beim notierten
+Bauchgefühl. Das ist der Kern der Methode: Sie zerlegt die Lücke in
+benannte Teile (Basisrate übergangen, Faktor-1-Beleg mitgezählt,
+Gegenbeleg übersehen). Die Rechnung beweist nicht, dass die
+Mitbewohnerin nicht sauer ist. Sie zeigt, dass die eigene Gewissheit
+nicht aus den Belegen stammt, und sagt, welcher Beleg die Frage klären
+würde.}
+\os{\newpage}
+
+\item[{\rot\bf Beispiel 2: \enquote{Barockmusik steigert die Konzentration}}]~\\
+\small
+Der fiktive Bericht aus Teil~A: zwölf Konzentrationsmaße, eines
+signifikant, nur dieses berichtet.
+\bi
+  \ite $H$: Der Effekt ist echt. \quad $\bar H$: Es gibt keinen Effekt; der
+    Befund ist Zufall.
+  \ite \textbf{Bauchgefühl:} \enquote{$p<0{,}05$, also zu 95\,\% wahr} --
+    das ist die umgedrehte Bedingung:
+    \bi
+      \ite $p<0{,}05$ heißt: $P(\text{so ein Ergebnis}\mid\text{kein Effekt})<5\,\%$
+      \ite gefühlt wird: $P(\text{kein Effekt}\mid\text{so ein Ergebnis})<5\,\%$
+    \ei
+  \ite \textbf{Basisrate} in Worten: \enquote{Von 100 überraschenden Effekten
+    aus kleinen Studien halten etwa 10.} Chance vorher $1:9$ (LE~6:
+    \enquote{Wie viele signifikante Befunde stimmen?})
+\ei
+\normalsize
+\os{\newpage}
+
+\item[{\rot\bf Beispiel 2: der Beleg in Worten}]~\\
+\small
+\textbf{Fall A: ein einziges, vorab festgelegtes Maß ist signifikant.}
+\bi
+  \ite $P(E\mid H)=0{,}35$ (Power): \enquote{Gibt es den Effekt, findet eine
+    kleine Studie ihn in 35 von 100 Fällen.}
+  \ite $P(E\mid\bar H)=0{,}05$ ($\alpha$): \enquote{Gibt es ihn nicht, wird
+    sie trotzdem in 5 von 100 Fällen signifikant.}
+  \ite $F=0{,}35/0{,}05=7$; Chance $7:9$, also 44\,\%
+\ei
+\textbf{Fall B (der Bericht): eines von zwölf Maßen ist signifikant.}
+\bi
+  \ite $P(E\mid H)\approx0{,}80$: \enquote{Mit Effekt wird bei zwölf Maßen
+    mindestens eines in etwa 80 von 100 Studien signifikant} (Annahme)
+  \ite $P(E\mid\bar H)=1-0{,}95^{12}=0{,}46$: \enquote{Ohne Effekt hat jedes
+    Maß 5\,\% Chance auf einen Zufallstreffer; bei zwölf Versuchen klappt
+    es in 46 von 100 Studien.}
+  \ite $F=0{,}80/0{,}46\approx1{,}74$; Chance $1{,}74:9$, also
+    $\mathbf{16\,\%}$ -- die elf verschwiegenen Maße sind der Gegenbeleg
+\ei
+\normalsize
+\nsl{Power 0,35 entspricht einer typisch kleinen Studie (LE~6). Die 80\,\%
+in Fall~B sind eine Annahme: Auch mit Effekt wird nicht jedes Mal eines
+der Maße signifikant, aber deutlich öfter als mit einem einzigen Maß. Das
+nachträgliche Aufstocken der Stichprobe würde $P(E\mid\bar H)$ weiter
+erhöhen und den Faktor weiter drücken. Präregistrierung wirkt, weil sie
+den Bayes-Faktor eines signifikanten Befunds groß hält.}
+\os{\newpage}
+
+\item[{\rot\bf Beispiel 2: Lücke und Lindern}]~\\[-\lblskip]
+\small
+\bi
+  \ite Lücke: $95-16=79$ Prozentpunkte; Gegenprobe 9--28\,\%
+  \ite woher: p-Wert als $P(H\mid E)$ gelesen, Basisrate übergangen,
+    zwölf Versuche wie einer gezählt
+  \ite \textbf{Lindern:} Faktor bis 50\,\% $=9/1{,}74\approx5{,}2$. Welcher
+    Beleg leistet das? Eine \textbf{präregistrierte Replikation} mit einem
+    Maß und Power 0,80:
+\ei
+\begin{center}
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{0.27\textwidth}p{0.36\textwidth}cc@{}}
+\toprule
+\textbf{Ergebnis} & \textbf{in Worten} & \textbf{$F$} & \textbf{$P(H)$} \\
+\midrule
+signifikant & mit Effekt in 80, ohne in 5 von 100 & $0{,}80/0{,}05=16$ & 76\,\% \\
+nicht signifikant & mit Effekt in 20, ohne in 95 von 100 & $0{,}20/0{,}95=0{,}21$ & 4\,\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+\bi
+  \ite \emph{Verfahren:} Präregistrierung, Blindbewertung, feste
+    Stichprobengröße -- dann entscheidet ein einziger Befund
+\ei
+\normalsize
 \os{\newpage}
 \end{description}
 
@@ -692,6 +870,76 @@ gegenüber und fragt am Ende: Welcher Beleg würde mich umstimmen, und wie
 komme ich an ihn?
 \end{merkbox}
 \os{\newpage}
+
+%==============================================================================
+\section{Was allgemein gegen Biases hilft}
+%==============================================================================
+\nsl{Der Bias-Rechner ist ein Werkzeug unter mehreren. Allen wirksamen
+Gegenmitteln ist gemeinsam, dass sie eine \emph{Handlung} vorschreiben
+und nicht bloß Aufmerksamkeit verlangen. Die Anweisung, unvoreingenommen
+zu sein, ändert wenig. Die Anweisung, aktiv Gründe für das Gegenteil zu
+suchen, verringert dagegen nachweislich die Verzerrung bei der Bewertung
+von Belegen \parencite{lord1984considering}. Die \emph{Außensicht} fragt,
+wie es bei vergleichbaren Vorhaben anderer ausgegangen ist, statt die
+eigenen Pläne von innen fortzuschreiben \parencite{kahnemanlovallo1993};
+sie ist die Basisrate des Bias-Rechners. Das \emph{Pre-mortem} lässt ein
+Team vor dem Start annehmen, das Projekt sei gescheitert, und Gründe
+dafür aufschreiben \parencite{klein2007premortem}; es macht
+Einwände sagbar, die sonst aus Gruppendruck unterbleiben.
+Aufgeschriebene Vorhersagen mit Wahrscheinlichkeiten erlauben es, die
+eigene Treffsicherheit später zu prüfen. Tetlock und Gardner zeigen, dass
+gute Prognostiker genau so arbeiten: Außensicht zuerst, dann in kleinen
+Schritten aktualisieren, Ergebnisse protokollieren
+\parencite{tetlock2015superforecasting}. Gegen den Hot-Cold-Empathy-Gap
+hilft, Entscheidungen nicht im heißen Zustand zu fällen oder sie vorher
+im kalten Zustand festzulegen. Dass sich das Urteilen auch trainieren
+lässt, zeigen \textcite{morewedge2015debiasing}: Schon ein einziges
+Training (ein Lernspiel oder ein Video) verringerte mehrere Verzerrungen
+messbar, und der Effekt war auch Wochen später noch nachweisbar. Für die
+Forschung kommen die Verfahren aus dem Abschnitt \enquote{Gegenmittel}
+hinzu: blind messen, vorab festlegen, unabhängig urteilen.}
+\begin{description}
+\item[{\rot\bf Gegenmittel für das eigene Denken}]~\\[-\lblskip]
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{0.2\textwidth}p{0.45\textwidth}p{0.25\textwidth}@{}}
+\toprule
+\textbf{Mittel} & \textbf{so geht es} & \textbf{hilft gegen} \\
+\midrule
+Außensicht & \enquote{Wie ist es bei anderen in derselben Lage ausgegangen?} & Basisratenfehler, Planungsfehler \\
+Das Gegenteil erwägen & drei Gründe aufschreiben, warum ich falschliegen könnte & Bestätigungsfehler \\
+Pre-mortem & \enquote{Es ist ein Jahr später, das Projekt ist gescheitert. Warum?} & Selbstüberschätzung \\
+Vorhersage notieren & Erwartung mit Prozentzahl und Datum aufschreiben, später prüfen & Rückschaufehler \\
+Wett-Test & \enquote{Würde ich 10\,€ darauf setzen? Zu welcher Quote?} & Selbstüberschätzung \\
+Abkühlen & im heißen Zustand nichts entscheiden; über Nacht warten & Hot-Cold-Empathy-Gap \\
+\bottomrule
+\end{tabular}
+\end{center}
+\os{\newpage}
+
+\item[{\rot\bf Gegenmittel in Gruppe und Verfahren}]~\\[-\lblskip]
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{@{}p{0.24\textwidth}p{0.43\textwidth}p{0.23\textwidth}@{}}
+\toprule
+\textbf{Mittel} & \textbf{so geht es} & \textbf{hilft gegen} \\
+\midrule
+blind beurteilen & Namen, Bedingung, Hypothese beim Bewerten verdecken & Versuchsleitereffekt, Halo \\
+erst allein, dann gemeinsam & Einschätzungen aufschreiben, \emph{bevor} diskutiert wird & Anker, Gruppendruck, Noise \\
+Raster und Checklisten & Kriterien vorher festlegen, einzeln bewerten & Gesamteindruck, Noise \\
+Advocatus Diaboli & eine Person bekommt die Gegenrolle fest zugewiesen & Bestätigungsfehler \\
+vorab festlegen & Hypothese, Auswertung, Abbruchregel präregistrieren & p-Hacking, HARKing \\
+trainieren & Biases an Beispielen üben, mit Rückmeldung & mehrere zugleich \\
+\bottomrule
+\end{tabular}
+\end{center}
+\bi
+  \ite gemeinsam ist allen: eine \textbf{Handlung}, kein Vorsatz
+\ei
+\os{\newpage}
+\end{description}
 
 %==============================================================================
 \section{Bias-Jagd}
@@ -707,14 +955,49 @@ komme ich an ihn?
 \ei
 \os{\newpage}
 
-\item[{\rot\bf Bias-Jagd im Artikel (Zweiergruppen, 20 Min.)}]~\\[-\lblskip]
+\item[{\rot\bf Bias-Jagd: Zeitungsartikel und Studie (Zweiergruppen, 20 Min.)}]~\\[-\lblskip]
 \bi
-  \ite Übungsblatt Teil~A, Aufgabe~2: Raster
-  \ite mindestens \textbf{zwei} Bias-anfällige Stellen finden
-  \ite Seite und Zitat angeben, Bias benennen, begründen
-  \ite Welches Gegenmittel hätte geholfen? Wurde es verwendet?
-  \ite fair bleiben: Was haben die Autorinnen \emph{gut} gemacht?
+  \ite TECHBOOK, 17.\,7.\,2026: \enquote{Darum sollte man sein Smartphone
+    nie auf den Tisch legen} -- QR-Code auf Teil~A, Aufgabe~2
+  \ite dahinter: Ward et al.\ (2017), \enquote{Brain Drain}, knapp 800
+    Personen, Handy auf dem Tisch, in der Tasche oder im Nebenraum
+  \ite \textbf{Artikel:} Welche Wörter behaupten mehr, als eine Studie
+    zeigen kann? Was fehlt?
+  \ite \textbf{Studie:} Zuteilung, Verblindung, Zahl der Maße,
+    Präregistrierung?
+  \ite mindestens \textbf{zwei} Stellen: Zitat, Bias, Richtung,
+    Gegenmittel; fair bleiben: Was ist \emph{gut} gemacht?
 \ei
+\os{\newpage}
+
+\item[{\rot\bf Auflösung: Was danach geschah}]~\\[-\lblskip]
+\bi
+  \ite 2020: Teilreplikation, 302 Personen -- kein Effekt auf das
+    Gedächtnis (Hartmann et al.)
+  \ite 2022: \textbf{präregistrierte} direkte Replikation des zweiten
+    Experiments -- kein Unterschied zwischen den Ablageorten (Ruiz Pardo
+    \& Minda)
+  \ite der Artikel von 2026 erwähnt keine der beiden
+  \ite Bias-Rechner: Basisrate $1:9$, Originalbefund $\times7$
+    $\Rightarrow$ 44\,\%; nicht signifikante Replikation $\times0{,}21$
+    $\Rightarrow$ rund 14\,\%
+  \ite Handy weglegen schadet nicht -- aber die Begründung
+    \enquote{wissenschaftlich belegt} trägt nicht
+\ei
+\nsl{Die Zahlen im Bias-Rechner sind dieselben Annahmen wie im
+Barockmusik-Beispiel (Power 0,35 für die Originalstudie, 0,80 für die
+Replikation) und sollen nur die Richtung zeigen. Die Teilreplikation von
+\textcite{hartmann2020smartphone} fand bei Personen mit geringer
+Smartphone-Abhängigkeit einen Nachteil im prospektiven Gedächtnis, wenn
+das Handy sichtbar war; die Autoren selbst warnen vor festen Schlüssen.
+Die präregistrierte Replikation von \textcite{ruizpardo2022braindrain}
+verwendete dieselben Aufgaben wie das zweite Experiment von
+\textcite{ward2017braindrain} und fand weder bei der Aufgabe zur
+Arbeitsgedächtnisspanne noch bei der Go/No-Go-Aufgabe einen Unterschied.
+Der Fall zeigt den Weg vom Befund über die Pressemitteilung
+\parencite{utnews2017braindrain} zur Verhaltensregel im Zeitungsartikel
+\parencite{deutschbein2026techbook}: Jede Stufe lässt Einschränkungen weg,
+keine fügt die späteren Gegenbelege hinzu.}
 \os{\newpage}
 
 \item[{\rot\bf Selbstbezug (Einzelarbeit, 10 Min.)}]~\\[-\lblskip]
