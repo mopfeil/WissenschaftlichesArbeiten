@@ -14,7 +14,7 @@ der Woche vorwegnimmt.
 | `handouts/`      | Handout und Übungsblatt (Teil A/B) je Lehreinheit             |
 | `fonts/`         | Barlow Semi Condensed, die RWU-Hausschrift (SIL OFL)          |
 | `tools/`         | Hilfsskripte (Literaturliste aus dem Buch, Prüfskripte)       |
-| `material/`      | Live-Material zu einzelnen LE (LE 6: PPTX mit VBA, Notebook)  |
+| `material/`      | Live-Material zu einzelnen LE (LE 6: PPTX mit VBA, Notebook; LE 8: Bias-Rechner) |
 
 ## Skript, Folien, Handouts
 
@@ -34,7 +34,8 @@ der Woche vorwegnimmt.
   - Übungsblatt Teil A: zu Beginn der Stunde, verrät den Staunmoment nicht
   - Übungsblatt Teil B: nach dem Staunmoment (Reflexion, Hausaufgaben)
   - Übungsblatt Teil C: LE 4 die drei Quellen für die SIFT-Übung mit QR-Codes, LE 6
-    Zusatzaufgaben (Abfüllanlage, Bayes-Mittelwert, Schlüssel, Quellen)
+    Zusatzaufgaben (Abfüllanlage, Bayes-Mittelwert, Schlüssel, Quellen), LE 8 der
+    Bias-Rechner (zwei vorgerechnete Beispiele, Lückentext für einen eigenen Bias)
   - Zusammenfassung (Handout): am Ende der Stunde
   - Sammeldateien: [alle Teil A](pdf/WuZ_WissArbeiten_Uebungsblaetter_A.pdf),
     [alle Teil B](pdf/WuZ_WissArbeiten_Uebungsblaetter_B.pdf),
@@ -60,6 +61,11 @@ Zu LE 6 gibt es Live-Material in [material/LE06/](material/LE06/):
 - `abfuellung.csv`: die 20 Packungsgewichte (simuliert)
 - neu bauen: `python3 tools/le06_live_figuren.py`,
   `$(PPTXPY) tools/le06_live_folien.py`, `python3 tools/le06_live_notebook.py`
+
+Zu LE 8 gibt es den **Bias-Rechner** [material/LE08/bias_rechner.html](material/LE08/bias_rechner.html):
+eine einzelne HTML-Datei, läuft offline in jedem Browser. Sie rechnet die sieben Schritte von
+Übungsblatt Teil C mit (Bauchgefühl, Basisrate, Belege mit Bayes-Faktoren, Lücke, Gegenprobe,
+Faktor bis 50 %) und enthält die beiden Beispiele des Blatts. Eingaben bleiben im Browser.
 
 | LE | Thema                              | Staunmoment                        | Kernbegriff                 |
 |----|------------------------------------|------------------------------------|-----------------------------|

@@ -1,0 +1,369 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bias-Rechner</title>
+<!--
+  Bias-Rechner zu LE 8 (Kognitive Verzerrungen), Wissenschaftliches Arbeiten (WuZ).
+  Bayes in Chancenform aus LE 6, angewandt auf ein eigenes Urteil.
+  Die sieben Schritte entsprechen Übungsblatt LE 8, Teil C.
+  Eine Datei, keine externen Abhängigkeiten, läuft offline in jedem Browser.
+  Eingaben bleiben nur im eigenen Browser (localStorage), nichts wird gesendet.
+-->
+<style>
+:root {
+  --violet: #6638b6; --violet-light: #9b7dd4; --cyan: #00a9ce; --cyan-dark: #00799a;
+  --bg: #faf9fc; --card: #ffffff; --ink: #1d1a24; --muted: #6b6676; --line: #dcd6e6;
+  --good: #1f8a4c; --warn: #b45309; --bad: #b42318; --soft: #f1ecfa; --soft2: #e6f6fa;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #15131a; --card: #1e1b25; --ink: #ece9f2; --muted: #a59fb2; --line: #393444;
+    --violet: #a283e0; --violet-light: #b9a1ea; --cyan: #3cc6e6; --cyan-dark: #63d3ec;
+    --good: #4cc483; --warn: #f0a24a; --bad: #f2786d; --soft: #2a2336; --soft2: #1b2d33;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--bg); color: var(--ink);
+  font: 16px/1.5 "Barlow Semi Condensed", "Segoe UI", system-ui, -apple-system, sans-serif; }
+header { background: var(--violet); color: #fff; padding: 18px 16px 14px; }
+header .wrap { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 18px; }
+header h1 { margin: 0; font-size: 1.7rem; letter-spacing: .01em; }
+header p { margin: 0; opacity: .9; font-size: .95rem; }
+.wrap { max-width: 960px; margin: 0 auto; }
+main { padding: 16px; }
+.toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 16px; }
+button { font: inherit; border: 1px solid var(--violet); background: var(--card); color: var(--violet);
+  border-radius: 6px; padding: 6px 12px; cursor: pointer; }
+button:hover { background: var(--soft); }
+button.primary { background: var(--violet); color: #fff; }
+button.small { padding: 2px 8px; font-size: .85rem; }
+.intro { color: var(--muted); margin: 0 0 16px; }
+.step { background: var(--card); border: 1px solid var(--line); border-left: 5px solid var(--cyan);
+  border-radius: 8px; padding: 14px 16px; margin: 0 0 14px; }
+.step h2 { margin: 0 0 8px; font-size: 1.15rem; color: var(--cyan-dark); }
+.step h2 .n { display: inline-block; min-width: 1.6em; height: 1.6em; line-height: 1.6em; text-align: center;
+  border-radius: 50%; background: var(--cyan); color: #fff; margin-right: 8px; font-size: .95rem; }
+.hint { color: var(--muted); font-size: .92rem; margin: 4px 0 8px; }
+label { display: block; font-weight: 600; margin: 8px 0 3px; }
+input[type=text], input[type=number], textarea {
+  font: inherit; color: var(--ink); background: var(--bg); border: 1px solid var(--line);
+  border-radius: 5px; padding: 5px 8px; width: 100%; }
+input[type=number] { width: 6.5em; }
+input:disabled { opacity: .75; }
+textarea { min-height: 2.4em; resize: vertical; }
+.row { display: flex; flex-wrap: wrap; gap: 10px 22px; align-items: end; }
+.row > div { min-width: 0; }
+.calc { font-variant-numeric: tabular-nums; background: var(--soft); border-radius: 6px;
+  padding: 8px 10px; margin-top: 8px; }
+.calc b { color: var(--violet); }
+.tablewrap { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; font-variant-numeric: tabular-nums; }
+th, td { border-bottom: 1px solid var(--line); padding: 6px 6px; text-align: left; vertical-align: middle; }
+th { font-size: .85rem; color: var(--muted); font-weight: 600; }
+td.num, th.num { text-align: right; white-space: nowrap; }
+td input[type=number] { width: 4.6em; }
+td input[type=text] { min-width: 16em; }
+th.ev { width: 42%; }
+.tag { display: inline-block; font-size: .78rem; padding: 1px 7px; border-radius: 10px; white-space: nowrap; }
+.tag.pro { background: var(--soft2); color: var(--cyan-dark); }
+.tag.null { background: #fff3e0; color: var(--warn); }
+.tag.contra { background: var(--soft); color: var(--violet); }
+@media (prefers-color-scheme: dark) { .tag.null { background: #3a2a14; } }
+.big { font-size: 2rem; font-weight: 700; color: var(--violet); line-height: 1.1; }
+.kpis { display: flex; flex-wrap: wrap; gap: 12px 32px; }
+.kpis .lbl { color: var(--muted); font-size: .85rem; }
+.scale { position: relative; height: 64px; margin: 18px 4px 6px; }
+.scale .axis { position: absolute; left: 0; right: 0; top: 30px; height: 6px; background: var(--line); border-radius: 3px; }
+.scale .band { position: absolute; top: 26px; height: 14px; background: var(--cyan); opacity: .3; border-radius: 3px; }
+.scale .mark { position: absolute; top: 18px; width: 3px; height: 30px; margin-left: -1.5px; border-radius: 2px; }
+.scale .mark span { position: absolute; top: -18px; transform: translateX(-50%); white-space: nowrap; font-size: .8rem; font-weight: 600; }
+.scale .mark.gut { background: var(--warn); } .scale .mark.gut span { color: var(--warn); }
+.scale .mark.calc2 { background: var(--violet); } .scale .mark.calc2 span { color: var(--violet); top: 34px; }
+.scale .tick { position: absolute; top: 40px; font-size: .72rem; color: var(--muted); transform: translateX(-50%); white-space: nowrap; }
+.scale .tick:first-of-type { transform: none; } .scale .tick.last { transform: translateX(-100%); }
+ul.diag { margin: 6px 0 0; padding-left: 1.2em; }
+ul.diag li { margin: 3px 0; }
+.warn { color: var(--warn); }
+footer { color: var(--muted); font-size: .85rem; padding: 8px 16px 24px; }
+@media (max-width: 600px) { .big { font-size: 1.6rem; } header h1 { font-size: 1.4rem; } }
+@media print {
+  header { background: none; color: var(--ink); border-bottom: 2px solid var(--violet); }
+  .toolbar, button { display: none !important; }
+  .step { break-inside: avoid; }
+  body { background: #fff; }
+}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Bias-Rechner</h1>
+  <p>LE 8 · Kognitive Verzerrungen · Bayes in Chancenform aus LE 6 · Übungsblatt Teil C</p>
+</div></header>
+
+<main class="wrap">
+<p class="intro">Ein Bias verschwindet nicht, wenn man von ihm weiß. Schreiben Sie Ihr Bauchgefühl auf und
+rechnen Sie daneben: Die Lücke zeigt, wie stark der Bias ist, die Rechnung zeigt, woher er kommt.
+Alle Zahlen sind Schätzungen. Ihre Eingaben bleiben in diesem Browser.</p>
+
+<div class="toolbar">
+  <button id="ex1">Beispiel 1: Mitbewohnerin</button>
+  <button id="ex2">Beispiel 2: Barockmusik</button>
+  <button id="clear">Leeren</button>
+  <button id="print">Drucken</button>
+</div>
+
+<section class="step">
+  <h2><span class="n">1</span>Überzeugung</h2>
+  <label for="h">Ich glaube, dass … (H)</label>
+  <textarea id="h" rows="2"></textarea>
+  <label for="nh">Das Gegenteil wäre … (nicht H)</label>
+  <textarea id="nh" rows="2"></textarea>
+</section>
+
+<section class="step">
+  <h2><span class="n">2</span>Bauchgefühl</h2>
+  <p class="hint">Vor dem Rechnen aufschreiben und dann festhalten. Wer es nachträglich anpasst, rechnet sich den Rückschaufehler ein.</p>
+  <div class="row">
+    <div><label for="gut">Ich bin mir sicher zu (%)</label><input type="number" id="gut" min="0" max="100" step="1"></div>
+    <div><button id="lock" class="small">festhalten</button></div>
+  </div>
+</section>
+
+<section class="step">
+  <h2><span class="n">3</span>Basisrate (Außensicht)</h2>
+  <p class="hint">Wie oft trifft H bei <em>anderen</em> in derselben Lage zu? Nicht Ihr Fall, sondern vergleichbare Fälle.</p>
+  <label for="ref">Vergleichbare Fälle sind …</label>
+  <input type="text" id="ref">
+  <div class="row">
+    <div><label for="a">Von 100 solchen Fällen trifft H zu in a =</label><input type="number" id="a" min="0" max="100" step="any"></div>
+  </div>
+  <div class="calc" id="out3"></div>
+</section>
+
+<section class="step">
+  <h2><span class="n">4</span>Belege</h2>
+  <p class="hint">Je Beleg: Wenn H stimmt, sähe ich ihn in <b>x</b> von 10 Fällen; wenn H nicht stimmt, in <b>y</b> von 10.
+  Faktor F = x ÷ y. Mindestens ein Beleg gegen H. Nie 0 eintragen (höchstens 0,5).
+  Ist ein Beleg nur eine Kopie eines anderen (dieselbe Quelle, dasselbe Gespräch), zählt er mit F = 1.
+  Faustwerte: ×10 stark, ×3 deutlich, ×1 kein Beleg, ×⅓ deutlich dagegen, ×⅒ stark dagegen.</p>
+  <div class="tablewrap">
+  <table>
+    <thead><tr><th class="ev">Beleg</th><th class="num">x von 10</th><th class="num">y von 10</th><th>Kopie?</th>
+      <th class="num">F</th><th></th><th class="num">Chance danach</th><th></th></tr></thead>
+    <tbody id="ev"></tbody>
+  </table>
+  </div>
+  <p><button id="add" class="small">+ Beleg</button></p>
+</section>
+
+<section class="step">
+  <h2><span class="n">5</span>Rechnen</h2>
+  <div class="kpis">
+    <div><div class="lbl">Rechnung</div><div class="big" id="pbig">–</div></div>
+    <div><div class="lbl">Bauchgefühl</div><div class="big" style="color:var(--warn)" id="gbig">–</div></div>
+  </div>
+  <div class="calc" id="out5"></div>
+</section>
+
+<section class="step">
+  <h2><span class="n">6</span>Bias messen</h2>
+  <div class="scale" id="scale" aria-hidden="true"></div>
+  <div class="calc" id="out6"></div>
+  <ul class="diag" id="diag"></ul>
+</section>
+
+<section class="step">
+  <h2><span class="n">7</span>Lindern</h2>
+  <div class="calc" id="out7"></div>
+  <label for="beleg">Ein Beleg, der so stark wäre:</label>
+  <input type="text" id="beleg">
+  <label for="verf">Mit diesem Verfahren komme ich an ihn (eine Handlung, kein Vorsatz), bis wann:</label>
+  <input type="text" id="verf">
+  <p class="hint">Schritt 8 auf dem Übungsblatt: Geben Sie einer zweiten Person nur Ihre Belege, nicht Ihre Zahlen,
+  und lassen Sie sie x und y unabhängig eintragen.</p>
+</section>
+</main>
+
+<footer class="wrap">Wissenschaftliches Arbeiten (WuZ) · Prof. Dr. Markus Pfeil · RWU.
+Rechenweg: Chance nachher = a·G : b mit G = Produkt der Faktoren; P = a·G ÷ (a·G + b).</footer>
+
+<script>
+(function () {
+  "use strict";
+  var KEY = "wuz-bias-rechner-v1";
+  var EXAMPLES = {
+    ex1: {
+      h: "Meine Mitbewohnerin ist heute sauer auf mich.",
+      nh: "Sie ist es nicht (müde, beschäftigt, schlechte Laune aus anderem Grund).",
+      gut: 80, locked: true, ref: "gewöhnliche Tage in unserer WG", a: 10,
+      ev: [
+        { t: "antwortet auf meine Nachricht nur mit „ok“", x: 6, y: 3, c: false },
+        { t: "hat ihre Zimmertür zugemacht (macht sie fast immer)", x: 9, y: 9, c: false },
+        { t: "sagt beim Frühstück wenig", x: 6, y: 4, c: false },
+        { t: "bringt mir ungefragt einen Kaffee mit", x: 1, y: 4, c: false }
+      ],
+      beleg: "Sie sagt mir direkt, ob etwas ist.",
+      verf: "Heute Abend fragen: „Ist zwischen uns etwas?“ statt Zeichen zu deuten."
+    },
+    ex2: {
+      h: "Barockmusik steigert die Konzentration (der Effekt aus dem Bericht ist echt).",
+      nh: "Es gibt keinen Effekt; der signifikante Befund ist Zufall.",
+      gut: 95, locked: true, ref: "überraschende Effekte aus kleinen Studien", a: 10,
+      ev: [
+        { t: "eines von zwölf Maßen signifikant, nur dieses berichtet (mit Effekt ca. 80 %, ohne 1 − 0,95¹² = 46 %)", x: 8, y: 4.6, c: false }
+      ],
+      beleg: "Präregistrierte Replikation, ein Maß, Power 0,80 (signifikant: ×16; nicht signifikant: ×0,21).",
+      verf: "Replikation mit Präregistrierung, Blindbewertung und fester Stichprobengröße planen."
+    }
+  };
+  var EMPTY = { h: "", nh: "", gut: "", locked: false, ref: "", a: "", ev: [ { t: "", x: "", y: "", c: false }, { t: "", x: "", y: "", c: false }, { t: "", x: "", y: "", c: false } ], beleg: "", verf: "" };
+
+  var $ = function (id) { return document.getElementById(id); };
+  var state;
+
+  function fmt(v, d) {
+    if (!isFinite(v)) return "–";
+    if (d === undefined) d = Math.abs(v) >= 100 ? 0 : Math.abs(v) >= 10 ? 1 : 2;
+    var s = v.toFixed(d);
+    if (s.indexOf(".") >= 0) s = s.replace(/0+$/, "").replace(/\.$/, "");
+    return s.replace(".", ",");
+  }
+  function pct(p) { return isFinite(p) ? Math.round(p * 100) + " %" : "–"; }
+  function num(v) { var n = parseFloat(String(v).replace(",", ".")); return isFinite(n) ? n : NaN; }
+  function esc(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+
+  function save() { try { localStorage.setItem(KEY, JSON.stringify(state)); } catch (e) { /* ohne Speicher weiterrechnen */ } }
+  function load() {
+    try { var s = JSON.parse(localStorage.getItem(KEY)); if (s && s.ev) return s; } catch (e) { /* leer starten */ }
+    return JSON.parse(JSON.stringify(EMPTY));
+  }
+
+  function fill() {
+    ["h", "nh", "ref", "beleg", "verf"].forEach(function (k) { $(k).value = state[k] || ""; });
+    $("gut").value = state.gut; $("a").value = state.a;
+    $("gut").disabled = !!state.locked;
+    $("lock").textContent = state.locked ? "wieder freigeben" : "festhalten";
+    var tb = $("ev"); tb.innerHTML = "";
+    state.ev.forEach(function (e, i) {
+      var tr = document.createElement("tr");
+      tr.innerHTML =
+        '<td><input type="text" data-i="' + i + '" data-k="t" value="' + esc(e.t) + '" aria-label="Beleg ' + (i + 1) + '"></td>' +
+        '<td class="num"><input type="number" min="0.5" max="10" step="0.1" data-i="' + i + '" data-k="x" value="' + esc(e.x) + '" aria-label="x von 10"></td>' +
+        '<td class="num"><input type="number" min="0.5" max="10" step="0.1" data-i="' + i + '" data-k="y" value="' + esc(e.y) + '" aria-label="y von 10"></td>' +
+        '<td><input type="checkbox" data-i="' + i + '" data-k="c"' + (e.c ? " checked" : "") + ' aria-label="Kopie eines anderen Belegs"></td>' +
+        '<td class="num" id="f' + i + '"></td><td id="tag' + i + '"></td><td class="num" id="ch' + i + '"></td>' +
+        '<td><button class="small" data-del="' + i + '" aria-label="Beleg entfernen">×</button></td>';
+      tb.appendChild(tr);
+    });
+    compute();
+  }
+
+  function compute() {
+    var a = num(state.a), gut = num(state.gut) / 100;
+    var out3 = $("out3");
+    var ok = isFinite(a) && a > 0 && a < 100;
+    var b = 100 - a;
+    out3.innerHTML = ok ? "Chance vorher a : b = <b>" + fmt(a) + " : " + fmt(b) + "</b>" +
+      (a <= 50 ? " = 1 : " + fmt(b / a) : " = " + fmt(a / b) + " : 1") + " · das sind " + pct(a / 100)
+      : '<span class="warn">Bitte a zwischen 0 und 100 eintragen (nicht genau 0 oder 100: Niemand ist sich vorher völlig sicher).</span>';
+
+    var G = 1, Gb = 1, nNull = 0, nContra = 0, nCopy = 0, clamped = false, lines = [], left = a;
+    state.ev.forEach(function (e, i) {
+      var x = num(e.x), y = num(e.y), fEl = $("f" + i), tEl = $("tag" + i), cEl = $("ch" + i);
+      if (!isFinite(x) || !isFinite(y)) { fEl.textContent = ""; tEl.innerHTML = ""; cEl.textContent = ""; return; }
+      if (x < 0.5 || y < 0.5) { clamped = true; x = Math.max(x, 0.5); y = Math.max(y, 0.5); }
+      var raw = x / y, f = e.c ? 1 : raw;
+      if (raw > 1) Gb *= raw;
+      G *= f;
+      if (e.c) nCopy++;
+      var tag;
+      if (f >= 0.8 && f <= 1.25) { nNull++; tag = '<span class="tag null">sagt fast nichts</span>'; }
+      else if (f > 1) tag = '<span class="tag pro">für H</span>';
+      else { nContra++; tag = '<span class="tag contra">gegen H</span>'; }
+      fEl.textContent = "×" + fmt(f) + (e.c ? " (Kopie)" : "");
+      tEl.innerHTML = tag;
+      left *= f;
+      cEl.textContent = ok ? fmt(left) + " : " + fmt(b) : "";
+      lines.push(fmt(f));
+    });
+
+    var post = a * G, P = post / (post + b);
+    var nEv = lines.length;
+    $("pbig").textContent = ok ? pct(P) : "–";
+    $("gbig").textContent = isFinite(gut) ? pct(gut) : "–";
+    $("out5").innerHTML = ok ?
+      "G = " + (nEv ? lines.join(" × ") : "1 (noch keine Belege)") + " = <b>" + fmt(G) + "</b><br>" +
+      "Chance nachher a·G : b = " + fmt(a) + " · " + fmt(G) + " : " + fmt(b) + " = <b>" + fmt(post) + " : " + fmt(b) + "</b><br>" +
+      "P = a·G ÷ (a·G + b) = " + fmt(post) + " ÷ " + fmt(post + b) + " = " + fmt(P, 3) + ", also <b>" + pct(P) + "</b>" +
+      (clamped ? '<br><span class="warn">Werte unter 0,5 wurden als 0,5 gerechnet: Ein Beleg, der unter H oder nicht H unmöglich ist, wäre ein Beweis, kein Indiz.</span>' : "")
+      : "";
+
+    // Schritt 6
+    var lo = (a / 2) * G, hi = (2 * a) * G;
+    var Plo = lo / (lo + b), Phi = hi / (hi + b), Pb = Gb / (Gb + 1);
+    var out6 = $("out6"), diag = $("diag"), sc = $("scale");
+    diag.innerHTML = ""; sc.innerHTML = "";
+    if (!ok) { out6.innerHTML = ""; $("out7").innerHTML = ""; save(); return; }
+    var gap = isFinite(gut) ? Math.round(gut * 100) - Math.round(P * 100) : NaN;
+    out6.innerHTML =
+      (isFinite(gap) ? "Lücke = Bauchgefühl − P = " + pct(gut) + " − " + pct(P) + " = <b>" + (gap > 0 ? "+" : "") + gap + " Prozentpunkte</b><br>" : "Tragen Sie in Schritt 2 Ihr Bauchgefühl ein.<br>") +
+      "Bauchrechnung (Chance 1 : 1, nur Belege mit F > 1, Kopien mitgezählt): G = " + fmt(Gb) + ", P = " + pct(Pb) + "<br>" +
+      "Gegenprobe: halbe Chance vorher " + fmt(a / 2) + " : " + fmt(b) + " → " + pct(Plo) +
+      "; doppelte " + fmt(2 * a) + " : " + fmt(b) + " → " + pct(Phi);
+
+    var html = '<div class="axis"></div><div class="band" style="left:' + (Plo * 100) + '%;width:' + Math.max(0.6, (Phi - Plo) * 100) + '%"></div>';
+    [0, 25, 50, 75, 100].forEach(function (t) { html += '<div class="tick' + (t === 100 ? ' last' : '') + '" style="left:' + t + '%">' + t + ' %</div>'; });
+    html += '<div class="mark calc2" style="left:' + (P * 100) + '%"><span>Rechnung</span></div>';
+    if (isFinite(gut)) html += '<div class="mark gut" style="left:' + (gut * 100) + '%"><span>Bauch</span></div>';
+    sc.innerHTML = html;
+
+    var d = [];
+    if (isFinite(gut)) {
+      if (gut > Phi + 0.005) d.push("Ihr Bauchgefühl liegt <b>über</b> dem ganzen Bereich der Gegenprobe (" + pct(Plo) + "–" + pct(Phi) + "). Die Gewissheit stammt nicht aus den Belegen.");
+      else if (gut < Plo - 0.005) d.push("Ihr Bauchgefühl liegt <b>unter</b> dem Bereich der Gegenprobe (" + pct(Plo) + "–" + pct(Phi) + "). Auch das ist ein Bias, etwa Pessimismus oder Katastrophisieren.");
+      else d.push("Ihr Bauchgefühl liegt im Bereich der Gegenprobe (" + pct(Plo) + "–" + pct(Phi) + "). Hier zeigt sich kein großer Bias – oder die Schätzungen in Schritt 3 und 4 tragen ihn schon in sich. Lassen Sie sie von einer zweiten Person prüfen.");
+      if (Math.abs(gut - Pb) < Math.abs(gut - P)) d.push("Die Bauchrechnung (" + pct(Pb) + ") liegt näher an Ihrem Gefühl als die Rechnung. Ihr Gefühl rechnet vermutlich ohne Basisrate und ohne Gegenbelege.");
+    }
+    if (a < 50 && Pb > P + 0.1) d.push("<b>Basisrate:</b> Mit 1 : 1 statt " + fmt(a) + " : " + fmt(b) + " käme deutlich mehr heraus. Wer die Außensicht übergeht, überschätzt seltene Erklärungen.");
+    if (nNull) d.push("<b>" + nNull + (nNull === 1 ? " Beleg sagt" : " Belege sagen") + " fast nichts</b> (F zwischen 0,8 und 1,25). Sie wären auch ohne H zu erwarten; als Bestätigung gezählt, sind sie Bestätigungsfehler beim Bewerten.");
+    if (nEv && !nContra) d.push('<span class="warn"><b>Kein Gegenbeleg.</b></span> Suchen Sie mindestens einen Beleg, der gegen H spricht. Fehlt er, ist das oft der Bestätigungsfehler beim Suchen.');
+    if (nCopy) d.push("<b>" + nCopy + (nCopy === 1 ? " Kopie" : " Kopien") + "</b> mit F = 1 gerechnet. Zehnmal dieselbe Quelle ist ein Beleg, nicht zehn.");
+    if (nEv < 3) d.push("Das Übungsblatt verlangt mindestens drei Belege.");
+    diag.innerHTML = d.map(function (s) { return "<li>" + s + "</li>"; }).join("");
+
+    // Schritt 7
+    var need = b / post;
+    $("out7").innerHTML = "Faktor bis 50 % = b ÷ (a·G) = " + fmt(b) + " ÷ " + fmt(post) + " = <b>×" + fmt(need) + "</b><br>" +
+      (need > 1 ? "Ein Beleg mit diesem Faktor würde Sie auf 50 % bringen. Er müsste " + (need >= 10 ? "sehr stark" : need >= 3 ? "deutlich" : "nur mäßig") + " für H sprechen."
+                : "Er ist kleiner als 1: So stark müsste ein Gegenbeleg sein, um Sie auf 50 % herunterzuholen (×" + fmt(need) + " entspricht 1 : " + fmt(1 / need) + ").");
+    save();
+  }
+
+  document.addEventListener("input", function (ev) {
+    var t = ev.target;
+    if (t.dataset && t.dataset.k) {
+      var e = state.ev[+t.dataset.i];
+      if (t.dataset.k === "c") e.c = t.checked; else e[t.dataset.k] = t.value;
+      compute(); return;
+    }
+    if (["h", "nh", "ref", "beleg", "verf", "gut", "a"].indexOf(t.id) >= 0) { state[t.id] = t.value; compute(); }
+  });
+  document.addEventListener("click", function (ev) {
+    var t = ev.target;
+    if (t.dataset && t.dataset.del !== undefined) { state.ev.splice(+t.dataset.del, 1); fill(); }
+  });
+  $("add").onclick = function () { state.ev.push({ t: "", x: "", y: "", c: false }); fill(); };
+  $("lock").onclick = function () { state.locked = !state.locked; fill(); };
+  $("ex1").onclick = function () { state = JSON.parse(JSON.stringify(EXAMPLES.ex1)); fill(); };
+  $("ex2").onclick = function () { state = JSON.parse(JSON.stringify(EXAMPLES.ex2)); fill(); };
+  $("clear").onclick = function () { if (confirm("Alle Eingaben löschen?")) { state = JSON.parse(JSON.stringify(EMPTY)); fill(); } };
+  $("print").onclick = function () { window.print(); };
+
+  state = load();
+  fill();
+})();
+</script>
+</body>
+</html>

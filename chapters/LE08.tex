@@ -3,6 +3,7 @@
 % Quelle: WuZ-Buch, Kap. 15 (LE 7), Kap. 10 (Charpentier-Gewichtsillusion),
 %         Kap. 4 (Confirmation Bias, HCEG, Misdirection), Kap. 5 (Alief),
 %         Kap. 7 (Noise und Entscheidungshygiene), Kap. 5b (Congruence Bias)
+%         Bias-Rechner: Bayes in Chancenform aus LE 6 auf eigene Urteile
 % Staunmoment: Charpentier-Illusion  |  Kernbegriff: Bias vs. Noise
 % Die Charpentier-Illusion wird im Buch vollstaendig erklaert und darf
 % hier beschrieben werden.
@@ -20,7 +21,9 @@ ordnet die wichtigsten Verzerrungen den Phasen eines Forschungsprozesses
 zu, behandelt Bestätigungsfehler, Hot-Cold-Empathy-Gap und Misdirection,
 unterscheidet Bias von Noise und stellt die methodischen Gegenmittel vor.
 Die Replikationskrise zeigt, was geschieht, wenn eine ganze Disziplin
-diese Gegenmittel zu wenig nutzt.
+diese Gegenmittel zu wenig nutzt. Zum Schluss greift der Bias-Rechner die
+Bayes-Rechnung aus LE~6 auf, um eigene Verzerrungen zu erfassen und zu
+lindern.
 \newpage}
 \os{\begin{description}
 \item[{\rot\bf Heute}]~\\[-\lblskip]
@@ -31,6 +34,7 @@ diese Gegenmittel zu wenig nutzt.
     Publikation
   \ite Bias und Noise -- und was dagegen hilft
   \ite die Replikationskrise
+  \ite Bayes gegen Bias: der Bias-Rechner
   \ite Bias-Jagd in einem echten Artikel
 \ei
 \end{description}
@@ -80,12 +84,17 @@ diese Gegenmittel zu wenig nutzt.
 \textbf{Handout und Übungsblatt}
 \begin{checkliste}
   \item Handout \enquote{Kognitive Verzerrungen} sowie Übungsblatt LE~8
-    Teil~A und Teil~B je einmal pro Person kopieren (Druckvorlage
+    Teil~A, Teil~B und Teil~C (Bias-Rechner) je einmal pro Person kopieren (Druckvorlage
     \texttt{handouts.pdf}, Seiten zu LE~8). Teil~A liegt zu Beginn aus
     und enthält einen fiktiven Kurztext zum Aufwärmen und das Raster für
     die Bias-Jagd. Teil~B (Selbstbezug, Tagebuch) wird erst zum
     Selbstbezug ausgeteilt, weil die Tagebuchfrage auf den Staunmoment
-    anspielt.
+    anspielt. Teil~C mit zwei vorgerechneten Beispielen und der
+    Lückentext-Aufgabe zum eigenen Bias geht mit Teil~B hinaus.
+  \item Den Bias-Rechner im Browser ausprobieren
+    (\texttt{material/LE08/bias\_rechner.html}, läuft offline, keine
+    Installation) und den Studierenden zur Verfügung stellen, etwa als
+    Datei im Kursraum.
   \item Den gewählten Artikel einmal pro Zweiergruppe ausdrucken, falls
     nicht alle ein Gerät dabeihaben.
   \item Für jede Person einen Zettel für die Gewichtsschätzung.
@@ -117,16 +126,19 @@ Artikel wird zur Hausaufgabe.
   stille Gewichtsschätzung; Strichliste; Auflösung mit der Waage;
   zweiter Versuch mit Wissen. Staunen darüber, dass Wissen die Täuschung
   nicht auflöst (Alief, LE~1).
-\item[15--50 · Theorie-Input.] Bias-Systematik; Confirmation Bias; HCEG;
+\item[15--55 · Theorie-Input.] Bias-Systematik; Confirmation Bias; HCEG;
   Misdirection; Noise und Entscheidungshygiene; Gegenmittel
-  (Blind-Design, Präregistrierung); Replikationskrise.
-\item[50--80 · Bias-Jagd.] Aufwärmen am fiktiven Kurztext (5~Min.), dann
+  (Blind-Design, Präregistrierung); Replikationskrise; Bias-Rechner mit
+  dem Beispiel Mitbewohnerin (5~Min.; das Barockmusik-Beispiel nach dem
+  Aufwärmen auflösen).
+\item[55--80 · Bias-Jagd.] Aufwärmen am fiktiven Kurztext (5~Min.), dann
   identifizieren Zweiergruppen im ausgewählten Artikel mindestens zwei
   Bias-anfällige Stellen und begründen sie (Raster auf dem Übungsblatt
   Teil~A, Aufgaben~1 und~2).
-\item[80--90 · Selbstbezug.] Übungsblatt Teil~B austeilen. Welcher Bias
-  droht im \emph{eigenen} geplanten Forschungsprozess, und wie begrenze
-  ich ihn? (Aufgabe~3)
+\item[80--90 · Selbstbezug.] Übungsblatt Teil~B und Teil~C austeilen.
+  Welcher Bias droht im \emph{eigenen} geplanten Forschungsprozess, und
+  wie begrenze ich ihn? (Aufgabe~3) Den Bias-Rechner an einer eigenen
+  Überzeugung durchrechnen (Teil~C, Aufgabe~5, Hausaufgabe).
 \end{description}
 \end{ablauf}
 
@@ -510,6 +522,178 @@ die Gegenmittel aus dem vorigen Abschnitt, institutionell verankert.}
 \end{description}
 
 %==============================================================================
+\section{Bayes gegen Bias: der Bias-Rechner}
+%==============================================================================
+\nsl{Die Gegenmittel der Forschung (blind messen, vorab festlegen,
+unabhängig urteilen) lassen sich auf das eigene Urteilen im Kleinen
+übertragen. Das Werkzeug dafür kennen Sie aus LE~6: Bayes in Chancenform.
+\emph{Chance nachher = Chance vorher $\times$ Bayes-Faktor.} Der Wert der
+Formel liegt hier weniger im Ergebnis als darin, dass sie jede Stelle
+benennt, an der ein Bias in ein Urteil gelangt. Der Basisratenfehler
+setzt die Chance vorher stillschweigend auf $1:1$, weil der konkrete
+Fall die Außensicht verdrängt \parencite{tversky1974judgment}. Der
+Bestätigungsfehler wirkt beim Bewerten, indem er Belege mitzählt, die
+auch ohne die Hypothese zu erwarten wären (Faktor~1), und beim Suchen,
+indem er Belege mit einem Faktor unter~1 gar nicht erst in die Rechnung
+lässt \parencite{nickerson1998ubiquitous}. Abhängige Belege, etwa die
+zehn Portale mit derselben Pressemitteilung aus LE~6, werden mehrfach
+multipliziert. Und das Bauchgefühl selbst ist eine Zahl, die man nie
+aufgeschrieben hat und darum später unbemerkt anpassen kann; das ist der
+Rückschaufehler \parencite{fischhoff1975hindsight}.
+
+Der \emph{Bias-Rechner} macht daraus ein Verfahren in sieben Schritten.
+Er erfasst den Bias, indem er das notierte Bauchgefühl mit der Rechnung
+vergleicht, und er lindert ihn, indem er die Außensicht, beide Spalten
+der Likelihood und einen Gegenbeleg erzwingt. Am Ende steht die Frage,
+welcher Beleg die Einschätzung umstimmen könnte und mit welchem
+Verfahren man ihn beschafft. Die Zahlen sind Schätzungen, und das ist
+wie beim Glaubwürdigkeits-Check aus LE~6 gewollt: Wer sie aufschreibt,
+kann sie mit anderen vergleichen und später überprüfen. Der Rechner ist
+auch kein Mittel, das Gefühl abzuschaffen. Wie bei den Schachteln bleibt
+die Alief; die Rechnung gibt dem Belief eine zweite, überprüfbare Stimme.
+Zum Rechner gehören zwei vorgerechnete Beispiele und eine Lückentext-Aufgabe
+für einen eigenen Bias (Übungsblatt Teil~C) sowie eine Browser-Fassung
+(\texttt{material/LE08/bias\_rechner.html}), die alle Schritte
+mitrechnet.}
+\begin{description}
+\item[{\rot\bf Erinnerung LE 6: Bayes in Chancenform}]~\\[-\lblskip]
+\[
+\text{Chance nachher} \;=\; \text{Chance vorher (Basisrate)} \;\times\;
+\underbrace{\frac{P(\text{Beleg}\mid H)}{P(\text{Beleg}\mid \text{nicht }H)}}_{\text{Bayes-Faktor}}
+\]
+\bi
+  \ite Chance $a:b$ heißt Wahrscheinlichkeit $a\,/\,(a+b)$
+  \ite Faktor über 1: Beleg spricht für $H$; genau 1: Beleg sagt
+    \emph{nichts}; unter 1: Beleg spricht gegen $H$
+  \ite mehrere \textbf{unabhängige} Belege: Faktoren multiplizieren
+\ei
+\os{\newpage}
+
+\item[{\rot\bf Wo der Bias in der Rechnung steckt}]~\\[-\lblskip]
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabular}{p{0.22\textwidth}p{0.33\textwidth}p{0.33\textwidth}}
+\toprule
+\textbf{Bias} & \textbf{so wirkt er in der Formel} & \textbf{so lindert ihn der Rechner} \\
+\midrule
+Basisratenfehler & Chance vorher stillschweigend $1:1$ & Außensicht: \enquote{von 100 solchen Fällen \ldots} \\
+Bestätigungsfehler beim Bewerten & Belege mit Faktor $\approx1$ zählen als Bestätigung & für jeden Beleg \emph{beide} Spalten ausfüllen \\
+Bestätigungsfehler beim Suchen & Belege mit Faktor $<1$ fehlen & mindestens ein Gegenbeleg ist Pflicht \\
+Echokammer & ein Beleg wird mehrfach multipliziert & nur unabhängige Belege; Kopien zählen $\times1$ \\
+Rückschaufehler & Bauchgefühl nie notiert & Bauchgefühl \emph{vor} dem Rechnen aufschreiben \\
+\bottomrule
+\end{tabular}
+\end{center}
+\os{\newpage}
+
+\item[{\rot\bf Der Bias-Rechner in sieben Schritten}]~\\[-\lblskip]
+\begin{enumerate}\itemsep 0pt
+  \item \textbf{Überzeugung} $H$ und ihr Gegenteil notieren
+  \item \textbf{Bauchgefühl} in Prozent aufschreiben, bevor gerechnet wird
+  \item \textbf{Basisrate:} von 100 vergleichbaren Fällen $a$ mit $H$,
+    $b$ ohne $\Rightarrow$ Chance vorher $a:b$
+  \item \textbf{Belege}, mindestens einer dagegen: \enquote{Wenn $H$ stimmt,
+    sähe ich das in $x$ von 10 Fällen, sonst in $y$ von 10} $\Rightarrow$
+    Faktor $x/y$
+  \item \textbf{Rechnen:} $a\cdot G : b$ mit $G$ = Produkt der Faktoren;
+    $P = a G\,/\,(a G + b)$
+  \item \textbf{Bias messen:} Bauchgefühl minus $P$; mit halber und
+    doppelter Basisrate gegenprüfen
+  \item \textbf{Lindern:} Faktor bis 50\,\% $= b\,/\,(aG)$ -- welcher Beleg
+    wäre so stark, und mit welchem \emph{Verfahren} komme ich daran?
+\end{enumerate}
+\os{\newpage}
+
+\item[{\rot\bf Beispiel: \enquote{Meine Mitbewohnerin ist sauer auf mich}}]~\\[-\lblskip]
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{0.47\textwidth}ccc@{}}
+\toprule
+\textbf{Schritt} & \textbf{$x$ : $y$ (von 10)} & \textbf{Faktor} & \textbf{Chance} \\
+\midrule
+Bauchgefühl (notiert) & & & 80\,\% \\
+Basisrate: an etwa 10 von 100 Tagen ist sie sauer auf mich & & & $1:9$ \\
+antwortet auf meine Nachricht nur mit \enquote{ok} & $6:3$ & $\times2$ & $2:9$ \\
+hat ihre Zimmertür zugemacht (macht sie fast immer) & $9:9$ & $\times1$ & $2:9$ \\
+sagt beim Frühstück wenig & $6:4$ & $\times1{,}5$ & $3:9$ \\
+bringt mir ungefragt einen Kaffee mit & $1:4$ & $\times0{,}25$ & $0{,}75:9$ \\
+\midrule
+Rechnung: $0{,}75\,/\,9{,}75$ & & & \textbf{8\,\%} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\bi
+  \ite \enquote{Bauchrechnung}: Chance $1:1$, Tür mitgezählt, Kaffee
+    vergessen: $1\cdot2\cdot1\cdot1{,}5 = 3:1$, also 75\,\%
+  \ite Lindern: Faktor bis 50\,\% $= 9/0{,}75 = 12$ -- nur eine direkte
+    Aussage wäre so stark. Verfahren: fragen statt deuten
+\ei
+\nsl{Das Beispiel ist erfunden, die Muster sind es nicht. Die
+\enquote{Bauchrechnung} zeigt, wie aus 8\,\% gefühlte 80\,\% werden: Die
+Basisrate wird übergangen, die zugemachte Tür fühlt sich wie ein Beleg an,
+obwohl sie es an jedem anderen Tag genauso wäre, und der Kaffee, der
+nicht ins Bild passt, wird gar nicht erst gezählt. Mit halber Basisrate
+($0{,}5:9$ vorher) ergibt die Rechnung 4\,\%, mit doppelter 14\,\%; das
+Bauchgefühl liegt weit außerhalb. Die Rechnung beweist nicht, dass die
+Mitbewohnerin nicht sauer ist. Sie zeigt, dass die eigene Gewissheit
+nicht aus den Belegen stammt, und sie sagt, welcher Beleg die Frage
+klären würde. Antwortet sie auf die direkte Frage \enquote{Nein, alles
+gut} ($3:9$ von 10, Faktor $\tfrac13$), sinkt die Chance auf $1:36$, also
+knapp 3\,\%.}
+\os{\newpage}
+
+\item[{\rot\bf Beispiel: \enquote{Barockmusik steigert die Konzentration}}]~\\[-\lblskip]
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.15}
+\begin{tabular}{@{}p{0.5\textwidth}ccc@{}}
+\toprule
+\textbf{Schritt} & \textbf{$P(E\mid H)$ : $P(E\mid\text{nicht }H)$} & \textbf{Faktor} & \textbf{$P(H)$} \\
+\midrule
+Bauchgefühl: \enquote{signifikant, also zu 95\,\% wahr} & & & 95\,\% \\
+Basisrate: überraschender Effekt aus kleiner Studie, $1:9$ & & & 10\,\% \\
+signifikant in \emph{einem vorab festgelegten} Maß & $0{,}35:0{,}05$ & $\times7$ & 44\,\% \\
+signifikant in einem von \emph{zwölf} Maßen (Teil~A) & $0{,}80:0{,}46$ & $\times1{,}7$ & \textbf{16\,\%} \\
+\midrule
+präregistrierte Replikation signifikant & $0{,}80:0{,}05$ & $\times16$ & 76\,\% \\
+\quad \ldots{} oder nicht signifikant & $0{,}20:0{,}95$ & $\times0{,}21$ & 4\,\% \\
+\bottomrule
+\end{tabular}
+\end{center}
+\bi
+  \ite zwölf Maße: Ohne Effekt wird mindestens eines in
+    $1-0{,}95^{12}=46\,\%$ der Fälle signifikant -- p-Hacking schrumpft
+    den Faktor
+  \ite Lindern: Faktor bis 50\,\% $=9/1{,}7\approx5$; eine
+    präregistrierte Replikation liefert ihn
+\ei
+\nsl{Das Beispiel greift den fiktiven Kurzbericht aus Teil~A und die
+Tabelle \enquote{Wie viele signifikante Befunde stimmen?} aus LE~6 auf.
+Power 0,35 entspricht einer typisch kleinen Studie. Mit einem einzigen,
+vorab festgelegten Maß ist ein signifikanter Befund ein Beleg mit Faktor~7;
+bei zwölf Maßen, von denen nur das signifikante berichtet wird, liegt die
+Chance auf einen Zufallstreffer ohne Effekt bei 46\,\%, und auch mit
+Effekt wird nicht jedes Mal eines signifikant (hier mit 80\,\% angesetzt).
+Der Faktor sinkt auf etwa~1,7. Das nachträgliche Aufstocken der
+Stichprobe würde ihn weiter drücken. Die zweite Hälfte der Tabelle
+rechnet von 16\,\% weiter: Eine präregistrierte Replikation mit Power
+0,80 ist der Beleg, der die Frage in die eine oder andere Richtung
+entscheidet. Hier wird sichtbar, warum Präregistrierung ein Gegenmittel
+ist: Sie hält den Bayes-Faktor eines signifikanten Befunds groß.}
+\os{\newpage}
+\end{description}
+
+\begin{merkbox}
+Der Bias-Rechner schafft das Bauchgefühl nicht ab. Er schreibt es auf,
+stellt ihm Basisrate, beide Seiten jedes Belegs und einen Gegenbeleg
+gegenüber und fragt am Ende: Welcher Beleg würde mich umstimmen, und wie
+komme ich an ihn?
+\end{merkbox}
+\os{\newpage}
+
+%==============================================================================
 \section{Bias-Jagd}
 %==============================================================================
 \begin{description}
@@ -523,7 +707,7 @@ die Gegenmittel aus dem vorigen Abschnitt, institutionell verankert.}
 \ei
 \os{\newpage}
 
-\item[{\rot\bf Bias-Jagd im Artikel (Zweiergruppen, 25 Min.)}]~\\[-\lblskip]
+\item[{\rot\bf Bias-Jagd im Artikel (Zweiergruppen, 20 Min.)}]~\\[-\lblskip]
 \bi
   \ite Übungsblatt Teil~A, Aufgabe~2: Raster
   \ite mindestens \textbf{zwei} Bias-anfällige Stellen finden
@@ -574,6 +758,9 @@ zurückgegeben: Welches \emph{Verfahren}?
   \ite Bias-anfällige Stellen in einem empirischen Artikel erkennen und
     begründen
   \ite konkrete Gegenmittel für Ihren eigenen Forschungsprozess benennen
+  \ite mit dem Bias-Rechner (Bayes in Chancenform) ein eigenes Urteil
+    prüfen, die Lücke zum Bauchgefühl messen und den Beleg benennen, der
+    es umstimmen würde
 \ei
 \os{\newpage}
 
@@ -583,6 +770,8 @@ zurückgegeben: Welches \emph{Verfahren}?
     Stellen, begründet
   \ite \textbf{Reflexion} (Aufgabe~3): Welcher Bias droht in Ihrem
     eigenen Forschungsprozess, und wie begrenzen Sie ihn?
+  \ite \textbf{Bias-Rechner} (Teil~C, Aufgabe~5): eine eigene
+    Überzeugung Schritt für Schritt durchrechnen
   \ite \textbf{Tagebuch des Staunens:} eine Situation, in der Sie etwas
     wussten und trotzdem anders wahrgenommen haben
 \ei

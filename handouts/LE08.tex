@@ -47,6 +47,14 @@ Publikation & Publication Bias & Registered Reports, Replikation \\
 \end{tabular}
 \end{center}
 
+\textbf{Bias-Rechner (Bayes aus LE~6):} Bauchgefühl notieren;
+Basisrate als Chance vorher $a:b$; für jeden Beleg \enquote{$x$ von 10, wenn
+$H$ stimmt, $y$ von 10, wenn nicht}, Faktor $x/y$, mindestens ein
+Gegenbeleg; Chance nachher $a\cdot G:b$ mit $G$ = Produkt der Faktoren.
+Die Lücke zum Bauchgefühl zeigt den Bias; $b/(aG)$ sagt, wie stark ein
+Beleg sein müsste, um Sie umzustimmen (Übungsblatt Teil~C,
+\texttt{material/LE08/bias\_rechner.html}).
+
 \textbf{Replikationskrise:} Von 100 psychologischen Studien hatten
 97\,\% signifikante Effekte berichtet, in der Replikation erreichten
 etwa 36\,\% Signifikanz \parencite{opensciencecollaboration2015}.
@@ -91,7 +99,7 @@ welcher Phase des Forschungsprozesses: Planung, Erhebung, Auswertung,
 Interpretation oder Publikation.
 \schreiblinien{5}
 
-\aufgabe{Bias-Jagd im Artikel}[in der Stunde, Zweiergruppe, 25 Min.; Abschluss als Hausaufgabe]
+\aufgabe{Bias-Jagd im Artikel}[in der Stunde, Zweiergruppe, 20 Min.; Abschluss als Hausaufgabe]
 Artikel (von der Lehrperson ausgewählt): \hrulefill
 
 Finden Sie mindestens zwei Stellen, an denen ein Bias das Ergebnis
@@ -161,3 +169,247 @@ Präregistrierung, zweite Kodiererin, vorab festgelegtes
 Abbruchkriterium), kein Vorsatz.
 \end{lehrhinweis}
 \end{uebungsblattb}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% Teil C: der Bias-Rechner (Bayes in Chancenform aus LE 6 auf eigene
+% Urteile). Zwei vorgerechnete Beispiele, dann Lueckentext fuer einen
+% eigenen Bias. Browser-Fassung: material/LE08/bias_rechner.html.
+% Alle Zahlen mit Python nachgerechnet.
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\providecommand{\luecke}[1][28mm]{\rule[-0.6mm]{#1}{0.3pt}}
+\providecommand{\beispielkopf}[1]{\par\medskip\noindent{\bfseries\color{rwucyandark}#1}\par\smallskip}
+\begin{uebungsblattc}{Der Bias-Rechner}
+\setcounter{wuzaufgabe}{4}%
+\noindent{\small \wuzpersonname: \rule{55mm}{0.3pt}\hfill \wuzdatumname: \rule{30mm}{0.3pt}}\par\medskip
+\noindent Ein Bias verschwindet nicht, wenn man von ihm weiß. Man kann ihn
+aber sichtbar machen: Man schreibt sein Bauchgefühl auf und rechnet
+daneben mit Bayes in Chancenform aus LE~6. Die Lücke zwischen beiden
+zeigt, wie stark der Bias ist, und die Rechnung zeigt, woher er kommt.
+Die Zahlen sind Schätzungen. Das ist gewollt: Aufgeschriebene Schätzungen
+kann man vergleichen, prüfen und korrigieren. Eine Browser-Fassung, die
+alle Schritte mitrechnet, ist \texttt{bias\_rechner.html} (von der
+Lehrperson, läuft ohne Internet).
+
+\begin{center}
+\fbox{\parbox{0.95\textwidth}{\small
+\textbf{Der Bias-Rechner in sieben Schritten}
+\begin{enumerate}\itemsep 1pt
+  \item \textbf{Überzeugung.} Notieren Sie $H$ (\enquote{Ich glaube,
+    dass \ldots}) und das Gegenteil \enquote{nicht $H$}.
+  \item \textbf{Bauchgefühl.} Schreiben Sie auf, zu wie viel Prozent Sie
+    sich sicher sind, \emph{bevor} Sie rechnen. Nicht mehr ändern.
+  \item \textbf{Basisrate (Außensicht).} Wählen Sie vergleichbare Fälle
+    (Referenzklasse). Von 100 solchen Fällen trifft $H$ in $a$ zu, in
+    $b=100-a$ nicht. Chance vorher $=a:b$ (kürzen erlaubt: $10:90=1:9$).
+  \item \textbf{Belege.} Je Beleg zwei Zahlen: \enquote{Wenn $H$ stimmt,
+    sähe ich das in $x$ von 10 Fällen. Wenn $H$ nicht stimmt, in $y$ von
+    10 Fällen.} Faktor $F=x\mathbin{/} y$. Regeln: nie 0 eintragen (höchstens
+    0,5); mindestens ein Beleg \emph{gegen} $H$ (Faktor unter 1); nur
+    unabhängige Belege, Kopien desselben Belegs bekommen $F=1$.
+  \item \textbf{Rechnen.} Gesamtfaktor $G=F_1\times F_2\times\ldots$;
+    Chance nachher $=a\cdot G:b$; Wahrscheinlichkeit
+    $P=a G\mathbin{/}(a G+b)\times100\,\%$.
+  \item \textbf{Bias messen.} Lücke $=$ Bauchgefühl $-P$ (in
+    Prozentpunkten). Gegenprobe: dieselbe Rechnung mit halber und mit
+    doppelter Chance vorher ($\tfrac a2:b$ und $2a:b$).
+  \item \textbf{Lindern.} Faktor bis 50\,\% $=b\mathbin{/}(a G)$. Welcher Beleg
+    wäre so stark, und mit welchem \emph{Verfahren} kommen Sie an ihn?
+\end{enumerate}
+\textbf{Faustwerte}, wenn $x$ und $y$ schwerfallen: $\times10$ starker,
+$\times3$ deutlicher, $\times1$ kein Beleg, $\times\tfrac13$ deutlicher,
+$\times\tfrac1{10}$ starker Gegenbeleg.}}
+\end{center}
+
+\beispielkopf{Beispiel 1 (vorgerechnet): \enquote{Meine Mitbewohnerin ist sauer auf mich}}
+\textit{Das Beispiel ist erfunden.}
+\begin{enumerate}\itemsep 1pt
+  \item $H$: Meine Mitbewohnerin ist heute sauer auf mich. Nicht $H$: Sie
+    ist es nicht (müde, beschäftigt, schlechte Laune aus anderem Grund).
+  \item Bauchgefühl: \textbf{80\,\%}.
+  \item Referenzklasse: gewöhnliche Tage in unserer WG. An etwa 10 von 100
+    Tagen ist sie sauer auf mich: $a=10$, $b=90$, Chance vorher $10:90=1:9$.
+  \item Belege:
+\end{enumerate}
+\begin{center}
+\small
+\renewcommand{\arraystretch}{1.25}
+\begin{tabular}{@{}p{0.43\textwidth}cccc@{}}
+\toprule
+\textbf{Beleg} & \textbf{$x$ von 10} & \textbf{$y$ von 10} & \textbf{$F=x\mathbin{/} y$} & \textbf{Chance danach} \\
+\midrule
+antwortet auf meine Nachricht nur mit \enquote{ok} & 6 & 3 & 2 & $1\cdot2:9=2:9$ \\
+hat ihre Zimmertür zugemacht (macht sie fast immer) & 9 & 9 & 1 & $2:9$ \\
+sagt beim Frühstück wenig & 6 & 4 & 1,5 & $3:9$ \\
+bringt mir ungefragt einen Kaffee mit (Gegenbeleg) & 1 & 4 & 0,25 & $0{,}75:9$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+\begin{enumerate}\setcounter{enumi}{4}\itemsep 1pt
+  \item $G=2\times1\times1{,}5\times0{,}25=0{,}75$. Chance nachher
+    $1\cdot0{,}75:9=0{,}75:9$. $P=0{,}75\mathbin{/}(0{,}75+9)=0{,}75\mathbin{/}9{,}75
+    =0{,}077$, also \textbf{8\,\%}.
+  \item Lücke: $80-8=72$ Prozentpunkte. Woher? Rechnet man wie das
+    Bauchgefühl, mit Chance $1:1$, der Tür als Beleg und ohne den Kaffee,
+    kommt $1\cdot2\cdot1\cdot1{,}5=3:1$ heraus, also 75\,\%. Der Bias
+    besteht aus drei Teilen: Basisrate übergangen, ein Beleg mit Faktor~1
+    als Bestätigung gezählt, der Gegenbeleg übersehen. Gegenprobe: halbe
+    Chance vorher $0{,}5:9$ ergibt $0{,}375:9$, also 4\,\%; doppelte $2:9$
+    ergibt $1{,}5:9$, also 14\,\%. Das Bauchgefühl liegt weit außerhalb.
+  \item Faktor bis 50\,\% $=9\mathbin{/}0{,}75=12$. So stark ist nur eine direkte
+    Auskunft. Verfahren: fragen statt Zeichen deuten. Antwortet sie
+    \enquote{Nein, alles gut} (wenn sauer: 3 von 10, wenn nicht: 9 von
+    10, $F=\tfrac13$), sinkt die Chance auf $0{,}25:9$, also 3\,\%.
+\end{enumerate}
+
+\beispielkopf{Beispiel 2 (vorgerechnet): \enquote{Barockmusik steigert die Konzentration}}
+Der fiktive Bericht aus Teil~A, Aufgabe~1: Von zwölf Konzentrationsmaßen
+ist eines signifikant, nur dieses wird berichtet.
+\begin{enumerate}\itemsep 1pt
+  \item $H$: Der Effekt ist echt. Nicht $H$: Es gibt keinen Effekt; der
+    Befund ist Zufall.
+  \item Bauchgefühl: \enquote{$p<0{,}05$, also zu 95\,\% sicher}:
+    \textbf{95\,\%} (die Fehldeutung des p-Werts aus LE~6).
+  \item Referenzklasse: überraschende Effekte aus kleinen Studien. Etwa 10
+    von 100 halten: Chance vorher $1:9$.
+  \item Beleg: \enquote{eines von zwölf Maßen signifikant}. Wenn $H$
+    stimmt, wird bei zwölf Maßen mindestens eines in etwa 80\,\% der Fälle
+    signifikant (Annahme). Wenn $H$ nicht stimmt, in $1-0{,}95^{12}=
+    1-0{,}54=46\,\%$ der Fälle. $F=0{,}80\mathbin{/}0{,}46\approx1{,}74$. Die
+    elf verschwiegenen Maße sind der Gegenbeleg: Sie stecken in den
+    46\,\%. Zum Vergleich: Bei einem einzigen, vorab festgelegten Maß
+    (Power 0,35, $\alpha=0{,}05$) wäre $F=0{,}35\mathbin{/}0{,}05=7$.
+  \item $G=1{,}74$; Chance nachher $1{,}74:9$; $P=1{,}74\mathbin{/}10{,}74=0{,}16$,
+    also \textbf{16\,\%}. Mit vorab festgelegtem Maß: $7:9$, also 44\,\%.
+  \item Lücke: $95-16=79$ Prozentpunkte. Woher? Der p-Wert wurde als
+    Wahrscheinlichkeit für $H$ gelesen, die Basisrate übergangen, und
+    der Beleg fühlt sich stärker an, als er nach zwölf Versuchen ist.
+    Gegenprobe: $0{,}87:9$ ergibt 9\,\%, $3{,}48:9$ ergibt 28\,\%.
+  \item Faktor bis 50\,\% $=9\mathbin{/}1{,}74\approx5{,}2$. Diesen Beleg liefert
+    eine präregistrierte Replikation mit einem Maß und Power 0,80:
+    signifikant $F=0{,}80\mathbin{/}0{,}05=16$, Chance $27{,}8:9$, also 76\,\%;
+    nicht signifikant $F=0{,}20\mathbin{/}0{,}95=0{,}21$, Chance $0{,}37:9$,
+    also 4\,\%. Verfahren: Präregistrierung, Blindbewertung, feste
+    Stichprobengröße.
+\end{enumerate}
+
+\clearpage
+\aufgabe{Mein eigener Bias: der Bias-Rechner als Lückentext}[Hausaufgabe, Schritt~8 mit einer zweiten Person]
+Wählen Sie eine Überzeugung, bei der Sie sich ziemlich sicher fühlen und
+bei der es Ihnen nicht gleichgültig ist, ob sie stimmt. Beispiele:
+\enquote{Meine Forschungsfrage wird meine Hypothese bestätigen},
+\enquote{Die Prüfung wird schlecht laufen}, \enquote{Person X hält nichts
+von mir}, \enquote{Diese Lernmethode wirkt bei mir}. Füllen Sie die
+Lücken der Reihe nach aus. Rechnen Sie mit Dezimalzahlen und runden Sie
+erst das Endergebnis auf ganze Prozent.
+
+\medskip
+\providecommand{\lz}{\par\vspace{2.5mm}\noindent}% neue Lueckenzeile
+\textbf{Schritt 1 -- Überzeugung.}
+\lz Ich glaube, dass \luecke[135mm]
+\lz \luecke[160mm]\quad($H$).
+\lz Das Gegenteil wäre: \luecke[120mm]\quad(nicht $H$).
+
+\medskip\textbf{Schritt 2 -- Bauchgefühl} (vor dem Rechnen, danach nicht mehr ändern).
+\lz Ich bin mir zu \luecke[15mm]\,\% sicher, dass $H$ stimmt.
+
+\medskip\textbf{Schritt 3 -- Basisrate.}
+\lz Vergleichbare Fälle (Referenzklasse) sind: \luecke[105mm]
+\lz Von 100 solchen Fällen trifft $H$ in etwa $a=$\,\luecke[12mm] zu und in
+$b=100-a=$\,\luecke[12mm] nicht.
+\lz Chance vorher $a:b=$\,\luecke[14mm]$\,:\,$\luecke[14mm].
+
+\medskip\textbf{Schritt 4 -- Belege.} Mindestens drei, davon mindestens einer
+gegen $H$. Für jeden Beleg: Wenn $H$ stimmt, sähe ich ihn in $x$ von 10
+Fällen; wenn $H$ nicht stimmt, in $y$ von 10 Fällen. $F=x\mathbin{/} y$. Die
+letzte Spalte multipliziert den linken Teil der Chance mit $F$; der rechte
+Teil $b$ bleibt.
+
+\begin{center}
+\small
+\renewcommand{\arraystretch}{2.1}
+\begin{tabular}{|p{0.38\textwidth}|p{0.07\textwidth}|p{0.07\textwidth}|p{0.09\textwidth}|p{0.2\textwidth}|}
+\hline
+\textbf{Beleg} & \textbf{$x$} & \textbf{$y$} & \textbf{$F$} & \textbf{Chance danach} \\
+\hline
+Start: Chance vorher & & & & \hfill$:$\hfill\null \\ \hline
+1 & & & & \hfill$:$\hfill\null \\ \hline
+2 & & & & \hfill$:$\hfill\null \\ \hline
+3 & & & & \hfill$:$\hfill\null \\ \hline
+4 & & & & \hfill$:$\hfill\null \\ \hline
+\end{tabular}
+\end{center}
+Markieren Sie Belege mit $F$ zwischen 0,8 und 1,25: Sie fühlen sich wie
+Belege an, sagen aber fast nichts. Kopien desselben Belegs (dieselbe
+Quelle, dasselbe Gespräch) bekommen $F=1$.
+
+\newpage\textbf{Schritt 5 -- Rechnen.}
+\lz Gesamtfaktor $G=F_1\times F_2\times F_3\times F_4=$\,\luecke[25mm]
+\lz Chance nachher $a\cdot G:b=$\,\luecke[18mm]$\,:\,$\luecke[18mm]
+\lz $P=a G\mathbin{/}(a G+b)=$\,\luecke[18mm]$\,\mathbin{/}\,$\luecke[18mm]$\,=$\,\luecke[18mm],
+\quad also $P=$\,\luecke[14mm]\,\%.
+
+\medskip\textbf{Schritt 6 -- Bias messen.}
+\lz Lücke $=$ Bauchgefühl $-\,P=$ \luecke[14mm]$\,-\,$\luecke[14mm]$\,=$\,\luecke[14mm] Prozentpunkte.
+\lz Bauchrechnung (Chance vorher $1:1$, nur Belege mit $F>1$):
+\lz $G_{\text{Bauch}}=$\,\luecke[18mm],\quad
+$P_{\text{Bauch}}=G_{\text{Bauch}}\mathbin{/}(G_{\text{Bauch}}+1)=$\,\luecke[14mm]\,\%.
+\lz Gegenprobe: mit $\tfrac a2:b$ ist $P=$\,\luecke[14mm]\,\%, mit
+$2a:b$ ist $P=$\,\luecke[14mm]\,\%.
+\lz Mein Bauchgefühl liegt
+$\square$~innerhalb\enspace$\square$~außerhalb.
+\lz Mein Bias kommt vor allem aus (ankreuzen):
+\lz $\square$~Basisrate übergangen \qquad
+$\square$~Belege mit $F\approx1$ mitgezählt \qquad
+$\square$~Gegenbeleg übersehen
+\lz $\square$~Belege doppelt gezählt \qquad
+$\square$~Bauchgefühl lag \emph{unter} der Rechnung, weil \luecke[45mm]
+
+\medskip\textbf{Schritt 7 -- Lindern.}
+\lz Faktor bis 50\,\% $=b\mathbin{/}(a G)=$
+\luecke[14mm]$\,\mathbin{/}\,$\luecke[14mm]$\,=$\,\luecke[18mm]
+\lz {\small(Liegt $P$ über 50\,\%, ist der Faktor kleiner als 1: Er beschreibt
+den Gegenbeleg, der Sie auf 50\,\% herunterholen würde.)}
+\lz Ein Beleg, der so stark wäre: \luecke[115mm]
+\lz Mit diesem \emph{Verfahren} komme ich an ihn (eine Handlung, kein Vorsatz):
+\lz \luecke[130mm]\quad bis zum \luecke[22mm]
+
+\medskip\textbf{Schritt 8 -- Zweite Meinung (Entscheidungshygiene).} Geben Sie
+einer zweiten Person nur Ihre Belege aus Schritt~4, nicht Ihre Zahlen.
+Sie trägt $x$ und $y$ unabhängig ein.
+\lz Ihre Faktoren: \luecke[60mm];\quad ihr Ergebnis $P=$\,\luecke[14mm]\,\%.
+\lz Bei welchem Beleg
+liegen Sie am weitesten auseinander, und warum?
+\schreiblinien{2}
+
+\begin{lehrhinweis}[Erwartungshorizont Teil C]
+\textbf{Aufgabe~5.} Offen; geprüft werden Vollständigkeit und
+Rechenweg. (1)~$H$ ist prüfbar formuliert, das Gegenteil ist eine echte
+Alternative, nicht nur die Verneinung eines Schlagworts. (2)~Das
+Bauchgefühl steht vor der Rechnung; nachträglich korrigierte Werte
+ansprechen (Rückschaufehler). (3)~Die Referenzklasse ist benannt; die
+häufigste Schwäche ist eine Basisrate, die schon das Bauchgefühl enthält
+(\enquote{in meinem Fall 80 von 100}). Rückfrage: Wie oft trifft so etwas
+bei \emph{anderen} in derselben Lage zu? (4)~Für jeden Beleg stehen
+beide Zahlen; mindestens ein Faktor unter~1; Faktor-1-Belege markiert.
+Typische Fehler: $y=0$ (unendlicher Faktor), mehrere Belege aus derselben
+Quelle. (5)~Rechenweg nachvollziehbar, nur der linke Teil der Chance wird
+multipliziert, $P=aG/(aG+b)$, nicht $aG/b$. (6)~Lücke mit Vorzeichen;
+eine Bauchrechnung, die nahe am Bauchgefühl liegt, ist der Normalfall und
+ein gutes Ergebnis. Liegt das Bauchgefühl \emph{unter} der Rechnung
+(etwa bei Prüfungsangst), ist das ebenfalls ein Bias; er heißt dann
+häufig Pessimismus oder Katastrophisieren. (7)~Ein \emph{Verfahren} ist
+gefordert: fragen, testen, messen, eine Probeklausur unter
+Prüfungsbedingungen schreiben, eine Hypothese präregistrieren. Antworten
+wie \enquote{offener sein} werden mit der Leitthese der Einheit
+zurückgegeben. (8)~Abweichungen zwischen zwei Personen sind Noise; sie
+zeigen, welche Schätzung am wenigsten belastbar ist.
+
+\textbf{Zur Einordnung.} Der Rechner ersetzt keine Untersuchung und
+macht persönliche Einschätzungen nicht objektiv. Er leistet dreierlei:
+Er macht das Bauchgefühl überprüfbar, er zerlegt die Lücke in benannte
+Verzerrungen, und er übersetzt den Wunsch, unvoreingenommen zu sein, in
+einen konkreten nächsten Schritt. Bei sehr persönlichen Themen genügt es,
+wenn Studierende die Rechnung abgeben und den Inhalt von $H$ für sich
+behalten.
+\end{lehrhinweis}
+\end{uebungsblattc}
