@@ -9,7 +9,7 @@ else
 LATEXMK = latexmk -lualatex -interaction=nonstopmode -halt-on-error
 endif
 
-.PHONY: all script slides handouts einzeln english kapitel publish clean
+.PHONY: all script slides handouts einzeln english kapitel publish druck clean
 
 all: script slides handouts
 
@@ -35,7 +35,7 @@ UEB_C   = pdf/Uebungsblaetter/LE04_Uebungsblatt_C.pdf pdf/Uebungsblaetter/LE06_U
 ZUS     = $(patsubst %,pdf/Zusammenfassungen/LE%_Zusammenfassung.pdf,$(LES))
 SAMMEL  = pdf/WuZ_WissArbeiten_Uebungsblaetter_A.pdf pdf/WuZ_WissArbeiten_Uebungsblaetter_B.pdf \
           pdf/WuZ_WissArbeiten_Zusammenfassungen.pdf
-HDEPS   = handouts.tex preamble.tex wuzmacros.tex refs.bib refs_extra.bib $(wildcard handouts/material/*)
+HDEPS   = handouts.tex preamble.tex wuzmacros.tex refs.bib refs_extra.bib $(wildcard handouts/material/*.tex) $(wildcard handouts/material/LE*.pdf)
 # $(call teil,jobname,LE-Nummer oder leer,uebunga|uebungb|handout,Ziel)
 teil = $(LATEXMK) -outdir=build -jobname=$(1) \
 	-usepretex='\def\wuzle{$(2)}\def\wuzteil{$(3)}$(5)' handouts.tex && \
@@ -105,6 +105,13 @@ publish: all einzeln english kapitel
 	$(PPTXPY) tools/pptx_live_einfuegen.py pdf/WuZ_WissArbeiten_Folien.pptx \
 	  material/LE06/ZGS_Test_Bayes.pptx material/LE08/Bias_Live.pptx slides.pdf
 	cp handouts.pdf pdf/WuZ_WissArbeiten_Handouts.pdf
+
+# Lokale Druckfassung mit urheberrechtlich geschuetzten Volltexten (LE 8:
+# Zeitungsartikel und Studie zur Bias-Jagd). Landet in druck/ (nicht im Repo);
+# die Texte liegen in handouts/material/LE08_*.tex (ebenfalls nicht im Repo).
+druck: handouts/LE08.tex handouts/en/LE08.tex $(HDEPS)
+	$(call teil,LE08_Uebungsblatt_A_Druck,8,uebunga,druck/LE08_Uebungsblatt_A_mit_Texten.pdf,\def\wuzdruck{})
+	$(call teil,LE08_Worksheet_A_Druck,8,uebunga,druck/LE08_Worksheet_A_with_texts.pdf,\def\wuzsprache{en}\def\wuzdruck{})
 
 clean:
 	latexmk -c docu.tex slides.tex handouts.tex

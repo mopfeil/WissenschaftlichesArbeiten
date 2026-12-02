@@ -65,6 +65,43 @@
   \begin{otherlanguage}{english}\small
   \input{handouts/material/LE04_wikipedia_health}
   \end{otherlanguage}}
+% LE 8: Zeitungsartikel und Studie zur Bias-Jagd. Nur mit \def\wuzdruck{}
+% (make druck); die Texte liegen lokal in handouts/material und sind nicht im
+% oeffentlichen Repo (.gitignore).
+\ifdefined\wuzdruck
+\newcommand{\LEachtText}[3]{% Datei, Titel, Quellenzeile
+  \IfFileExists{handouts/material/#1.tex}{%
+    \clearpage
+    {\bfseries\color{rwucyandark}#2}\par
+    {\small\color{rwugray}#3}\par\medskip
+    {\small\setlength{\parindent}{0pt}\input{handouts/material/#1}\par}}%
+  {\PackageWarningNoLine{handouts}{handouts/material/#1.tex fehlt}}}
+\renewcommand{\LEachtVolltexte}{%
+  \ifx\wuzsprache\wuzspracheen
+    \LEachtText{LE08_ward2017_auszug}{Excerpt from the study: Ward et al.\ (2017)}%
+      {Ward, A.\,F., Duke, K., Gneezy, A. \& Bos, M.\,W. (2017). Brain drain.
+       \emph{Journal of the Association for Consumer Research, 2}(2), 140--154,
+       \url{https://doi.org/10.1086/691462}. \textcopyright~Association for Consumer
+       Research. Excerpt, paragraphs numbered for citing, footnotes and figures
+       removed; [\dots] marks omissions. For use in this course only; do not
+       pass on. Full text via the QR code.}%
+  \else
+    \LEachtText{LE08_techbook_smartphone}{Der Zeitungsartikel: TECHBOOK, 17.\,7.\,2026}%
+      {Deutschbein, R. \& Polywka, M. (17.\,7.\,2026). Darum sollte man sein
+       Smartphone nie auf den Tisch legen. \emph{TECHBOOK}. Text unverändert;
+       Foto, Newsletter-Kasten und Verweise auf andere Artikel entfernt,
+       Absätze nummeriert. Nur zur Nutzung in dieser Lehrveranstaltung, bitte
+       nicht weitergeben. Original über den QR-Code.}%
+    \LEachtText{LE08_ward2017_auszug}{Die Studie dahinter: Ward et al.\ (2017), Auszug}%
+      {Ward, A.\,F., Duke, K., Gneezy, A. \& Bos, M.\,W. (2017). Brain drain.
+       \emph{Journal of the Association for Consumer Research, 2}(2), 140--154,
+       \url{https://doi.org/10.1086/691462}. \textcopyright~Association for Consumer
+       Research. Auszug im englischen Original: Abstract, Experiment~1 vollständig,
+       Experiment~2 gekürzt; [\dots] markiert Auslassungen, Absätze nummeriert,
+       Fußnoten und Abbildungen entfernt. Nur zur Nutzung in dieser
+       Lehrveranstaltung. Volltext über den QR-Code.}%
+  \fi}
+\fi
 \pagestyle{rwu}
 \def\wuzteilhandout{handout}\def\wuzteila{uebunga}\def\wuzteilb{uebungb}\def\wuzteilc{uebungc}
 \ifx\wuzteil\wuzteilhandout \excludeversion{uebungsblatt}\excludeversion{uebungsblattb}\excludeversion{uebungsblattc}\fi

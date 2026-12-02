@@ -18,3 +18,7 @@ handouts.pdf
 Thumbs.db
 __pycache__/
 build/
+# Urheberrechtlich geschuetzte Texte nur lokal (LE 8, make druck)
+handouts/material/LE08_techbook_smartphone.tex
+handouts/material/LE08_ward2017_auszug.tex
+druck/

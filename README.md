@@ -73,6 +73,11 @@ Bias-Rechner, Befund und Replikationen) mit dem Makro-Modul `BiasLive.bas`; Einb
 [material/LE08/ANLEITUNG.md](material/LE08/ANLEITUNG.md), neu bauen mit
 `$(PPTXPY) tools/le08_live_folien.py`. Sie stecken auch in der vollen Vorlesungs-PPTX.
 
+Für die Bias-Jagd (LE 8, Übungsblatt A, Aufgabe 2) baut `make druck` eine **lokale Druckfassung**
+nach `druck/` mit dem Zeitungsartikel (TECHBOOK) und einem Auszug aus Ward et al. (2017), deutsch und
+englisch (Worksheet nur mit Studienauszug). Die Texte liegen in `handouts/material/LE08_*.tex` und
+sind wie `druck/` per `.gitignore` nicht im öffentlichen Repo; die PDFs in `pdf/` zeigen nur QR-Codes.
+
 | LE | Thema                              | Staunmoment                        | Kernbegriff                 |
 |----|------------------------------------|------------------------------------|-----------------------------|
 | 1  | Staunen als Erkenntnishaltung      | Ideomotor-Pendel                   | Prediction Error            |

@@ -88,6 +88,9 @@
 \newenvironment{uebungsblattc}[1]{\wuzblattkopf{rwucyandark}{\wuzblattname~C: #1}}{\par}
 % Volltexte zu Blatt C (LE 4); im Skript leer, handouts.tex definiert sie
 \providecommand{\LEvierVolltexte}{}
+% Texte zur Bias-Jagd (LE 8, Blatt A); nur in der lokalen Druckfassung
+% (make druck), weil urheberrechtlich geschuetzt; sonst leer
+\providecommand{\LEachtVolltexte}{}
 % \aufgabe{Titel}[Bearbeitungszeit/Form]
 \NewDocumentCommand{\aufgabe}{m o}{\par\medskip\refstepcounter{wuzaufgabe}%
   \noindent{\bfseries\color{rwucyandark}\wuzaufgabename~\thewuzaufgabe: #1}%
