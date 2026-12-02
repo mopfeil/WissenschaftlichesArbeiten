@@ -1,21 +1,26 @@
 #!/usr/bin/env python3
-"""Interaktive LE-6-Folien (Knöpfe für das VBA-Modul) in die volle PPTX einfügen.
+"""Interaktive Live-Folien (Knöpfe für VBA-Module) in die volle PPTX einfügen.
 
-Usage: pptx_live_einfuegen.py folien.pptx live.pptx slides.pdf
+Usage: pptx_live_einfuegen.py folien.pptx live.pptx [live2.pptx ...] slides.pdf
 
 folien.pptx  die von pdf2pptx.py erzeugte Fassung (ein Bild je Seite), wird
              überschrieben
-live.pptx    material/LE06/ZGS_Test_Bayes.pptx (16:9, 13,333 x 7,5 Zoll)
+live.pptx    material/LE06/ZGS_Test_Bayes.pptx, material/LE08/Bias_Live.pptx
+             (16:9, 13,333 x 7,5 Zoll); die Einfügestellen stehen je Datei
+             in EINFUEGEN. Alle Live-Decks in einem Aufruf übergeben, damit
+             die Seitenzuordnung zur PDF stimmt.
 slides.pdf   die Folien-PDF, aus der folien.pptx entstand; darin werden die
              Einfügestellen über den Folientitel gesucht
 
 Die Live-Folien werden auf die Breite des Foliensatzes skaliert (Positionen,
 Größen, Schriftgrade, Linienstärken, Innenabstände) und vertikal zentriert.
 Die Formnamen (btn..., zgsFeld, zgsBar01, ...) bleiben erhalten; danach in
-PowerPoint StatistikLive.bas importieren, Einrichten ausführen und als .pptm
-speichern (material/LE06/ANLEITUNG.md).
+PowerPoint StatistikLive.bas (LE 6) und BiasLive.bas (LE 8) importieren,
+Einrichten ausführen und als .pptm speichern (material/LE06/ANLEITUNG.md,
+material/LE08/ANLEITUNG.md).
 """
 import copy
+import os
 import re
 import subprocess
 import sys
@@ -23,12 +28,19 @@ import sys
 from pptx import Presentation
 
 # (Folie im Live-Deck, Titel der Folie in slides.pdf, hinter der sie landet)
-EINFUEGEN = [
-    (6, "Weiterwürfeln am Rechner"),
-    (23, "Der Posterior wandert mit jedem Wurf"),
-    (31, "Wo ist mein Schlüssel?"),
-    (34, "Welche Beobachtung trennt die Positionen?"),
-]
+EINFUEGEN = {
+    "ZGS_Test_Bayes.pptx": [
+        (6, "Weiterwürfeln am Rechner"),
+        (23, "Der Posterior wandert mit jedem Wurf"),
+        (31, "Wo ist mein Schlüssel?"),
+        (34, "Welche Beobachtung trennt die Positionen?"),
+    ],
+    "Bias_Live.pptx": [
+        (2, "Strichliste: Bei wem"),
+        (3, "Beispiel 1: Woher kommen die 80 %?"),
+        (4, "Auflösung: Was danach geschah"),
+    ],
+}
 
 A = "{http://schemas.openxmlformats.org/drawingml/2006/main}"
 P = "{http://schemas.openxmlformats.org/presentationml/2006/main}"
@@ -76,11 +88,8 @@ def skaliere(el, k):
 
 
 def main():
-    ziel, live, pdf = sys.argv[1:4]
+    ziel, lives, pdf = sys.argv[1], sys.argv[2:-1], sys.argv[-1]
     prs = Presentation(ziel)
-    quelle = Presentation(live)
-    k = prs.slide_width / quelle.slide_width
-    dy = round((prs.slide_height - quelle.slide_height * k) / 2)
     leer = prs.slide_layouts[6]
     titel = seitentitel(pdf)
     if len(titel) - 1 > len(prs.slides) or len(prs.slides) > len(titel):
@@ -88,15 +97,19 @@ def main():
 
     # Einfügestellen bestimmen, bevor sich die Reihenfolge ändert
     stellen = []
-    for nr, anker in EINFUEGEN:
-        treffer = [i for i, t in enumerate(titel) if anker in t]
-        if len(treffer) != 1:
-            sys.exit(f"Titel '{anker}': {len(treffer)} Treffer in {pdf}")
-        stellen.append((treffer[0], nr))
+    for j, live in enumerate(lives):
+        quelle = Presentation(live)
+        for nr, anker in EINFUEGEN[os.path.basename(live)]:
+            treffer = [i for i, t in enumerate(titel) if anker in t]
+            if len(treffer) != 1:
+                sys.exit(f"Titel '{anker}': {len(treffer)} Treffer in {pdf}")
+            stellen.append((treffer[0], j, nr, quelle))
 
     ids = prs.slides._sldIdLst
     alte = list(ids)
-    for seite, nr in sorted(stellen, reverse=True):
+    for seite, _, nr, quelle in sorted(stellen, key=lambda t: t[:3], reverse=True):
+        k = prs.slide_width / quelle.slide_width
+        dy = round((prs.slide_height - quelle.slide_height * k) / 2)
         src = quelle.slides[nr - 1]
         if any(r.reltype.endswith("/image") or r.reltype.endswith("/hyperlink")
                for r in src.part.rels.values()):
@@ -107,7 +120,8 @@ def main():
             baum.remove(sh)
         for sh in src.shapes:
             # Seitenzahl des Live-Decks weglassen
-            if sh.has_text_frame and re.fullmatch(r"\d+", sh.text_frame.text.strip()):
+            if (sh.has_text_frame and sh.top > quelle.slide_height * 0.9
+                    and re.fullmatch(r"\d+", sh.text_frame.text.strip())):
                 continue
             el = skaliere(copy.deepcopy(sh._element), k)
             # nur das äußere xfrm verschieben (Gruppenkinder liegen relativ)

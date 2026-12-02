@@ -14,7 +14,7 @@ der Woche vorwegnimmt.
 | `handouts/`      | Handout und Übungsblatt (Teil A/B) je Lehreinheit             |
 | `fonts/`         | Barlow Semi Condensed, die RWU-Hausschrift (SIL OFL)          |
 | `tools/`         | Hilfsskripte (Literaturliste aus dem Buch, Prüfskripte)       |
-| `material/`      | Live-Material zu einzelnen LE (LE 6: PPTX mit VBA, Notebook; LE 8: Bias-Rechner) |
+| `material/`      | Live-Material zu einzelnen LE (LE 6: PPTX mit VBA, Notebook; LE 8: PPTX mit VBA, Bias-Rechner) |
 
 ## Skript, Folien, Handouts
 
@@ -67,6 +67,11 @@ eine einzelne HTML-Datei, läuft offline in jedem Browser, auf Deutsch und Engli
 oder `#en` an die Adresse hängen). Sie rechnet die sieben Schritte von
 Übungsblatt Teil C bzw. Worksheet C mit (Bauchgefühl, Basisrate, Belege mit Bayes-Faktoren, Lücke, Gegenprobe,
 Faktor bis 50 %) und enthält die beiden Beispiele des Blatts. Eingaben bleiben im Browser.
+
+Dazu kommen die **Live-Folien** `material/LE08/Bias_Live.pptx` (Schachteln: Bias und Noise,
+Bias-Rechner, Befund und Replikationen) mit dem Makro-Modul `BiasLive.bas`; Einbau in
+[material/LE08/ANLEITUNG.md](material/LE08/ANLEITUNG.md), neu bauen mit
+`$(PPTXPY) tools/le08_live_folien.py`. Sie stecken auch in der vollen Vorlesungs-PPTX.
 
 | LE | Thema                              | Staunmoment                        | Kernbegriff                 |
 |----|------------------------------------|------------------------------------|-----------------------------|
