@@ -1,7 +1,81 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Englische Fassung des Uebungsblatts zu Lehreinheit 8 (Teil A, B und C).
+% Englische Fassung des Handouts und Uebungsblatts zu Lehreinheit 8 (Teil A, B und C).
 % Vorlage: handouts/LE08.tex. Nur in handouts.tex mit \def\wuzsprache{en}.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\begin{handout}{Cognitive Biases}
+
+\textbf{What today was about.} Three identical-looking boxes, the top one
+weighing about 50\,g, the others about 3\,g each. Lifted on its own, the top
+box feels heavier than the whole stack. The brain expects a third of the
+total weight and gets almost all of it; the disappointed expectation
+creates the illusion \parencite{charpentier1891}. It persists even when you
+know about it \parencite{flanagan2000independence}.
+
+\textbf{Key terms}
+\begin{description}
+  \item[Bias] systematic, predictable deviation of a judgement in one
+    direction \parencite{tversky1974judgment}.
+  \item[Noise] unsystematic scatter of judgements that should be identical
+    \parencite{kahneman2021}.
+  \item[Confirmation bias] searching for, evaluating and remembering
+    evidence so that it supports your own view.
+  \item[Experimenter effect] the researchers' expectations shift the data
+    \parencite{rosenthal1963experimenter}.
+  \item[Hot-cold empathy gap] in a calm state you underestimate how much
+    stress, hunger or arousal affect your own judgement
+    \parencite{loewenstein1996visceral}.
+  \item[Hindsight bias] whoever knows the outcome thinks it was
+    predictable \parencite{fischhoff1975hindsight}.
+  \item[Publication bias] null results are published less often; the
+    literature overestimates effects \parencite{rosenthal1979filedrawer}.
+\end{description}
+
+\textbf{Bias and remedy in the research process}
+
+\begin{center}
+\small
+\begin{tabular}{p{0.16\textwidth}p{0.33\textwidth}p{0.39\textwidth}}
+\toprule
+\textbf{Phase} & \textbf{typical bias} & \textbf{remedy} \\
+\midrule
+planning & confirmation bias & alternative hypothesis, adversarial collaboration \\
+data collection & experimenter effect, anchoring & blind and double-blind design \\
+analysis & p-hacking, forking paths & preregistration \\
+interpretation & hindsight bias, HARKing & preregistration, separating planned from exploratory \\
+publication & publication bias & registered reports, replication \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\textbf{Bias calculator (Bayes from Unit~6):} note your gut feeling;
+base rate as prior odds $a:b$; for each piece of evidence \enquote{$x$ in
+10 if $H$ is true, $y$ in 10 if not}, factor $x/y$, at least one piece of
+counter-evidence; posterior odds $a\cdot G:b$ with $G$ = product of the
+factors. The gap to your gut feeling shows the bias; $b/(aG)$ tells you how
+strong a piece of evidence would have to be to change your mind
+(Worksheet~C, \texttt{material/LE08/bias\_rechner.html}).
+
+\textbf{What helps in general:} the outside view (\enquote{How did it go
+for others?}), writing down three reasons for the opposite
+\parencite{lord1984considering}, a pre-mortem, noting predictions with a
+percentage, not deciding anything in a hot state; in groups: judge blind,
+first estimate alone, then discuss, use a checklist, a devil's advocate,
+fix things in advance. Always an action, not an intention.
+
+\textbf{Replication crisis:} Of 100 psychological studies, 97\,\% had
+reported significant effects; in the replication about 36\,\% reached
+significance \parencite{opensciencecollaboration2015}.
+
+\begin{merkbox}
+Bias is the normal operation of a predicting brain. It does not disappear
+when you know about it. It can only be tamed by procedures: measure blind,
+fix things in advance, judge independently.
+\end{merkbox}
+
+\textbf{Further reading:} \textcite{kahneman2011};
+\textcite{nickerson1998ubiquitous}.
+\end{handout}
+
 \begin{uebungsblatt}{Cognitive Biases}
 
 \aufgabe{Warm-up: a fictitious short report}[in class, individual work, 5 min.]

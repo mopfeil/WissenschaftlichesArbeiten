@@ -70,7 +70,8 @@ UEB_EN  = $(patsubst %,pdf/Worksheets_EN/LE%_Worksheet_A.pdf,$(LES_EN)) \
           $(patsubst %,pdf/Worksheets_EN/LE%_Worksheet_B.pdf,$(LES_EN)) \
           pdf/Worksheets_EN/LE04_Worksheet_C.pdf pdf/Worksheets_EN/LE06_Worksheet_C.pdf \
           pdf/Worksheets_EN/LE08_Worksheet_C.pdf pdf/Worksheets_EN/LE09_Worksheet_C.pdf \
-          pdf/Worksheets_EN/LE06_Handout.pdf pdf/Worksheets_EN/LE09_Handout.pdf
+          pdf/Worksheets_EN/LE05_Handout.pdf pdf/Worksheets_EN/LE06_Handout.pdf \
+          pdf/Worksheets_EN/LE08_Handout.pdf pdf/Worksheets_EN/LE09_Handout.pdf
 
 english: $(UEB_EN)
 
@@ -86,7 +87,7 @@ PPTXPY ?= $(HOME)/.local/share/lecture-tools/venv/bin/python
 pdf/Worksheets_EN/LE%_Worksheet_C.pdf: handouts/en/LE%.tex $(HDEPS)
 	$(call teil,LE$*_Worksheet_C,$(patsubst 0%,%,$*),uebungc,$@,\def\wuzsprache{en})
 
-# englische Handouts (bisher LE 6 und LE 9)
+# englische Handouts (bisher LE 5, 6, 8 und 9)
 pdf/Worksheets_EN/LE%_Handout.pdf: handouts/en/LE%.tex $(HDEPS)
 	$(call teil,LE$*_Handout,$(patsubst 0%,%,$*),handout,$@,\def\wuzsprache{en})
 

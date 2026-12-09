@@ -43,7 +43,7 @@ der Woche vorwegnimmt.
     [alle Zusammenfassungen](pdf/WuZ_WissArbeiten_Zusammenfassungen.pdf)
 - Englische Übungsblätter (Worksheets A/B) für LE 1–9, Worksheet C für LE 4 (SIFT-Quellen),
   LE 6 (Abfüllanlage, Bayes-Mittelwert, Schlüssel, Quellen), LE 8 (Bias-Rechner) und LE 9 (Faltraster),
-  dazu englische Handouts zu LE 6 und LE 9 (`LE06_Handout.pdf`, `LE09_Handout.pdf`):
+  dazu englische Handouts (Zusammenfassungen) zu LE 5, 6, 8 und 9 (`LE0x_Handout.pdf`):
   [pdf/Worksheets_EN/](pdf/Worksheets_EN/), Quelltext in `handouts/en/`
 - Englisches Skript und englische Folien, bisher LE 9 (Scientific Writing):
   [Script](pdf/WuZ_AcademicResearch_Script_EN.pdf), [Slides](pdf/WuZ_AcademicResearch_Slides_EN.pdf)
@@ -114,7 +114,7 @@ make script     nur das Skript
 make slides     nur die Folien
 make handouts   nur Handouts und Übungsblätter
 make einzeln    Übungsblatt A, B und Zusammenfassung getrennt, je LE (make -j8 einzeln)
-make english    englische Übungsblätter (LE 1–9) und Handouts LE 6 und 9 nach pdf/Worksheets_EN/
+make english    englische Übungsblätter (LE 1–9) und Handouts LE 5, 6, 8, 9 nach pdf/Worksheets_EN/
 make script_en  englisches Skript (docu_en.pdf), bisher LE 9
 make slides_en  englische Folien (slides_en.pdf), bisher LE 9
 make publish    baut alles und kopiert die PDFs nach pdf/
