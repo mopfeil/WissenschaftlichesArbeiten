@@ -35,14 +35,15 @@ der Woche vorwegnimmt.
   - Übungsblatt Teil B: nach dem Staunmoment (Reflexion, Hausaufgaben)
   - Übungsblatt Teil C: LE 4 die drei Quellen für die SIFT-Übung mit QR-Codes, LE 6
     Zusatzaufgaben (Abfüllanlage, Bayes-Mittelwert, Schlüssel, Quellen), LE 8 der
-    Bias-Rechner (zwei vorgerechnete Beispiele, Lückentext für einen eigenen Bias), LE 9
-    das Faltraster A–P für den Staunmoment FACH und PINK
+    Bias-Rechner (zwei vorgerechnete Beispiele, Lückentext für einen eigenen Bias)
+  - LE 9 hat statt Teil C ein Material zu Teil A: das Faltraster A–P für den Staunmoment
+    (`LE09_Material_Faltraster.pdf`, englisch `LE09_Material_Grid.pdf` mit HEAD und PINK)
   - Zusammenfassung (Handout): am Ende der Stunde
   - Sammeldateien: [alle Teil A](pdf/WuZ_WissArbeiten_Uebungsblaetter_A.pdf),
     [alle Teil B](pdf/WuZ_WissArbeiten_Uebungsblaetter_B.pdf),
     [alle Zusammenfassungen](pdf/WuZ_WissArbeiten_Zusammenfassungen.pdf)
 - Englische Übungsblätter (Worksheets A/B) für LE 1–9, Worksheet C für LE 4 (SIFT-Quellen),
-  LE 6 (Abfüllanlage, Bayes-Mittelwert, Schlüssel, Quellen), LE 8 (Bias-Rechner) und LE 9 (Faltraster),
+  LE 6 (Abfüllanlage, Bayes-Mittelwert, Schlüssel, Quellen), LE 8 (Bias-Rechner), dazu das Faltraster für LE 9 (`LE09_Material_Grid.pdf`),
   dazu englische Handouts (Zusammenfassungen) zu LE 5, 6, 8 und 9 (`LE0x_Handout.pdf`):
   [pdf/Worksheets_EN/](pdf/Worksheets_EN/), Quelltext in `handouts/en/`
 - Englisches Skript und englische Folien, bisher LE 9 (Scientific Writing):

@@ -31,7 +31,7 @@ UEB     = $(patsubst %,pdf/Uebungsblaetter/LE%_Uebungsblatt_A.pdf,$(LES)) \
 # Teil C gibt es fuer LE 4 (Material zum Austeilen), LE 6 (Zusatzaufgaben),
 # LE 8 (Bias-Rechner) und LE 9 (Faltraster FACH/PINK)
 UEB_C   = pdf/Uebungsblaetter/LE04_Uebungsblatt_C.pdf pdf/Uebungsblaetter/LE06_Uebungsblatt_C.pdf \
-          pdf/Uebungsblaetter/LE08_Uebungsblatt_C.pdf pdf/Uebungsblaetter/LE09_Uebungsblatt_C.pdf
+          pdf/Uebungsblaetter/LE08_Uebungsblatt_C.pdf pdf/Uebungsblaetter/LE09_Material_Faltraster.pdf
 ZUS     = $(patsubst %,pdf/Zusammenfassungen/LE%_Zusammenfassung.pdf,$(LES))
 SAMMEL  = pdf/WuZ_WissArbeiten_Uebungsblaetter_A.pdf pdf/WuZ_WissArbeiten_Uebungsblaetter_B.pdf \
           pdf/WuZ_WissArbeiten_Zusammenfassungen.pdf
@@ -48,6 +48,13 @@ pdf/Uebungsblaetter/LE%_Uebungsblatt_A.pdf: handouts/LE%.tex $(HDEPS)
 
 pdf/Uebungsblaetter/LE%_Uebungsblatt_B.pdf: handouts/LE%.tex $(HDEPS)
 	$(call teil,LE$*_Uebungsblatt_B,$(patsubst 0%,%,$*),uebungb,$@)
+
+# LE 9: Teil C ist kein Uebungsblatt, sondern Material zu Teil A (Faltraster)
+pdf/Uebungsblaetter/LE09_Material_Faltraster.pdf: handouts/LE09.tex $(HDEPS)
+	$(call teil,LE09_Material,9,uebungc,$@)
+
+pdf/Worksheets_EN/LE09_Material_Grid.pdf: handouts/en/LE09.tex $(HDEPS)
+	$(call teil,LE09_Material_EN,9,uebungc,$@,\def\wuzsprache{en})
 
 pdf/Uebungsblaetter/LE%_Uebungsblatt_C.pdf: handouts/LE%.tex $(HDEPS)
 	$(call teil,LE$*_Uebungsblatt_C,$(patsubst 0%,%,$*),uebungc,$@)
@@ -69,7 +76,7 @@ LES_EN  = 01 02 03 04 05 06 07 08 09
 UEB_EN  = $(patsubst %,pdf/Worksheets_EN/LE%_Worksheet_A.pdf,$(LES_EN)) \
           $(patsubst %,pdf/Worksheets_EN/LE%_Worksheet_B.pdf,$(LES_EN)) \
           pdf/Worksheets_EN/LE04_Worksheet_C.pdf pdf/Worksheets_EN/LE06_Worksheet_C.pdf \
-          pdf/Worksheets_EN/LE08_Worksheet_C.pdf pdf/Worksheets_EN/LE09_Worksheet_C.pdf \
+          pdf/Worksheets_EN/LE08_Worksheet_C.pdf pdf/Worksheets_EN/LE09_Material_Grid.pdf \
           pdf/Worksheets_EN/LE05_Handout.pdf pdf/Worksheets_EN/LE06_Handout.pdf \
           pdf/Worksheets_EN/LE08_Handout.pdf pdf/Worksheets_EN/LE09_Handout.pdf
 
