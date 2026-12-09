@@ -111,10 +111,12 @@ publish: all einzeln english kapitel script_en slides_en
 	cp docu_en.pdf pdf/WuZ_AcademicResearch_Script_EN.pdf
 	cp slides_en.pdf pdf/WuZ_AcademicResearch_Slides_EN.pdf
 	$(PPTXPY) tools/pdf2pptx.py slides_en.pdf pdf/WuZ_AcademicResearch_Slides_EN.pptx
+	$(PPTXPY) tools/pptx_kapitel.py pdf/WuZ_AcademicResearch_Slides_EN.pptx slides_en.toc
 	cp slides.pdf pdf/WuZ_WissArbeiten_Folien.pdf
 	$(PPTXPY) tools/pdf2pptx.py slides.pdf pdf/WuZ_WissArbeiten_Folien.pptx
 	$(PPTXPY) tools/pptx_live_einfuegen.py pdf/WuZ_WissArbeiten_Folien.pptx \
 	  material/LE06/ZGS_Test_Bayes.pptx material/LE08/Bias_Live.pptx slides.pdf
+	$(PPTXPY) tools/pptx_kapitel.py pdf/WuZ_WissArbeiten_Folien.pptx slides.toc
 	cp handouts.pdf pdf/WuZ_WissArbeiten_Handouts.pdf
 
 # Lokale Druckfassung mit urheberrechtlich geschuetzten Volltexten (LE 8:
