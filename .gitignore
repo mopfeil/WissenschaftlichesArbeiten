@@ -26,3 +26,8 @@ handouts/material/LE08_ward2017_auszug.tex
 druck/
 handouts/material/Darum sollte man sein Smartphone nie auf den Tisch legen - Evernote.pdf
 handouts/material/Ward, Duke, Gneezy and Bos - Brain Drain.pdf
+
+# Lokal erzeugt, nicht im Repo: Folien mit Makros (.pptm, siehe
+# material/LE0x/ANLEITUNG.md) und automatische Uebersetzungen (en-GB)
+*.pptm
+* en-GB.pdf
