@@ -1,507 +1,520 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-% Lehreinheit 10: Datenanalyse und Interpretation
-% Quelle: WuZ-Buch, Kap. 15 (LE 10), Abschnitt 10d (Vorhersage-Trick,
-%         p-Hacking, Tafelformel), Kap. 5b (Newcomb, Horwich),
-%         Kap. 12f (explorative Subgruppenanalyse, nur Zahlen aus dem Buch)
-% Staunmoment: Die unveraenderliche Summe (selbstarbeitende Variante,
-%              Vorschlag) + Vorhersage-Trick
-% Kernbegriff: Determinismus
+% Lehreinheit 10: Qualitative Methoden
+% Quelle: WuZ-Buch, Kap. 15 (LE 9), Kap. 6 (Persona, CREDS,
+%         Re-Enchantment), Kap. 5b (Vogelmann: Wahrheitspraktiken),
+%         Abschnitt 10f (Ideomotor-Pendel), Kap. 10 (Charpentier)
+% Staunmoment: Das Patter -- derselbe Effekt zweimal, sachlich und
+%              magisch erzählt
+% Kernbegriff: Intersubjektivität
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\nsl{In LE~6 und LE~9 haben die Studierenden Daten erhoben und
-beschrieben. Diese Einheit fragt, was man aus ihnen schließen darf. Sie
-beginnt mit einer Vorhersage, die versiegelt im Raum liegt, und mit vier
-Zahlen, die Freiwillige frei wählen. Die Summe trifft die Vorhersage. Die
-Wahl war frei, das Ergebnis trotzdem festgelegt: durch die Struktur der
-Rechnung. Dieselbe Struktur steckt in vielen Datenauswertungen, die
-scheinbar offen beginnen und doch nur zu einem Ergebnis führen können.
-Die Einheit unterscheidet deshalb sauber zwischen Daten, Befund und
-Schlussfolgerung, zeigt mit dem Vorhersage-Trick aus dem Buch, wie
-p-Hacking garantierte Muster erzeugt, und stellt die Gegenmittel vor:
-Gegenhypothesen, Triangulation und Präregistrierung.
+\nsl{LE~6 hat gezählt: Gewinne beim Wechseln, Ausschläge in Millimetern,
+Staunen auf einer Skala von~1 bis~5. Diese Einheit fragt, was dabei
+verloren geht. Sie beginnt mit einem Effekt, den die Studierenden schon
+kennen, und zeigt ihn zweimal mit identischen Handlungen. Nur die Sprache
+ändert sich: einmal sachlich, einmal mit dem \enquote{magischen}
+Sprechtext, den Zauberkünstler \emph{Patter} nennen. Was sich dabei ändert,
+lässt sich zwar auf einer Skala ankreuzen, aber erst in den Worten der
+Beteiligten verstehen. Daraus entwickelt die Einheit die Grundlogik
+qualitativer Forschung: Verstehen statt Messen, Wirklichkeit als
+sprachlich mitkonstruiert, Objektivität als Intersubjektivität. Sie
+schließt mit zwei Werkzeugen, die die Studierenden sofort anwenden: dem
+Leitfadeninterview und der qualitativen Inhaltsanalyse.
 \newpage}
 \os{\begin{description}
 \item[{\rot\bf Heute}]~\\[-\lblskip]
 \bi
-  \ite eine Summe, die vorher feststand
-  \ite Daten, Befund, Schlussfolgerung
-  \ite Over-Interpretation, p-Hacking, HARKing
-  \ite der Garten der sich verzweigenden Wege
-  \ite Gegenmittel: Triangulation und Präregistrierung
+  \ite derselbe Effekt zweimal -- nur die Worte ändern sich
+  \ite Verstehen statt Messen
+  \ite Konstruktivismus und Intersubjektivität
+  \ite Interview, Fokusgruppe, Beobachtung, Dokumente
+  \ite Gütekriterien und qualitative Inhaltsanalyse
 \ei
 \end{description}
 \newpage}
 
-\begin{vorbereitung}[Die unveränderliche Summe und der Vorhersage-Trick]
-\textbf{Hinweis.} Kap.~15 des Buchs nennt den Effekt \enquote{Die
-unveränderliche Summe (Datum-Force)}, beschreibt aber keine Methode. Die
-folgende selbstarbeitende Variante ist ein \emph{Vorschlag} für die
-Umsetzung. Sie beruht auf reiner Arithmetik und braucht keine
-Fingerfertigkeit.
-
-\textbf{Das Prinzip.} Eine Person nennt (1)~ihr Geburtsjahr, (2)~das
-Alter, das sie im laufenden Kalenderjahr erreicht, (3)~das Jahr eines
-persönlich wichtigen Ereignisses und (4)~die Anzahl der Jahre, die seitdem
-bis zum laufenden Jahr vergangen sind. Geburtsjahr plus erreichtes Alter
-ergibt das laufende Jahr $J$, Ereignisjahr plus vergangene Jahre ebenfalls.
-Die Summe aller vier Zahlen ist deshalb immer $2J$.
-
+\begin{vorbereitung}[Das Patter: ein Effekt, zwei Sprechtexte]
 \textbf{Eine Woche vorher}
 \begin{checkliste}
-  \item \textbf{Termin prüfen!} LE~10 liegt im Dezember oder Januar. Die
-    Vorhersage hängt am Kalenderjahr des Vorlesungstags: im Dezember~2026
-    lautet sie 4052, im Januar~2027 lautet sie 4054. Wird der Termin über
-    den Jahreswechsel verschoben, Vorhersage neu schreiben.
-  \item Vorhersage auf eine Karte schreiben, in einen Umschlag stecken,
-    zukleben und unterschreiben lassen (z.\,B.\ von einer Kollegin). Der
-    Umschlag liegt ab Beginn der Stunde sichtbar am Pult oder klebt an der
-    Tafel.
-  \item Sprechtext üben, vor allem die Fragen~2 und~4 (siehe
-    Fallstricke). Zwei Probeläufe mit Personen, die den Effekt nicht
-    kennen; dabei auf Missverständnisse achten.
-  \item Für den Vorhersage-Trick (Buch, Abschnitt~10d) die geheime
-    Botschaft der Abweichungen festlegen, z.\,B.\ $r=(3,1,4,1)$ für die
-    ersten Ziffern von $\pi$. Die letzte Zahl der Runde wird geforct. Das
-    Buch nennt dafür Force-Bag, Force-Deck, einen Rechen-Force oder
-    Equivoque \parencite{pailhes2020}; Wahl und Einstudierung des Forces
-    nach der Standardliteratur, hier bewusst nicht beschrieben. Die
-    Master-Vorhersage $p_n = F + r_n$ vorab auf eine Karte schreiben und
-    versiegeln.
-  \item Plan~B ohne Force aus dem Buch bereithalten: der 1089-Trick oder
-    Kaprekars Konstante 6174 (Buch, Abschnitt~10d).
-\end{checkliste}
-
-\textbf{Fallstricke der unveränderlichen Summe}
-\begin{checkliste}
-  \item \textbf{Alter:} Es muss das im laufenden Jahr \emph{erreichte}
-    Alter sein, egal ob der Geburtstag schon war. Wer noch nicht
-    Geburtstag hatte und das aktuelle Alter nennt, liegt um eins zu
-    niedrig. Formulierung: \enquote{Wie alt werden Sie dieses Jahr an
-    Ihrem Geburtstag -- oder sind es schon geworden?}
-  \item \textbf{Vergangene Jahre:} gezählt wird nach Jahreszahlen, nicht
-    nach Jahrestagen. Formulierung: \enquote{Wie viele Silvester liegen
-    seit diesem Ereignis hinter Ihnen?} Ein Ereignis im laufenden Jahr
-    ergibt null.
-  \item \textbf{Jahreswechsel:} Im Januar denken viele noch im alten Jahr.
-    Dann \enquote{in diesem Jahr} durch \enquote{im neuen Jahr} ersetzen
-    und bei der Silvester-Frage \enquote{das letzte mitgezählt} ergänzen.
-    Im Dezember besteht die Gefahr nicht.
-  \item \textbf{Paare gehören zusammen:} Geburtsjahr und Alter müssen von
-    derselben Person stammen, Ereignisjahr und vergangene Jahre vom
-    selben Ereignis. Mehrere Personen sind möglich, wenn jede ein
-    vollständiges Paar liefert.
-  \item \textbf{Rechnen:} eine dritte Person addiert mit dem
-    Taschenrechner, eine vierte kontrolliert. Kopfrechnen vor Publikum
-    erzeugt Fehler.
+  \item \textbf{Effekt wählen.} Zwei Varianten sind vorbereitet, beide
+    aus dem Buch und beide im Semester schon vorgekommen:
+    das \emph{Ideomotor-Pendel} (LE~1; Buch, Abschnitt~10f) oder die
+    \emph{Charpentier-Illusion} (LE~8; Buch, Kap.~10). Empfohlen ist das
+    Pendel, weil alle gleichzeitig mitmachen und der Effekt stark auf
+    Erwartung reagiert. Die Charpentier-Illusion eignet sich, wenn der
+    Raum kein Aufstützen erlaubt; dann heben 6--8 Freiwillige vorn,
+    der Rest beobachtet und notiert.
+  \item Dass die Studierenden den Mechanismus kennen, ist Absicht: Das
+    Wissen (Belief) bleibt in beiden Runden gleich, nur die Sprache
+    ändert sich. Verändert sich das Erleben trotzdem, wirkt die Sprache
+    auf der Ebene der Alief (LE~1).
+  \item \textbf{Material Pendel:} die Pendel aus LE~1 (Faden 40\,cm,
+    Mutter M8 oder Ring), zehn Ersatzpendel.
+    \textbf{Material Charpentier:} drei gleich aussehende
+    Streichholzschachteln mit Gummiband, die oberste mit ca.\ 50\,g
+    beschwert (wie in LE~8); zwei Sets.
+  \item \textbf{Beide Sprechtexte} (Abschnitt Staunmoment) so oft laut
+    üben, bis sie ohne Ablesen sitzen. Der magische Text lebt von
+    Pausen, leiser Stimme und Blickkontakt, der sachliche von gleichmäßigem
+    Tempo und Laborton. Die Handlungen müssen in beiden Runden identisch
+    sein: gleiche Haltung, gleiche Dauer (Stoppuhr, je 60 Sekunden
+    Pendeln), gleiche Kommandos für die Richtung.
+  \item Pro Person zwei Karteikarten (A7) vorbereiten, beschriftet mit
+    \enquote{Runde~1} und \enquote{Runde~2}. Darauf kommen nach jeder
+    Runde eine Zahl (Stärke des Erlebens, 1--5) und drei Wörter.
 \end{checkliste}
 
 \textbf{Handout und Übungsblatt}
 \begin{checkliste}
-  \item Handout \enquote{Datenanalyse und Interpretation} sowie
-    Übungsblatt LE~10 Teil~A und Teil~B je einmal pro Person kopieren
-    (Druckvorlage \texttt{handouts.pdf}, Seiten zu LE~10). Teil~A enthält
-    die vollständigen Rohdaten der fiktiven Studie (Aufgabe~1) und liegt
-    zu Beginn aus. Teil~B enthält die Tabelle zur Formel
-    $1-(1-\alpha)^m$ (Aufgabe~2), die Reflexion und das Tagebuch; er wird
-    erst nach der Tafel-Auflösung des Vorhersage-Tricks ausgeteilt, weil
-    Aufgabe~2 diese Auflösung und das Tagebuch den Force der ersten
-    Vorführung vorwegnähmen.
-  \item Taschenrechner zulassen; wer einen Laptop hat, darf die Rohdaten
-    in eine Tabellenkalkulation übernehmen.
+  \item Handout \enquote{Qualitative Methoden} sowie Übungsblatt LE~10
+    Teil~A und Teil~B je einmal pro Person kopieren (Druckvorlage
+    \texttt{handouts.pdf}, Seiten zu LE~10). Teil~A liegt zu Beginn aus
+    und enthält die Leitfaden-Vorlage (Aufgabe~1), das konstruierte
+    Interviewtranskript und die Codiertabelle (Aufgabe~2). Teil~B
+    (Wörter von der Tafel ordnen, Tagebuch) verrät, dass sich zwischen
+    den Runden der Rahmen ändert; es wird erst nach der Offenlegung
+    ausgeteilt.
+  \item Für den Codier-Vergleich das Transkript zusätzlich einmal pro
+    Gruppe auf A3 kopieren, damit Gruppen Segmente markieren können;
+    zwei Farben Textmarker pro Gruppe.
 \end{checkliste}
 
 \textbf{Am Tag selbst}
 \begin{checkliste}
-  \item Umschlag mit der Vorhersage vor Beginn sichtbar aufhängen; nicht
-    kommentieren.
-  \item Tafel: rechts oben Platz für die vier Zahlen und die Summe, links
-    Platz für die Tabelle des Vorhersage-Tricks (Runde, $a_i$, $p_i$,
-    $p_i-a_i$) und die Formel.
-  \item Für den Vorhersage-Trick: fünf Karten, einen Umschlag, die
-    versiegelte Master-Karte, das Force-Requisit.
+  \item Tafel teilen: links \enquote{Runde~1}, rechts \enquote{Runde~2};
+    darunter je ein Feld für die Zahlen und eines für die Wörter.
+  \item Licht für Runde~2 etwas dimmen, falls möglich; das ist Teil des
+    Patters und wird im Debrief offengelegt.
+  \item Karten nach jeder Runde sofort einsammeln, damit die Antworten
+    der zweiten Runde nicht an die der ersten angepasst werden.
 \end{checkliste}
 
-\textbf{Risiken und Plan B.} Stimmt die Summe nicht, zuerst die beiden
-Fallstricke prüfen (Alter, Silvester), und zwar offen: Das ist dann
-selbst ein Lehrstück über Messfehler und Operationalisierung. Der Effekt
-ist danach nicht verloren, sondern wird sofort aufgelöst. Kennt jemand
-den Effekt, wird die Person zur Komplizin gemacht (\enquote{Verraten Sie
-es bitte noch nicht}). Misslingt der Force im Vorhersage-Trick, auf den
-1089-Trick ausweichen; die Lektion bleibt dieselbe.
+\textbf{Risiken und Plan B.} Manche Studierende reagieren auf den
+magischen Text mit Ironie oder Abwehr. Das ist kein Störfall, sondern
+Material: Auch Abwehr ist eine Reaktion auf Sprache und gehört auf die
+Karte. Die Reihenfolge (erst sachlich, dann magisch) ist mit Übung und
+Ermüdung vermengt; das wird im Debrief als Designproblem besprochen
+(Brücke zu LE~7). Ethisch gilt, was das Buch für die Persona der
+Lehrenden festhält: keine falschen Überzeugungen pflanzen. Der magische
+Rahmen wird deshalb noch in derselben Viertelstunde als Rahmen
+offengelegt. Fällt der Effekt ganz aus (Pendel schwingt kaum), wird
+direkt mit den Karten gearbeitet: Auch \enquote{nichts gespürt} ist eine
+Beschreibung, deren Wortwahl sich zwischen den Runden unterscheiden kann.
 \end{vorbereitung}
 
 \begin{ablauf}
 \begin{description}
-\item[0--10 · Staunmoment.] \enquote{Die unveränderliche Summe}: vier frei
-  genannte Zahlen, die Summe trifft die versiegelte Vorhersage. Frage: Wo
-  war hier die Freiheit?
-\item[10--20 · Auflösung und Force-Begriff.] Die Rechnung an der Tafel;
-  Einordnung als Force; Determinismus und Freiheits-Illusion
-  (Newcomb-Paradoxon, Buch, Kap.~5b).
-\item[20--45 · Theorie-Input.] Daten -- Befund -- Schlussfolgerung;
-  Over-Interpretation, p-Hacking, HARKing, Garden of Forking Paths;
-  Triangulation.
-\item[45--60 · p-Hacking erleben.] Der Vorhersage-Trick (Buch,
-  Abschnitt~10d); Tafel-Auflösung $1-(1-\alpha)^m$. Danach Übungsblatt
-  Teil~B austeilen; die Tabelle in Aufgabe~2 vertieft die Formel (in der
-  Stunde oder zu Hause).
-\item[60--80 · Befund-Übung.] Rohdaten einer fiktiven Studie (Übungsblatt
-  Teil~A, Aufgabe~1): deskriptive Befunde, zwei konkurrierende Interpretationen,
-  entscheidende Zusatzdaten.
-\item[80--90 · Selbstbezug.] Prüfung der eigenen bisherigen Ergebnisse:
-  Habe ich nach Bestätigung gesucht? Was würde meine Hypothese
-  herausfordern? (Übungsblatt Teil~B, Aufgabe~3)
+\item[0--5 · Blitzlicht.] Anknüpfen an LE~6: Nicht alles Wichtige ist
+  zählbar. Was messen Zahlen \emph{nicht}?
+\item[5--20 · Staunmoment.] Derselbe Effekt zweimal, erst mit sachlichem,
+  dann mit magischem Sprechtext. Nach jeder Runde Karte: eine Zahl,
+  drei Wörter. Zahlen und Wörter an die Tafel; Offenlegung des Rahmens.
+  Danach Übungsblatt Teil~B austeilen.
+\item[20--50 · Theorie-Input.] Verstehen statt Messen; Konstruktivismus
+  und Intersubjektivität; Patter und Wahrheitspraktiken (Buch, Kap.~6
+  und 5b); Methodenüberblick; Leitfadeninterview; Gütekriterien;
+  qualitative Inhaltsanalyse nach Mayring; dabei die Wörter von der Tafel
+  induktiv zu Kategorien ordnen (Teil~B, Aufgabe~3).
+\item[50--75 · Interview-Design.] Leitfaden mit 8--12 Fragen zur eigenen
+  Forschungsfrage (Übungsblatt Teil~A, Aufgabe~1); Probe-Interview in
+  Paaren; Reflexion suggestiver und offener Fragen.
+\item[75--90 · Codier-Vergleich.] Zwei Gruppen codieren dasselbe kurze
+  Transkript (Teil~A, Aufgabe~2) und vergleichen ihre Codes.
 \end{description}
 \end{ablauf}
 
 %==============================================================================
-\section{Staunmoment: Die unveränderliche Summe}
+\section{Staunmoment: Zweimal dasselbe}
 %==============================================================================
-\begin{staunbox}{Vier freie Zahlen}
-Am Pult liegt seit Beginn der Stunde ein versiegelter Umschlag. Eine
-Person nennt:
-(1)~ihr Geburtsjahr, (2)~das Alter, das sie in diesem Jahr erreicht,
-(3)~das Jahr eines Ereignisses, das ihr wichtig ist, (4)~wie viele
-Silvester seitdem vergangen sind.
+\begin{staunbox}{Das Patter}
+Sie erleben denselben Effekt zweimal. Die Handlungen sind identisch:
+gleiche Haltung, gleiche Dauer, gleiche Richtungen.
 
-\emph{Jemand addiert. Dann öffnen wir den Umschlag.}
+\emph{Nach jeder Runde notieren Sie auf Ihrer Karte: eine Zahl von 1 bis
+5 (wie stark war Ihr Erleben?) und drei Wörter, die es beschreiben.}
 \end{staunbox}
 \os{\newpage}
 
-\begin{lehrhinweis}[Sprechtext (Vorschlag)]
+\begin{lehrhinweis}[Sprechtext A: sachlich (Pendel, Runde 1)]
 \itshape
-In diesem Umschlag liegt eine Zahl, die ich heute Morgen aufgeschrieben
-habe. Ich brauche jemanden, der mir vier Zahlen über sich verrät, die ich
-nicht kennen kann. Sagen Sie uns zuerst Ihr Geburtsjahr. \dots\ Und wie alt
-werden Sie dieses Jahr an Ihrem Geburtstag -- oder sind es schon
-geworden? \dots\ Jetzt denken Sie an ein Ereignis, das Ihnen wichtig war.
-Sie müssen nicht sagen, was es war. Nur das Jahr. \dots\ Und wie viele
-Silvester haben Sie seitdem gefeiert? \dots\ Das sind vier Zahlen, die nur
-Sie kennen. Bitte addieren Sie sie (an eine zweite Person gewandt), und
-Sie kontrollieren. \dots\ Lesen Sie die Summe laut vor. \dots\ Öffnen Sie
-den Umschlag.
+Nehmen Sie das Pendel zur Hand. Ellbogen auf den Tisch, Faden zwischen
+Daumen und Zeigefinger, das Gewicht etwa zwei Zentimeter über der
+Handfläche. Wir machen eine Messung. Ich gebe eine Richtung vor, Sie
+stellen sich die Bewegung nur vor. Richtung eins: links -- rechts. Ich
+stoppe nach sechzig Sekunden. \dots\ Danke. Richtung zwei: vor --
+zurück. \dots\ Danke. Legen Sie das Pendel ab und notieren Sie auf Karte
+eins eine Zahl und drei Wörter.
+\end{lehrhinweis}
+
+\begin{lehrhinweis}[Sprechtext B: magisch (Pendel, Runde 2)]
+\itshape
+Nehmen Sie das Pendel noch einmal. Diesmal halten Sie es anders -- nicht
+mit den Fingern, sondern mit Aufmerksamkeit. Seit Jahrhunderten haben
+Menschen Pendeln Fragen gestellt, deren Antwort sie nicht aussprechen
+wollten. Ihr Kopf weiß manches erst später als Ihre Hand. \dots\
+Ellbogen auf den Tisch. Lassen Sie das Gewicht zur Ruhe kommen. Und jetzt
+fragen Sie es, ohne die Lippen zu bewegen: Wohin willst du? Wenn es nach
+links und rechts geht \dots\ lassen Sie es gehen. \dots\ Und jetzt bitten
+Sie es: vor -- und zurück. Merken Sie, wie es zögert, bevor es Ihnen
+folgt? \dots\ Legen Sie es behutsam ab. Karte zwei: eine Zahl, drei Wörter.
+\end{lehrhinweis}
+
+\begin{lehrhinweis}[Variante Charpentier-Illusion]
+\textbf{Sachlich:} \emph{Drei Schachteln, mit Gummiband verbunden. Heben
+Sie den Stapel an, stellen Sie ihn ab. Nehmen Sie nur die oberste
+Schachtel und heben Sie sie an. Schätzen Sie: leichter, gleich oder
+schwerer als der Stapel?} \textbf{Magisch:} \emph{Diese drei Schachteln
+habe ich aus dem Nachlass eines Uhrmachers. Er hat in die oberste etwas
+gelegt, das nie jemand gesehen hat. Man sagt, sie werde schwerer, sobald
+sie allein ist -- als vermisse sie die anderen. Heben Sie den Stapel. Und
+jetzt nehmen Sie sie aus der Gemeinschaft heraus \dots} Der magische Text
+nutzt die drei Mechanismen, mit denen Objekte nach dem Buch
+\enquote{geladen} werden: Geschichte, Zeremonie der Einführung, Teilhabe
+des Publikums (Buch, Abschnitt Re-Enchantment; \textcite{taylor2020bizarre}).
+Die Geschichte ist erfunden und wird im Debrief als erfunden benannt.
 \end{lehrhinweis}
 
 \begin{description}
-\item[{\rot\bf Wo war hier die Freiheit?}]~\\[-\lblskip]
+\item[{\rot\bf Was war anders?}]~\\[-\lblskip]
 \bi
-  \ite alle vier Zahlen waren frei gewählt
-  \ite das Ergebnis stand trotzdem vorher fest
-  \ite welche Erklärungen haben Sie?
-  \ite was hätte die Vorhersage scheitern lassen können?
+  \ite Zahlen an die Tafel: Runde~1 und Runde~2
+  \ite Wörter an die Tafel: Runde~1 und Runde~2
+  \ite die Handlungen waren identisch -- was hat sich geändert?
+  \ite was sagen Ihnen die Zahlen, was sagen Ihnen die Wörter?
+\ei
+\nsl{Die Zahlen zeigen bestenfalls, \emph{dass} sich etwas geändert hat
+und in welche Richtung. Die Wörter zeigen, \emph{wie}: Denkbar sind
+nach der sachlichen Runde Wörter wie \enquote{Messung} oder
+\enquote{gleichmäßig}, nach der magischen eher \enquote{unheimlich},
+\enquote{albern} oder \enquote{als ob jemand zieht}. Was die eigene
+Gruppe tatsächlich schreibt, zeigt erst die Tafel; Vorhersagen dazu
+sollte man im Raum nicht äußern. Wichtig ist der Hinweis, dass auch
+\enquote{albern} eine Wirkung der Sprache ist.}
+\os{\newpage}
+
+\item[{\rot\bf Offenlegung}]~\\[-\lblskip]
+\bi
+  \ite das Pendel hat in beiden Runden dasselbe getan: Ihre Hand bewegt
+    es (LE~1)
+  \ite geändert haben sich Wortwahl, Tempo, Licht, Stimme -- der
+    \emph{Rahmen}
+  \ite und: die Reihenfolge -- Runde~2 war immer die geübtere
+  \ite Frage für heute: Wie erforscht man, was ein Rahmen mit Menschen
+    macht?
 \ei
 \os{\newpage}
 \end{description}
 
 %==============================================================================
-\section{Auflösung: der Force}
+\section{Verstehen statt Messen}
 %==============================================================================
-\nsl{Die Auflösung ist eine Zeile Arithmetik. Geburtsjahr plus das im
-laufenden Jahr erreichte Alter ergibt das laufende Jahr. Ereignisjahr plus
-die seitdem vergangenen Jahre ergibt ebenfalls das laufende Jahr. Die
-Summe ist also das Doppelte der Jahreszahl, gleichgültig, welche Person
-und welches Ereignis gewählt wurden. In der Sprache der Zauberkunst ist
-das ein \emph{Force}: Die Wahl ist frei, ihr Ergebnis ist es nicht. Das
-Buch behandelt dasselbe Muster unter dem Stichwort Determinismus und
-Freiheits-Illusion am Newcomb-Paradoxon \parencite{nozick1969newcomb}: Ein
-Prädiktor füllt Boxen nach einer Vorhersage über eine Wahl, die erst
-danach getroffen wird. Zum Zeitpunkt der Wahl liegt der Inhalt längst
-fest.}
+\nsl{Quantitative Forschung fragt, wie viel und wie oft; sie zählt
+Merkmale, die vorab festgelegt und operationalisiert wurden (LE~2).
+Qualitative Forschung fragt, wie und warum; sie will verstehen, welche
+Bedeutung Menschen einer Situation geben, und entwickelt ihre Kategorien
+oft erst am Material. Die beiden Zugänge sind keine Konkurrenten. Die
+Zahlen auf den Karten haben gezeigt, dass sich das Erleben verschoben
+hat; die Wörter haben gezeigt, worin. Für die zweite Frage braucht man
+offene Daten und Verfahren, die mit Sprache umgehen können.}
 \begin{description}
-\item[{\rot\bf Die Rechnung}]~\\[-\lblskip]
-\[
-\underbrace{\text{Geburtsjahr} + \text{Alter}}_{=\,J}
-\;+\;
-\underbrace{\text{Ereignisjahr} + \text{vergangene Jahre}}_{=\,J}
-\;=\; 2J
-\]
-\bi
-  \ite jede Eingabe war frei, die \emph{Struktur} der Rechnung nicht
-  \ite die Freiheit hat das Ergebnis nie berührt
-  \ite scheitern kann die Vorhersage nur an Messfehlern: falsches Alter,
-    falsch gezählte Jahre
-\ei
+\item[{\rot\bf Zwei Zugänge}]~\\[-\lblskip]
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.2\textwidth}p{0.33\textwidth}p{0.33\textwidth}@{}}
+\toprule
+ & \textbf{quantitativ} & \textbf{qualitativ} \\
+\midrule
+Frage & wie viel, wie oft, ob & wie, warum, was bedeutet es \\
+Daten & Zahlen, standardisiert & Texte, Bilder, Beobachtungen \\
+Fälle & viele & wenige, gezielt ausgewählt \\
+Kategorien & vorab festgelegt & oft am Material entwickelt \\
+Ziel & prüfen, verallgemeinern & verstehen, Hypothesen bilden \\
+\bottomrule
+\end{tabular}
+\end{center}
 \os{\newpage}
 
-\item[{\rot\bf Force}]~\\
-\defn{force}{Ein \textbf{Force} ist ein Verfahren, das einer Person eine
-freie Wahl lässt und trotzdem ein vorab festgelegtes Ergebnis
-herbeiführt.}
+\item[{\rot\bf Was Zahlen nicht messen}]~\\[-\lblskip]
 \bi
-  \ite Zauberkunst: Die versiegelte Vorhersage stimmt, weil das Verfahren
-    sie erzwingt
-  \ite Newcomb: Der Prädiktor hat entschieden, bevor die Person wählt
-    \parencite{nozick1969newcomb}
-  \ite Forschung: Eine Auswertung, die nur ein Ergebnis zulassen kann,
-    prüft nichts
+  \ite \enquote{4} auf der Karte kann heißen: beeindruckt -- oder
+    beunruhigt
+  \ite eine Skala erfasst nur, was jemand vorher gefragt hat
+  \ite Bedeutungen, Begründungen, Widersprüche fallen durch das Raster
+  \ite qualitative Daten zeigen, \emph{welche} Fragen man später zählen
+    sollte
 \ei
-\os{\newpage}
-
-\item[{\rot\bf Forces in der Forschung}]~\\[-\lblskip]
-\bi
-  \ite Stichprobe nur aus Freiwilligen, die das Thema mögen
-  \ite Fragebogen nur mit zustimmend formulierten Items
-  \ite \enquote{Erfolg} wird erst nach Sicht der Daten definiert
-  \ite Auswertung so lange variieren, bis sie passt
-  \ite Frage: Hätte meine Auswertung meine Hypothese überhaupt
-    widerlegen können?
-\ei
-\nsl{Die letzte Frage verbindet die Einheit mit Horwichs Analyse des
-Beweiswerts (LE~5 und LE~6): Nur Beobachtungen, die ein
-Widerlegungsrisiko eingehen, haben vollen Beweiswert
-\parencite{horwich1982probability}. Eine Auswertung, die strukturell
-nur ein Ergebnis liefern kann, ist ein Force, kein Test.}
 \os{\newpage}
 \end{description}
 
 %==============================================================================
-\section{Daten, Befund, Schlussfolgerung}
+\section{Konstruktivismus und Intersubjektivität}
 %==============================================================================
-\nsl{Der häufigste Fehler beim Interpretieren ist kein Rechenfehler, sondern
-ein Ebenenwechsel. \emph{Daten} sind die erhobenen Werte. Ein
-\emph{Befund} ist eine Aussage, die die Daten zusammenfasst und an ihnen
-geprüft werden kann: Mittelwerte, Unterschiede, Zusammenhänge mit ihrer
-Unsicherheit. Eine \emph{Schlussfolgerung} geht darüber hinaus; sie
-erklärt den Befund, verallgemeinert ihn oder leitet eine Empfehlung ab.
-Schlussfolgerungen sind notwendig, aber sie brauchen Annahmen, die man
-offenlegen muss. Over-Interpretation entsteht, wenn eine Schlussfolgerung
-wie ein Befund formuliert wird.}
+\nsl{Der Patter-Versuch macht eine These erfahrbar, die die
+Sozialwissenschaften unter dem Stichwort \emph{Konstruktivismus}
+diskutieren. Nach \textcite{bergerluckmann1966} bringen Menschen ihre
+gemeinsame Alltagswirklichkeit in Interaktion und Sprache hervor; was so
+entstanden ist, erscheint ihnen anschließend als objektiv gegeben. Die
+Zauberkunst arbeitet bewusst mit diesem Mechanismus. Das Buch beschreibt,
+wie Kontext und Persona darüber entscheiden, ob ein Effekt als Trick oder
+als Wunder erlebt wird (Kap.~6), und wie Objekte durch Geschichte,
+Zeremonie und Teilhabe \enquote{geladen} werden
+\parencite{taylor2020bizarre}. Frieder Vogelmann fragt in diesem Sinn
+nicht nur, ob eine Aussage wahr ist, sondern wie sie \emph{wirksam}
+geworden ist: durch welche Wahrheitspraktiken, Inszenierungen und
+Autoritäten \parencite{vogelmann2020wirksamkeit}. Das Buch folgert daraus,
+dass Wissenschaft sich von der inszenierten Wahrheit des Zauberkünstlers
+durch Transparenz und Intersubjektivität abheben muss: Sie legt ihr
+Verfahren offen, wo der Zauberkünstler es verbirgt.}
 \begin{description}
-\item[{\rot\bf Drei Ebenen}]~\\[-\lblskip]
+\item[{\rot\bf Sprache konstruiert Erleben}]~\\[-\lblskip]
+\bi
+  \ite das Patter verändert nicht das Pendel, sondern das, was Sie
+    erleben
+  \ite Kontext und Persona entscheiden, ob ein Effekt Trick oder Wunder
+    ist (Buch, Kap.~6)
+  \ite Wahrheit wird \emph{wirksam} durch Praktiken, Rollen, Inszenierung
+    \parencite{vogelmann2020wirksamkeit}
+  \ite Wissenschaft hält dagegen: Verfahren offenlegen statt verbergen
+\ei
+\os{\newpage}
+
+\item[{\rot\bf Jedes Interview ist auch ein Patter}]~\\[-\lblskip]
+\bi
+  \ite Unfallfilm, Frage nach der Geschwindigkeit: \enquote{smashed}
+    statt \enquote{hit} führt zu höheren Schätzungen
+  \ite eine Woche später erinnern mehr Personen zerbrochenes Glas, das es
+    nicht gab \parencite{loftuspalmer1974}
+  \ite Fragen erheben Wirklichkeit nicht nur, sie formen sie mit
+  \ite Konsequenz: die eigene Sprache als Teil der Daten behandeln
+\ei
+\os{\newpage}
+
+\item[{\rot\bf Intersubjektivität}]~\\
+\defn{intersubjektivitaet}{\textbf{Intersubjektivität} heißt: Ein Befund
+hängt nicht an der Person, die ihn erhoben hat. Andere können das
+Vorgehen nachvollziehen und kommen mit demselben Material zu
+vergleichbaren Ergebnissen oder können begründen, warum nicht.}
+\bi
+  \ite in der quantitativen Forschung: standardisierte Messung
+  \ite in der qualitativen Forschung: offengelegte Regeln, mehrere
+    Codierende, dokumentierte Entscheidungen
+\ei
+\os{\newpage}
+\end{description}
+
+%==============================================================================
+\section{Methoden im Überblick}
+%==============================================================================
+\nsl{Qualitative Daten entstehen auf vier Hauptwegen. Im
+\emph{Leitfadeninterview} spricht eine Person entlang vorbereiteter, aber
+offener Fragen; der Leitfaden sichert Vergleichbarkeit, ohne die
+Antworten vorzugeben. In der \emph{Fokusgruppe} diskutieren sechs bis
+zehn Personen ein Thema; sichtbar werden dabei geteilte Deutungen und
+Konflikte, die im Einzelgespräch nicht entstünden. Die
+\emph{Beobachtung} (teilnehmend oder nicht teilnehmend, offen oder
+verdeckt) erfasst, was Menschen tun, nicht nur, was sie darüber sagen.
+Die \emph{Dokumentenanalyse} arbeitet mit vorhandenem Material wie
+Protokollen, Zeitungsartikeln, Lehrplänen oder Social-Media-Beiträgen.
+Eine ausführliche Darstellung aller vier Wege bietet
+\textcite{doeringbortz2016}.}
+\begin{description}
+\item[{\rot\bf Vier Wege zu qualitativen Daten}]~\\[-\lblskip]
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.22\textwidth}p{0.33\textwidth}p{0.33\textwidth}@{}}
+\toprule
+\textbf{Methode} & \textbf{stark bei \dots} & \textbf{Vorsicht bei \dots} \\
+\midrule
+Leitfadeninterview & Deutungen, Begründungen & Suggestion, sozialer Erwünschtheit \\
+Fokusgruppe & geteilten Sichtweisen, Konflikten & Meinungsführern, Gruppendruck \\
+Beobachtung & tatsächlichem Verhalten & Beobachtereffekt, Deutung \\
+Dokumentenanalyse & Prozessen, Diskursen & Auswahl der Dokumente \\
+\bottomrule
+\end{tabular}
+\end{center}
+\os{\newpage}
+\end{description}
+
+%==============================================================================
+\section{Das Leitfadeninterview}
+%==============================================================================
+\nsl{Ein Leitfaden ist kein Fragebogen. Er strukturiert das Gespräch in
+wenige Themenblöcke, beginnt jeden Block mit einer offenen,
+erzählgenerierenden Frage und hält Nachfragen bereit, die erst gestellt
+werden, wenn ein Aspekt nicht von selbst angesprochen wird.
+\textcite{helfferich2011qualitaet} empfiehlt, Leitfäden in vier Schritten
+zu bauen: zunächst alle Fragen sammeln, dann prüfen (Ist die Frage offen?
+Will ich das wirklich wissen? Setzt sie Wissen voraus?), sortieren und
+schließlich unter wenige erzählgenerierende Leitfragen subsumieren. Das
+Interview ist dabei immer eine gemeinsam hergestellte
+Kommunikationssituation; Neutralität ist nicht erreichbar, wohl aber
+Reflexion über die eigene Rolle.}
+\begin{description}
+\item[{\rot\bf Einen Leitfaden bauen}]~\\[-\lblskip]
+\bi
+  \ite \textbf{sammeln}: alle Fragen notieren, ohne zu filtern
+  \ite \textbf{prüfen}: offen? nötig? suggestiv? Fachwort?
+  \ite \textbf{sortieren}: nach Themenblöcken
+  \ite \textbf{subsumieren}: je Block eine offene Leitfrage, darunter
+    Nachfragen \parencite{helfferich2011qualitaet}
+  \ite 8--12 Fragen reichen für 30 Minuten
+\ei
+\os{\newpage}
+
+\item[{\rot\bf Offen oder suggestiv?}]~\\[-\lblskip]
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.43\textwidth}p{0.43\textwidth}@{}}
+\toprule
+\textbf{suggestiv / geschlossen} & \textbf{offen} \\
+\midrule
+\enquote{Fanden Sie den Trick auch so verblüffend?} & \enquote{Wie haben Sie den Moment erlebt?} \\
+\enquote{Hat Ihnen das beim Lernen geholfen?} & \enquote{Was ist Ihnen davon im Kopf geblieben?} \\
+\enquote{Warum mögen Sie Statistik nicht?} & \enquote{Erzählen Sie, wie es Ihnen mit Statistik geht.} \\
+\bottomrule
+\end{tabular}
+\end{center}
+\bi
+  \ite Faustregel: Die Frage darf die Antwort nicht enthalten
+\ei
+\os{\newpage}
+\end{description}
+
+%==============================================================================
+\section{Gütekriterien}
+%==============================================================================
+\nsl{Die klassischen Gütekriterien Objektivität, Reliabilität und
+Validität setzen standardisierte Messung voraus. Für interpretative
+Forschung haben \textcite{lincolnguba1985naturalistic} vier Entsprechungen
+vorgeschlagen, die bis heute verbreitet sind. \emph{Credibility} fragt, ob
+die Rekonstruktion für die Beteiligten glaubwürdig ist; Mittel sind
+längeres Feldengagement, Triangulation und die Rückmeldung an die
+Befragten (\emph{member checking}). \emph{Transferability} fragt, ob
+Befunde auf andere Kontexte übertragbar sind; dazu muss der Kontext so
+genau beschrieben sein, dass Lesende selbst urteilen können.
+\emph{Dependability} fragt nach der Nachvollziehbarkeit des Vorgehens,
+\emph{Confirmability} danach, ob die Befunde aus den Daten folgen und
+nicht aus den Vorlieben der Forschenden; beides sichert ein
+dokumentierter Prüfpfad (\emph{audit trail}).}
+\begin{description}
+\item[{\rot\bf Gütekriterien nach Lincoln und Guba}]~\\[-\lblskip]
+\begin{center}
+\small
+\begin{tabular}{@{}p{0.2\textwidth}p{0.2\textwidth}p{0.46\textwidth}@{}}
+\toprule
+\textbf{Kriterium} & \textbf{entspricht} & \textbf{gesichert durch} \\
+\midrule
+Credibility & interner Validität & Triangulation, member checking \\
+Transferability & externer Validität & dichte Beschreibung des Kontexts \\
+Dependability & Reliabilität & dokumentiertes Vorgehen \\
+Confirmability & Objektivität & Audit Trail, Reflexion der eigenen Rolle \\
+\bottomrule
+\end{tabular}
+\end{center}
+\nsl{Quelle: \textcite{lincolnguba1985naturalistic}.}
+\os{\newpage}
+\end{description}
+
+%==============================================================================
+\section{Qualitative Inhaltsanalyse nach Mayring}
+%==============================================================================
+\nsl{Die qualitative Inhaltsanalyse ist im deutschsprachigen Raum das
+verbreitetste Verfahren, um Texte regelgeleitet auszuwerten
+\parencite{mayring2015inhaltsanalyse}. Sie zerlegt das Material in
+Analyseeinheiten und ordnet diese Kategorien zu. Die Kategorien können
+vorab aus der Theorie abgeleitet werden (deduktiv) oder am Material
+entstehen (induktiv); in der Praxis wird oft beides kombiniert. Jede
+Kategorie erhält eine Definition, ein Ankerbeispiel aus dem Material und
+eine Kodierregel für Abgrenzungsfälle. Die Regelgeleitetheit unterscheidet
+die Inhaltsanalyse vom bloßen Interpretieren: Eine zweite Person soll mit
+demselben Kategoriensystem zu vergleichbaren Zuordnungen kommen. Wie gut
+das gelingt, misst die Intercoder-Übereinstimmung.}
+\begin{description}
+\item[{\rot\bf Ablauf in fünf Schritten}]~\\[-\lblskip]
 \begin{center}
 \resizebox{0.95\textwidth}{!}{%
 \begin{tikzpicture}[font=\sffamily,>=Stealth,
-  st/.style={draw=rwuviolet,thick,fill=rwuviolet!8,rounded corners=3pt,
-    minimum width=30mm,minimum height=16mm,align=center}]
-  \node[st] (a) at (0,0) {\textbf{Daten}\\erhobene Werte};
-  \node[st] (b) at (7,0) {\textbf{Befund}\\zusammengefasst,\\prüfbar};
-  \node[st,draw=rwucyan,fill=rwucyan40!40] (c) at (14,0) {\textbf{Schlussfolgerung}\\Erklärung,\\Verallgemeinerung};
-  \draw[->,very thick] (a) -- node[above]{Statistik} (b);
-  \draw[->,very thick] (b) -- node[above]{Annahmen} (c);
+  st/.style={draw=rwuviolet,thick,fill=rwuviolet!8,rounded corners=2pt,
+    minimum width=27mm,minimum height=13mm,align=center}]
+  \node[st] (a) at (0,0) {Material\\festlegen};
+  \node[st] (b) at (3.8,0) {Einheiten\\bestimmen};
+  \node[st] (c) at (7.6,0) {Kategorien\\definieren};
+  \node[st,draw=rwucyan,fill=rwucyan40!40] (d) at (11.4,0) {codieren};
+  \node[st] (e) at (15.2,0) {prüfen und\\auswerten};
+  \draw[->,thick] (a) -- (b);
+  \draw[->,thick] (b) -- (c);
+  \draw[->,thick] (c) -- (d);
+  \draw[->,thick] (d) -- (e);
+  \draw[->,thick,rwugray,dashed] (d.south) to[bend left=25]
+    node[below]{Probedurchlauf: Kategorien überarbeiten} (c.south);
 \end{tikzpicture}}
 \end{center}
 \bi
-  \ite Beispiel Monty Hall: 97 von 150 Wechselrunden gewonnen -- Wechseln
-    gewann in 64,7\,\% -- Wechseln ist im Spiel überlegen
-  \ite jede Stufe braucht etwas, das in der vorigen nicht steht
-\ei
-\nsl{Das Monty-Hall-Beispiel ist das konstruierte Rechenbeispiel aus LE~6.}
-\os{\newpage}
-
-\item[{\rot\bf Over-Interpretation}]~\\[-\lblskip]
-\bi
-  \ite Zusammenhang als Ursache lesen
-  \ite über die Stichprobe hinaus verallgemeinern
-  \ite \enquote{signifikant} als \enquote{groß} oder \enquote{wichtig} lesen
-  \ite einen Einzelbefund als gesichert darstellen
-  \ite aus dem Fehlen eines Befunds auf das Fehlen eines Effekts schließen
+  \ite deduktiv: Kategorien aus Theorie oder Forschungsfrage
+  \ite induktiv: Kategorien aus dem Material
 \ei
 \os{\newpage}
 
-\item[{\rot\bf Interpretation oder Spekulation?}]~\\[-\lblskip]
-\bi
-  \ite \textbf{Interpretation}: bleibt an den Befund gebunden, nennt
-    ihre Annahmen, lässt Alternativen zu
-  \ite \textbf{Spekulation}: geht über das hinaus, was die Daten tragen
-    können -- erlaubt, wenn sie so heißt
-  \ite Prüffrage: Welcher Befund würde meine Deutung widerlegen?
-  \ite Pflicht: zu jeder Deutung mindestens eine Gegenhypothese
-\ei
-\os{\newpage}
-\end{description}
-
-%==============================================================================
-\section{p-Hacking erleben: der Vorhersage-Trick}
-%==============================================================================
-\nsl{Für das p-Hacking hat das Buch eine Demonstration, in der die
-Methode des Tricks und der zu vermittelnde Fehlschluss identisch sind
-(Abschnitt~10d). Die Vorführende macht mehrere Vorhersagen über Zahlen,
-die Freiwillige frei nennen. Beim Öffnen sind \emph{alle} Vorhersagen
-falsch. Dann der Vorschlag, nicht auf die Treffer zu schauen, sondern auf
-die Fehler: Die Abweichungen zwischen Vorhersage und Wirklichkeit ergeben
-die Ziffern von $\pi$. Die Methode ist ein \emph{One-Ahead}: Die
-Vorführende schreibt jede \enquote{Vorhersage für die nächste Runde} in
-Wahrheit aus der gerade genannten Zahl plus der geplanten Abweichung;
-die letzte Zahl ist geforct und die passende Karte vorab versiegelt. Das
-Muster war also garantiert, weil jede Vorhersage nach dem Blick auf die
-Daten konstruiert wurde.}
-\begin{description}
-\item[{\rot\bf Vier Vorhersagen, alle falsch}]~\\[-\lblskip]
-\begin{center}
-\begin{tabular}{@{}cccc@{}}
-\toprule
-\textbf{Runde} & \textbf{genannte Zahl $a_i$} & \textbf{Vorhersage $p_i$} & \textbf{Abweichung $p_i-a_i$} \\
-\midrule
-1 & 5 & 8 & \textbf{3} \\
-2 & 9 & 10 & \textbf{1} \\
-3 & 2 & 6 & \textbf{4} \\
-4 & 7 & 8 & \textbf{1} \\
-\bottomrule
-\end{tabular}
-\end{center}
-\bi
-  \ite keine Vorhersage trifft -- aber die Fehler lauten 3, 1, 4, 1
-\ei
-\nsl{Die Tabelle ist das durchgerechnete Beispiel aus dem Buch; in der
-Stunde stehen dort die tatsächlich genannten Zahlen.}
-\os{\newpage}
-
-\item[{\rot\bf Die Methode ist der Fehlschluss}]~\\[-\lblskip]
-\bi
-  \ite jede Vorhersage wurde \emph{nach} der genannten Zahl geschrieben:
-    $p_i = a_i + r_i$
-  \ite das Muster war garantiert, egal welche Zahlen kamen
-  \ite genau das ist \textbf{p-Hacking}: Bedeutung wird nachträglich in
-    Daten hineingerechnet
-  \ite dafür braucht es keinen bösen Willen, nur Auswahl nach Sicht der
-    Daten
-\ei
-\os{\newpage}
-\end{description}
-
-%==============================================================================
-\section{Viele Wege, ein Treffer}
-%==============================================================================
-\nsl{In der Forschung braucht es für p-Hacking keinen Trick. Es genügt,
-nach Sicht der Daten unter vielen plausiblen Auswertungen die eine zu
-wählen, die \enquote{funktioniert}. \textcite{gelmanloken2014forking}
-nennen das den \emph{Garden of Forking Paths}: Jede Entscheidung über
-Ausreißer, Teilgruppen, Kovariaten, Messzeitpunkte oder Abbruchkriterien
-ist eine Weggabelung, und wer erst am Ende des Gartens entscheidet,
-welchen Weg er gegangen sein will, findet fast immer einen Treffer.
-\textcite{simmons2011falsepositive} haben gezeigt, dass solche
-\enquote{researcher degrees of freedom} die Falsch-Positiv-Rate weit über
-die nominellen 5\,\% treiben. \textcite{kerr1998harking} hat den
-verwandten Fall benannt, dass eine Hypothese erst nach den Ergebnissen
-gebildet und dann als vorab aufgestellt präsentiert wird (HARKing). Und
-\textcite{ioannidis2005false} hat argumentiert, dass bei kleinen
-Studien, kleinen Effekten und vielen getesteten Beziehungen ein großer
-Teil der veröffentlichten positiven Befunde falsch sein dürfte.}
-\begin{description}
-\item[{\rot\bf Begriffe}]~\\[-\lblskip]
-\bi
-  \ite \textbf{p-Hacking}: Auswertung variieren, bis $p<0{,}05$
-    \parencite{simmons2011falsepositive}
-  \ite \textbf{HARKing}: Hypothese nach den Ergebnissen bilden und als
-    vorab ausgeben \parencite{kerr1998harking}
-  \ite \textbf{Garden of Forking Paths}: viele Gabelungen, auch ohne
-    bewusstes Probieren \parencite{gelmanloken2014forking}
-  \ite \textbf{Data Dredging}: in großen Datensätzen ohne Hypothese nach
-    Mustern graben
-\ei
-\os{\newpage}
-
-\item[{\rot\bf Die Tafel-Auflösung}]~\\[-\lblskip]
-\[
-P(\text{mindestens ein Treffer}) \;=\; 1-(1-\alpha)^m
-\]
+\item[{\rot\bf Eine Kategorie definieren}]~\\[-\lblskip]
 \begin{center}
 \small
-\begin{tabular}{@{}lcccccccc@{}}
+\begin{tabular}{@{}p{0.2\textwidth}p{0.66\textwidth}@{}}
 \toprule
-$m$ & 1 & 2 & 5 & 10 & 14 & 20 & 50 & 100 \\
+\textbf{Kategorie} & K1 \enquote{Staunen} \\
 \midrule
-$\alpha=0{,}05$ & 5\,\% & 9,8\,\% & 22,6\,\% & 40,1\,\% & 51,2\,\% & 64,2\,\% & 92,3\,\% & 99,4\,\% \\
+\textbf{Definition} & Äußerungen, in denen die Person beschreibt, dass
+etwas ihren Erwartungen widersprach und sie überrascht oder verblüfft war \\
+\textbf{Ankerbeispiel} & \enquote{Ich hab wirklich gedacht, das geht
+nicht.} \\
+\textbf{Kodierregel} & nur codieren, wenn die Überraschung erlebt wird;
+bloße Bewertung (\enquote{war gut gemacht}) gehört zu K5 \\
 \bottomrule
 \end{tabular}
 \end{center}
-\bi
-  \ite $m$: Zahl der Versuche (Auswertungen, Hypothesen,
-    Zwischenstände)
-  \ite ab $m=14$ ist ein Zufallstreffer wahrscheinlicher als keiner
-  \ite $m$ ist die \enquote{Magier-Freiheit} des Tricks
-\ei
-\nsl{Die Werte sind nachgerechnet; der Wert für $m=14$ steht so auch im
-Buch. Eine strengere Schwelle wie $p<0{,}005$ verschiebt das Problem nur
-\parencite{benjamin2018redefine}: Bei $m=100$ liegt die Wahrscheinlichkeit
-für mindestens einen Zufallstreffer dann immer noch bei 39,4\,\%.}
+\nsl{Das Beispiel stammt aus dem Kategoriensystem des Übungsblatts
+(Teil~A, Aufgabe~2).}
 \os{\newpage}
 
-\item[{\rot\bf Die Bayes-Pointe}]~\\[-\lblskip]
+\item[{\rot\bf Codieren und vergleichen}]~\\[-\lblskip]
 \bi
-  \ite viele Hypothesen teilen sich den Vorab-Glauben, jede bekommt nur
-    wenig
-  \ite ein Treffer unter vielen war ohnehin zu erwarten
-  \ite also bleibt die Posteriori nahe der Priori
-  \ite 100 versiegelte Vorhersagen, eine trifft: Erwartung, kein Wunder
+  \ite zwei Personen codieren dasselbe Material unabhängig
+  \ite einfache Übereinstimmung: übereinstimmende Segmente durch alle
+    Segmente
+  \ite Abweichungen sind kein Fehler, sondern Hinweise: Definition
+    unscharf? Segment mehrdeutig?
+  \ite Kategoriensystem überarbeiten, dokumentieren, neu codieren
 \ei
-\nsl{Ein Verfahren, das \emph{immer} ein hübsches Ergebnis liefert, ist
-so wenig Evidenz wie ein Test, der die Nullhypothese stets ablehnt (Buch,
-Abschnitt~10d; \textcite{ioannidis2005false}).}
-\os{\newpage}
-
-\item[{\rot\bf Ein Lehrstück aus dem Buch}]~\\[-\lblskip]
-\bi
-  \ite Monty-Hall-Feldstudie, Teilnehmende \emph{ohne} Vorwissen
-  \ite Trefferquote U1: 25\,\%, U2: 60\,\%, U3: 83\,\%
-  \ite Differenz U3 gegen U1: $+58$ Prozentpunkte $[+6;\,+81]$
-  \ite aber: sechs gegen acht Personen, Analyse erst nach Sichtung der
-    Daten gerechnet
-\ei
-\nsl{Das Buch kommentiert diesen Befund selbst als den, dem man am
-wenigsten trauen darf, und ergänzt: \enquote{Genau so entstehen
-Ergebnisse, die in der Replikation verschwinden} (Kap.~12f). Die
-Schichtung nach Vorwissen war nicht vorab geplant und ist im Buch
-ausdrücklich als explorativ markiert. Das ist ein Beispiel für saubere
-Praxis: Der Befund wird berichtet, aber als Hypothese für eine
-Folgestudie, nicht als Ergebnis.}
+\nsl{Für Abschlussarbeiten genügt meist die prozentuale Übereinstimmung
+mit einer Diskussion der Abweichungen. Zufallskorrigierte Maße wie
+Cohens $\kappa$ werden in Methodenlehrbüchern behandelt
+\parencite{doeringbortz2016}.}
 \os{\newpage}
 \end{description}
 
 %==============================================================================
-\section{Gegenmittel}
+\section{Stärken und Grenzen}
 %==============================================================================
-\nsl{Gegen die Freiheiten der Auswertung helfen drei Dinge. Erstens die
-\emph{Präregistrierung}: Hypothesen, Stichprobengröße und Auswertungsplan
-werden vor der Datenerhebung öffentlich festgelegt. Damit wird sichtbar,
-was vorhergesagt und was nachträglich gefunden wurde; beides ist
-legitim, solange man es unterscheidet \parencite{nosek2018preregistration}.
-Die Präregistrierung ist das Gegenteil des One-Ahead: Die Vorhersage
-liegt tatsächlich vorher im Umschlag. Zweitens die \emph{Triangulation}:
-Derselbe Gegenstand wird mit verschiedenen Daten, Methoden oder Personen
-untersucht \parencite{denzin1970research}. Ein Befund, der nur in einer
-Auswertung auftaucht, ist verdächtig; einer, den verschiedene Zugänge
-unabhängig stützen, ist robuster. Drittens die \emph{Gegenhypothese}: Wer
-zu jeder Deutung aktiv nach der besten Alternative sucht, schützt sich
-gegen den Bestätigungsfehler (LE~8).}
 \begin{description}
-\item[{\rot\bf Präregistrierung}]~\\[-\lblskip]
+\item[{\rot\bf Was qualitative Forschung leisten kann}]~\\[-\lblskip]
 \bi
-  \ite \emph{vor} der Erhebung festlegen: Hypothesen, $n$, Ausschlüsse,
-    Auswertung
-  \ite öffentlich und mit Zeitstempel hinterlegen
-  \ite Abweichungen sind erlaubt, müssen aber berichtet werden
-  \ite trennt Vorhersage von Nachhersage \parencite{nosek2018preregistration}
-  \ite das Gegenteil des One-Ahead: Die Vorhersage liegt wirklich vorher
-    im Umschlag
+  \ite \textbf{stark}: Neues entdecken, Bedeutungen und Abläufe verstehen,
+    Hypothesen bilden
+  \ite \textbf{begrenzt}: Häufigkeiten schätzen, Ursachen prüfen,
+    verallgemeinern
+  \ite \textbf{Risiko}: Die Forschenden finden, was sie erwartet haben
+    (LE~8)
+  \ite \textbf{Gegenmittel}: offene Regeln, zweite Codierung, Triangulation
 \ei
-\os{\newpage}
-
-\item[{\rot\bf Triangulation}]~\\[-\lblskip]
-\bi
-  \ite \textbf{Daten}: verschiedene Quellen, Zeitpunkte, Orte
-  \ite \textbf{Forschende}: mehrere Personen werten unabhängig aus (LE~9)
-  \ite \textbf{Methoden}: Zahlen und Interviews, Experiment und Beobachtung
-  \ite \textbf{Theorien}: denselben Befund aus mehreren Perspektiven
-    deuten \parencite{denzin1970research}
-\ei
-\os{\newpage}
-
-\item[{\rot\bf Prüffragen an die eigene Auswertung}]~\\[-\lblskip]
-\bi
-  \ite Stand meine Auswertung fest, bevor ich die Daten sah?
-  \ite Wie viele Wege habe ich ausprobiert, wie viele berichte ich?
-  \ite Was ist die beste Gegenhypothese?
-  \ite Welche Zusatzdaten würden zwischen beiden entscheiden?
-  \ite Hätte meine Auswertung meine Hypothese widerlegen können?
-\ei
+\nsl{Viele Projekte verbinden beide Zugänge. Ein typischer Weg führt von
+Interviews, die Kategorien liefern, zu einem Fragebogen, der sie zählt.
+Wie sich verschiedene Datenquellen gegenseitig absichern, ist Thema der
+Triangulation in LE~11 \parencite{denzin1970research}.}
 \os{\newpage}
 \end{description}
 
 \begin{merkbox}
-Ein Muster, das jede Datenlage hervorbringen würde, sagt nichts über die
-konkrete Datenlage. Wer erst nach dem Blick auf die Daten entscheidet,
-wonach er sucht, hat keinen Befund, sondern eine Hypothese für die
-nächste Studie.
+Wer fragt, formt die Antwort mit. Qualitative Forschung leugnet das nicht,
+sondern macht es sichtbar: durch offene Fragen, offengelegte Regeln und
+eine zweite Person, die dasselbe Material unabhängig liest.
 \end{merkbox}
 \os{\newpage}
 
@@ -509,38 +522,39 @@ nächste Studie.
 \section{Übung in der Stunde}
 %==============================================================================
 \begin{description}
-\item[{\rot\bf Befund-Übung (Kleingruppen, 20 Min.)}]~\\[-\lblskip]
+\item[{\rot\bf Interview-Design (Einzeln und Paare, 25 Min.)}]~\\[-\lblskip]
 \bi
-  \ite fiktive Studie: Tagebuch des Staunens und Klausurpunkte
-    (Übungsblatt Teil~A)
-  \ite (a) Formulieren Sie die deskriptiven Befunde
-  \ite (b) Formulieren Sie zwei konkurrierende Interpretationen
-  \ite (c) Welche Zusatzdaten würden zwischen ihnen entscheiden?
-  \ite (d) Wie viele Wege hätte man auswerten können?
+  \ite Leitfaden zu Ihrer Forschungsfrage: 8--12 Fragen in der Vorlage
+    (Übungsblatt Teil~A, Aufgabe~1)
+  \ite Probe-Interview in Paaren, 5 Minuten, dann Rollentausch
+  \ite welche Frage war suggestiv, welche zu offen?
 \ei
 \os{\newpage}
 
-\item[{\rot\bf Selbstbezug (Einzelarbeit, 10 Min.)}]~\\[-\lblskip]
+\item[{\rot\bf Codier-Vergleich (zwei Gruppen, 15 Min.)}]~\\[-\lblskip]
 \bi
-  \ite Notieren Sie Ihr bisher wichtigstes Ergebnis im Semesterprojekt
-  \ite Haben Sie gezielt nach Bestätigung gesucht?
-  \ite Welcher Befund würde Ihre Hypothese herausfordern?
-  \ite Wo liegen Ihre eigenen Weggabelungen?
+  \ite beide Gruppen codieren dasselbe Transkript (Übungsblatt Teil~A,
+    Aufgabe~2)
+  \ite jedes Segment genau einer Kategorie K1--K5 zuordnen
+  \ite dann vergleichen: In wie vielen Segmenten stimmen Sie überein?
+  \ite wo nicht -- und warum?
 \ei
 \os{\newpage}
 \end{description}
 
 \begin{lehrhinweis}
-Die nachgerechneten Kennwerte der fiktiven Studie stehen im
-Erwartungshorizont am Ende von Übungsblatt Teil~B. Der Datensatz ist so konstruiert,
-dass der Unterschied zwischen den Tagebuch-Gruppen groß und
-\enquote{hochsignifikant} ist, Tagebuch und Anwesenheit aber so eng
-zusammenhängen, dass sich ihre Wirkungen mit diesen Daten nicht trennen
-lassen. Die zentrale Einsicht: Die konkurrierende Interpretation
-(Engagement als Drittvariable) ist mit den Daten genauso verträglich, und
-nur ein anderes Design, etwa die zufällige Zuteilung zum Tagebuch,
-könnte entscheiden. Im Selbstbezug genügt es, wenn jede Person eine
-eigene Weggabelung konkret benennt.
+Beim Probe-Interview fallen fast immer dieselben Muster auf:
+Ja/Nein-Fragen, Doppelfragen und Fragen, die eine Bewertung vorgeben.
+Gute Reflexionen nennen ein konkretes Beispiel aus dem eigenen Leitfaden
+und eine Umformulierung. Beim Codier-Vergleich ist das Transkript so
+gebaut, dass einige Segmente eindeutig und einige absichtlich mehrdeutig
+sind (Musterlösung im Erwartungshorizont am Ende von Teil~B des
+Übungsblatts). Volle
+Übereinstimmung ist deshalb nicht zu erwarten. Daran lässt
+sich zeigen, dass Intersubjektivität kein Zustand ist, sondern eine
+Arbeit: Abweichungen besprechen, Kodierregeln schärfen, dokumentieren.
+Lehrreich ist auch Segment~4: Dort stellt die interviewende Person eine
+suggestive Frage, und die Antwort übernimmt deren Wortwahl.
 \end{lehrhinweis}
 
 %==============================================================================
@@ -549,27 +563,28 @@ eigene Weggabelung konkret benennt.
 \begin{description}
 \item[{\rot\bf Nach dieser Einheit können Sie}]~\\[-\lblskip]
 \bi
-  \ite Daten, Befund und Schlussfolgerung unterscheiden
-  \ite zu einem Befund konkurrierende Interpretationen formulieren und
-    entscheidende Zusatzdaten benennen
-  \ite p-Hacking, HARKing und den Garden of Forking Paths erklären
-  \ite die Wahrscheinlichkeit von Zufallstreffern bei $m$ Tests berechnen
-  \ite Präregistrierung und Triangulation als Gegenmittel einsetzen
+  \ite qualitative und quantitative Forschungslogik voneinander abgrenzen
+  \ite erklären, warum Sprache Daten mitformt
+  \ite Leitfadeninterview, Fokusgruppe, Beobachtung und
+    Dokumentenanalyse einordnen
+  \ite einen offenen Interviewleitfaden entwerfen
+  \ite die Gütekriterien nach Lincoln und Guba benennen und eine
+    Inhaltsanalyse in Grundzügen durchführen
 \ei
 \os{\newpage}
 
 \item[{\rot\bf Bis zur nächsten Woche}]~\\[-\lblskip]
 \bi
-  \ite \textbf{Befund-Übung} fertigstellen (Übungsblatt Teil~A, Aufgabe~1)
-  \ite \textbf{Reflexion} zum Semesterprojekt: Haben Sie Ergebnisse
-    gesucht, die Ihre Hypothese \emph{bestätigen}? Welche Befunde könnten
-    sie \emph{herausfordern}? (Teil~B, Aufgabe~3)
-  \ite \textbf{Tagebuch des Staunens}: eine Entscheidung, die sich frei
-    anfühlte und es vielleicht nicht war
-  \ite für LE~11: einen Absatz aus Ihrem Projekt mitbringen, in dem Sie
-    ein Ergebnis deuten
+  \ite \textbf{Interview-Design}: Leitfaden überarbeiten, ein
+    Probe-Interview führen und kurz reflektieren (Aufgabe~1)
+  \ite \textbf{Mini-Inhaltsanalyse}: Codier-Vergleich abschließen
+    (Aufgabe~2)
+  \ite \textbf{Tagebuch des Staunens}: Wann hat eine Formulierung Ihr
+    Erleben verändert?
+  \ite für LE~11: Notieren Sie, was Sie in Ihrem Projekt bisher
+    \emph{gefunden} haben
 \ei
 \os{\newpage}
 \end{description}
 
-\handoutinput{handouts/LE10}
+\handoutinput{handouts/LE09}

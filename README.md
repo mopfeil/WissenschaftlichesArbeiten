@@ -35,7 +35,8 @@ der Woche vorwegnimmt.
   - Übungsblatt Teil B: nach dem Staunmoment (Reflexion, Hausaufgaben)
   - Übungsblatt Teil C: LE 4 die drei Quellen für die SIFT-Übung mit QR-Codes, LE 6
     Zusatzaufgaben (Abfüllanlage, Bayes-Mittelwert, Schlüssel, Quellen), LE 8 der
-    Bias-Rechner (zwei vorgerechnete Beispiele, Lückentext für einen eigenen Bias)
+    Bias-Rechner (zwei vorgerechnete Beispiele, Lückentext für einen eigenen Bias), LE 9
+    das Faltraster A–P für den Staunmoment FACH und PINK
   - Zusammenfassung (Handout): am Ende der Stunde
   - Sammeldateien: [alle Teil A](pdf/WuZ_WissArbeiten_Uebungsblaetter_A.pdf),
     [alle Teil B](pdf/WuZ_WissArbeiten_Uebungsblaetter_B.pdf),
@@ -88,11 +89,18 @@ sind wie `druck/` per `.gitignore` nicht im öffentlichen Repo; die PDFs in `pdf
 | 6  | Statistik: Signifikanztest und Bayes (2 Termine) | Monty Hall / Würfel | Standardfehler, Basisrate, Bayes-Faktor |
 | 7  | Forschungsdesign                   | Kontrollierte Seilroutine          | Experimentelle Kontrolle    |
 | 8  | Kognitive Verzerrungen             | Charpentier-Illusion               | Confirmation Bias           |
-| 9  | Qualitative Methoden               | Das Patter                         | Intersubjektivität          |
-| 10 | Datenanalyse und Interpretation    | Die unveränderliche Summe          | Determinismus               |
-| 11 | Wissenschaftliches Schreiben       | Patter-Umbau in Fachsprache        | Präzision und Struktur      |
+| 9  | Wissenschaftliches Schreiben       | Das Falten: FACH und PINK          | Präzision und Struktur      |
+| 10 | Qualitative Methoden               | Das Patter                         | Intersubjektivität          |
+| 11 | Datenanalyse und Interpretation    | Die unveränderliche Summe          | Determinismus               |
 | 12 | Präsentation und Glaubwürdigkeit   | CRED-Strategien                    | Credibility Cues            |
 | 13 | Wissenschaftsethik und Grenzarbeit | Boundary Work: Was verrät man?     | Forschungsethik             |
+
+Abweichend vom Buch-Curriculum steht das Schreiben als LE 9 direkt nach den kognitiven Verzerrungen
+(im Buch LE 11), damit die Seminararbeit parallel zu Datenerhebung und Auswertung wächst; Qualitative
+Methoden und Datenanalyse rücken auf LE 10 und 11. Der Staunmoment von LE 9 ist das Falten (FACH und
+PINK) aus dem Werkzeugkasten Staunen (Werkzeug 23); die Textbeispiele zu Communication, Peer-reviewed
+Paper, Thesis und White Paper sind wörtliche Kurzzitate (gegen die Originale geprüft) oder als
+konstruiert gekennzeichnet.
 
 ## Bauen
 

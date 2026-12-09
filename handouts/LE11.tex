@@ -1,230 +1,186 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Handout und Uebungsblatt zu Lehreinheit 11
-% Im Skript am Kapitelende, in handouts.tex als Druckvorlage.
+% Die Studie in Aufgabe 1 ist fiktiv; alle Kennwerte im
+% Erwartungshorizont mit Python (numpy/scipy) nachgerechnet.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
-\begin{handout}{Wissenschaftliches Schreiben}
+\begin{handout}{Datenanalyse und Interpretation}
 
-\textbf{Worum es heute ging.} Ein Zauber-Sprechtext ließ ein Seil
-\enquote{wachsen} -- mit einem Seemann, einer \enquote{Energie des Raumes}
-und dem Satz \enquote{Je mehr Sie glauben, desto länger wird es}. Beim
-Übersetzen in Fachsprache blieb davon wenig übrig: geschätzte Längen,
-eine offene Frage und der Hinweis, was nicht geprüft wurde. Diese
-Übersetzung folgt Regeln. Wissenschaftliches Schreiben lässt sich lernen.
+\textbf{Worum es heute ging.} Vier frei gewählte Zahlen ergaben die
+Summe, die vorher im Umschlag lag: Geburtsjahr plus erreichtes Alter und
+Ereignisjahr plus vergangene Jahre ergeben jeweils das laufende Jahr. Die
+Wahl war frei, das Ergebnis erzwungen -- ein \emph{Force}. Beim
+Vorhersage-Trick waren alle Vorhersagen falsch, und doch ergaben die
+Fehler die Ziffern von $\pi$, weil jede Vorhersage nach dem Blick auf die
+Daten geschrieben wurde. Beides zeigt: Ein Muster, das jede Datenlage
+hervorbringt, beweist nichts.
 
 \textbf{Kernbegriffe}
 \begin{description}
-  \item[IMRaD] Introduction, Methods, Results, Discussion: Gliederung
-    empirischer Berichte nach Funktion; Ergebnis und Deutung stehen getrennt.
-  \item[These -- Beleg -- Schluss] Grundform des Arguments; nach Toulmin
-    ergänzt um Schlussregel, Einschränkung und Ausnahme
-    \parencite{toulmin1958uses}.
-  \item[Paraphrase] fremder Gedanke in eigenen Worten und eigener
-    Satzstruktur, \emph{mit} Beleg.
-  \item[Plagiat] fremde Texte, Daten oder Ideen ohne ausreichende
-    Kennzeichnung; die Absicht spielt keine Rolle.
-  \item[Vierschritt] Einleitung aus Thema -- Lücke -- Frage -- Aufbau,
-    nach dem Muster von \textcite{swales1990genre}.
+  \item[Daten, Befund, Schluss] erhobene Werte; prüfbare
+    Zusammenfassung; Deutung mit Annahmen (Schlussfolgerung). Over-Interpretation heißt, eine
+    Schlussfolgerung wie einen Befund zu formulieren.
+  \item[p-Hacking] Auswertung variieren, bis ein Ergebnis signifikant wird
+    \parencite{simmons2011falsepositive}.
+  \item[HARKing] Hypothesizing After the Results are Known: eine
+    nachträglich gebildete Hypothese als vorab aufgestellt ausgeben
+    \parencite{kerr1998harking}.
+  \item[Garden of Forking Paths] viele Entscheidungen der Auswertung
+    erzeugen Zufallstreffer, auch ohne bewusstes Probieren
+    \parencite{gelmanloken2014forking}.
+  \item[Präregistrierung] Hypothesen und Auswertungsplan vor der
+    Erhebung öffentlich festlegen \parencite{nosek2018preregistration}.
+  \item[Triangulation] einen Gegenstand mit verschiedenen Daten, Methoden,
+    Personen oder Theorien untersuchen \parencite{denzin1970research}.
 \end{description}
 
-\textbf{Vom Patter zur Fachsprache}
+\textbf{Zufallstreffer bei $m$ unabhängigen Tests} ($\alpha=0{,}05$)
 
-\begin{center}\small
-\begin{tabular}{p{0.4\textwidth}p{0.5\textwidth}}
+\begin{center}
+\small
+\begin{tabular}{@{}lccccccc@{}}
 \toprule
-\textbf{statt \ldots} & \textbf{schreiben Sie \ldots} \\
+$m$ & 1 & 2 & 5 & 10 & 14 & 20 & 50 \\
 \midrule
-Erzählung, Anekdote & Beobachtung mit Bedingungen \\
-vage Menge (\enquote{viel}, \enquote{total}) & Wert mit Einheit und Messverfahren \\
-\enquote{Studien zeigen} & die Studie, mit Beleg \\
-Ursache als Gewissheit & Hypothese mit Prüfbedingung \\
-\enquote{immer}, \enquote{jeder}, \enquote{sicher} & Geltungsbereich und Unsicherheit \\
-Sammelbegriff (\enquote{Anker}) & Fachbegriff mit Forschungsgrundlage \\
+$1-(1-\alpha)^m$ & 5\,\% & 9,8\,\% & 22,6\,\% & 40,1\,\% & 51,2\,\% & 64,2\,\% & 92,3\,\% \\
 \bottomrule
 \end{tabular}
 \end{center}
 
-\textbf{Überarbeiten in zwei Runden.} Runde~1 (Inhalt): These? Belege?
-Überflüssiges? Reihenfolge? Runde~2 (Sprache und Form): Füllwörter,
-Nominalstil, einheitliche Begriffe, Zitierform. Erst Runde~1 abschließen.
-
 \begin{merkbox}
-Präzise schreiben heißt, bei jedem Satz angeben zu können, woher man ihn
-weiß, und kenntlich zu machen, wo man es nicht weiß.
+Wer erst nach dem Blick auf die Daten entscheidet, wonach er sucht, hat
+keinen Befund, sondern eine Hypothese für die nächste Studie. Zu jeder
+Deutung gehört eine Gegenhypothese.
 \end{merkbox}
 
-\textbf{Zum Weiterlesen:} \textcite{apa2020manual}, Kap.~3 (Aufbau
-empirischer Berichte) und Kap.~8--9 (Zitieren);
-\textcite{oppenheimer2006erudite} zur Wirkung von Imponiervokabular.
+\textbf{Prüffragen:} Stand meine Auswertung vorher fest? Wie viele Wege
+habe ich probiert, wie viele berichte ich? Was ist die beste
+Gegenhypothese, und welche Daten würden entscheiden?
+
+\textbf{Zum Weiterlesen:} \textcite{gelmanloken2014forking};
+\textcite{nosek2018preregistration}; \textcite{ioannidis2005false}.
 \end{handout}
 
-\begin{uebungsblatt}{Präzision und Struktur}
+\begin{uebungsblatt}{Befund und Deutung}
 
-\aufgabe{Patter-Umbau}[in der Stunde, Kleingruppe, 10 Min.]
-Den Sprechtext hören Sie gleich bei einer Vorführung; danach steht er auf
-der Folie. Übersetzen Sie ihn Satz für Satz in die Sprache eines
-Beobachtungsberichts. Notieren Sie zu jeder Änderung die Regel, nach der
-Sie vorgegangen sind, in einem Halbsatz (etwa \enquote{Beobachtung von
-Deutung trennen}).
+\aufgabe{Befund-Übung}[in der Stunde, Kleingruppe, 20 Min.]
+\textbf{Fiktive Studie} (konstruiert für diese Übung, keine echte
+Erhebung): In einem Kurs mit 13 Terminen wurde für 24 Studierende
+festgehalten, an wie vielen Terminen sie anwesend waren (\textbf{Anw}),
+wie viele Einträge sie im Tagebuch des Staunens gemacht haben
+(\textbf{Tgb}, höchstens 13) und wie viele Punkte sie in der Klausur
+erreicht haben (\textbf{Pkt}, höchstens 60). \textbf{SG} ist der
+Studiengang (T = Technik, W = Wirtschaft).
 
 \begin{center}
-\renewcommand{\arraystretch}{2.2}
-\begin{tabular}{|p{0.32\textwidth}|p{0.4\textwidth}|p{0.16\textwidth}|}
-\hline
-\textbf{Sprechtext (Satz)} & \textbf{Fachsprache} & \textbf{Regel} \\
-\hline
- & & \\ \hline
- & & \\ \hline
- & & \\ \hline
- & & \\ \hline
+\small
+\begin{tabular}{@{}rcrrr@{\hspace{24pt}}rcrrr@{}}
+\toprule
+\textbf{Nr} & \textbf{SG} & \textbf{Anw} & \textbf{Tgb} & \textbf{Pkt} &
+\textbf{Nr} & \textbf{SG} & \textbf{Anw} & \textbf{Tgb} & \textbf{Pkt} \\
+\midrule
+ 1 & W &  8 &  6 & 38 & 13 & T &  9 &  7 & 32 \\
+ 2 & W &  8 &  3 & 34 & 14 & T & 10 &  8 & 35 \\
+ 3 & W &  7 &  4 & 28 & 15 & T &  6 &  3 & 24 \\
+ 4 & T & 11 & 11 & 45 & 16 & T &  8 &  6 & 38 \\
+ 5 & W &  9 &  9 & 36 & 17 & W & 11 &  8 & 35 \\
+ 6 & T & 10 &  9 & 38 & 18 & W &  5 &  2 & 19 \\
+ 7 & T & 12 & 10 & 48 & 19 & T & 10 &  9 & 39 \\
+ 8 & T & 13 & 12 & 51 & 20 & W & 12 & 11 & 46 \\
+ 9 & W & 11 &  9 & 36 & 21 & T &  8 &  5 & 30 \\
+10 & T &  9 &  7 & 35 & 22 & T &  9 &  8 & 40 \\
+11 & W &  8 &  6 & 36 & 23 & W &  7 &  4 & 31 \\
+12 & T &  7 &  5 & 27 & 24 & W & 13 & 12 & 47 \\
+\bottomrule
 \end{tabular}
 \end{center}
 
-\aufgabe{Ein schlechter Absatz, zwei Runden}[in der Stunde, Kleingruppe, 25 Min.; Abschluss als Hausaufgabe]
-Der folgende Absatz ist \emph{konstruiert}, um möglichst viele Fehler zu
-enthalten. Er stammt aus keiner realen Arbeit.
-
-\begin{quote}\small
-\enquote{Heutzutage weiß ja eigentlich jeder, dass Zaubertricks im
-Unterricht total viel bringen. Die Schüler passen einfach viel besser auf
-und merken sich alles, das sieht man ja schon, wenn man selbst mal in so
-einer Stunde war. Studien haben das auch bewiesen. Manche Lehrer sind aber
-dagegen, weil sie denken, es ist nur Show, was aber eigentlich nicht
-stimmt, weil Staunen ja nachweislich das Gehirn aktiviert. Man sollte also
-in jedem Fach zaubern. Außerdem macht es Spaß, und Spaß ist beim Lernen
-das Wichtigste. Natürlich klappt nicht jeder Trick immer, aber das ist ja
-egal. Ein Freund von mir ist Lehrer, und der sagt auch, dass seine Klasse
-seitdem viel besser geworden ist.}
-\end{quote}
-
+Die Studienleitung schreibt: \enquote{Wer regelmäßig Tagebuch führt
+(mindestens 8 Einträge), erreicht deutlich mehr Punkte. Das Tagebuch des
+Staunens verbessert also den Lernerfolg.}
 \begin{enumerate}
-  \item \textbf{Runde 1 -- Inhalt} (rot): Welche Thesen stecken im
-    Absatz? Welche davon bräuchten einen Beleg? Was gehört nicht in einen
-    wissenschaftlichen Text? Legen Sie fest, welche \emph{eine} These der
-    überarbeitete Absatz vertreten soll, und ordnen Sie die Sätze neu.
-  \item \textbf{Runde 2 -- Sprache und Form} (blau): Streichen Sie
-    Füllwörter und Absolutheiten, vereinheitlichen Sie Begriffe,
-    formulieren Sie die Unsicherheit angemessen. Setzen Sie mindestens zwei
-    Belege aus der Literatur dieser Vorlesung ein.
+  \item[(a)] Formulieren Sie die \emph{deskriptiven Befunde}: Mittelwerte
+    der Punkte in den Gruppen mit mindestens 8 und mit weniger als 8
+    Einträgen; wenn möglich auch der Zusammenhang zwischen Tgb und Pkt.
+  \item[(b)] Formulieren Sie \emph{zwei konkurrierende Interpretationen}
+    dieser Befunde. Welche Rolle spielt Anw?
+  \item[(c)] Welche \emph{Zusatzdaten} oder welches andere Design würde
+    zwischen Ihren Interpretationen entscheiden?
+  \item[(d)] Notieren Sie mindestens fünf Entscheidungen, die man bei der
+    Auswertung anders hätte treffen können (Weggabelungen).
 \end{enumerate}
-\schreiblinien{8}
-
-\aufgabe{Einleitung im Vierschritt}[in der Stunde Entwurf; Hausaufgabe ca.\ 400 Wörter]
-Schreiben Sie die Einleitung Ihrer Seminararbeit. Die Satzanfänge sind
-Vorschläge, keine Pflicht.
-
-\begin{center}\small
-\renewcommand{\arraystretch}{1.4}
-\begin{tabular}{|p{0.2\textwidth}|p{0.72\textwidth}|}
-\hline
-\textbf{1 Thema} & \emph{\enquote{Wenn \ldots, dann \ldots}} -- \emph{\enquote{In \ldots\ spielt \ldots\ eine zentrale Rolle, weil \ldots}} \\[8mm]
-\hline
-\textbf{2 Lücke} & \emph{\enquote{Untersucht wurde bisher vor allem \ldots\ (Beleg). Offen ist dagegen, ob \ldots}} \\[8mm]
-\hline
-\textbf{3 Frage} & \emph{\enquote{Diese Arbeit geht der Frage nach, ob/wie \ldots}} -- als echte Frage mit Fragezeichen \\[8mm]
-\hline
-\textbf{4 Aufbau} & \emph{\enquote{Kapitel~2 stellt \ldots\ dar. Kapitel~3 beschreibt \ldots}} \\[8mm]
-\hline
-\end{tabular}
-\end{center}
-
-\aufgabe{Peer-Feedback zur Einleitung}[in der Stunde, Partnerarbeit, 5 Min.]
-Lesen Sie die Einleitung Ihrer Partnerin oder Ihres Partners. Beschreiben
-Sie, statt zu bewerten (\enquote{Mir war nach Satz~3 nicht klar, \ldots}).
-
-\begin{center}\small
-\renewcommand{\arraystretch}{1.8}
-\begin{tabular}{|p{0.5\textwidth}|c|c|c|p{0.22\textwidth}|}
-\hline
-\textbf{Kriterium} & \textbf{ja} & \textbf{teils} & \textbf{nein} & \textbf{Hinweis} \\
-\hline
-Ich weiß nach dem ersten Absatz, worum es geht. & & & & \\ \hline
-Die Lücke ist benannt \emph{und} belegt. & & & & \\ \hline
-Die Forschungsfrage steht als Frage da und ist beantwortbar. & & & & \\ \hline
-Der Aufbau der Arbeit wird genannt. & & & & \\ \hline
-Begriffe werden einheitlich verwendet. & & & & \\ \hline
-\end{tabular}
-\end{center}
-Ein Satz, der mir hängen geblieben ist: \hrulefill\par\medskip
-Eine Frage, die ich an die Arbeit habe: \hrulefill
-
+\schreiblinien{7}
 \end{uebungsblatt}
 
-\begin{uebungsblattb}{5}{Belegen und Nachschärfen}
+\begin{uebungsblattb}{2}{Zufallstreffer und Selbstbezug}
 
-\aufgabe{Plagiat, Paraphrase oder korrektes Zitat?}[Hausaufgabe]
-Die Quelle ist \emph{fiktiv}: Berger, L. (2021). \emph{Staunen im Hörsaal}.
-Auf Seite~42 steht:
-\begin{quote}\small
-\enquote{Wer staunt, bemerkt eine Lücke im eigenen Wissen. Diese Lücke
-erzeugt Spannung, und Spannung sucht nach Auflösung. Lehrende können diese
-Spannung nutzen, wenn sie die Auflösung nicht sofort liefern.}
-\end{quote}
-Ordnen Sie jede Fassung ein: \textbf{Z} korrektes Zitat, \textbf{P}
-korrekte Paraphrase, \textbf{X} Plagiat, \textbf{G} Grenzfall (dann:
-wovon hängt es ab?).
+\aufgabe{Zufallstreffer berechnen}[in der Stunde, Einzelarbeit]
+Berechnen Sie die Wahrscheinlichkeit, bei $m$ unabhängigen Tests
+mindestens einen Zufallstreffer zu erhalten, für zwei Schwellen.
 
-\begin{center}\small
-\renewcommand{\arraystretch}{1.5}
-\begin{tabular}{|c|p{0.7\textwidth}|p{0.1\textwidth}|}
+\begin{center}
+\renewcommand{\arraystretch}{1.6}
+\begin{tabular}{|l|c|c|c|c|c|c|}
 \hline
- & \textbf{Fassung in einer Seminararbeit} & \textbf{Z/P/X/G} \\
-\hline
-A & \enquote{Wer staunt, bemerkt eine Lücke im eigenen Wissen} (Berger, 2021, S.~42). & \\ \hline
-B & Wer staunt, bemerkt eine Lücke im eigenen Wissen. Diese Lücke erzeugt Spannung (vgl.\ Berger, 2021). & \\ \hline
-C & Staunen macht eine Wissenslücke bewusst; die entstehende Spannung können Lehrende nutzen, indem sie mit der Erklärung warten (Berger, 2021, S.~42). & \\ \hline
-D & Wer sich wundert, merkt eine Lücke im eigenen Wissen. Diese Lücke ruft Spannung hervor, und Spannung strebt nach Lösung. & \\ \hline
-E & Dass Neugier aus einer bemerkten Informationslücke entsteht, hat Loewenstein (1994) in einer Übersichtsarbeit begründet. & \\ \hline
-F & Eine Studentin übernimmt einen eigenen Absatz aus einer bereits benoteten Hausarbeit eines anderen Kurses, ohne Hinweis. & \\ \hline
-G & \enquote{Das Gehirn arbeitet als Vorhersagemaschine.} -- ohne Beleg, in einer Arbeit über Predictive Processing. & \\ \hline
-H & Ein Student lässt Bergers Absatz von einem KI-Werkzeug umformulieren und fügt das Ergebnis ohne Beleg ein. & \\ \hline
+$m$ & 1 & 3 & 5 & 10 & 20 & 100 \\ \hline
+$\alpha=0{,}05$ & & & & & & \\ \hline
+$\alpha=0{,}005$ & & & & & & \\ \hline
 \end{tabular}
 \end{center}
+Bei wie vielen Tests ist ein Zufallstreffer mit $\alpha=0{,}05$
+wahrscheinlicher als keiner? \rule{25mm}{0.3pt}
+
+\aufgabe{Reflexion zum Semesterprojekt}[Hausaufgabe]
+Prüfen Sie Ihre bisherigen Ergebnisse: Haben Sie Ergebnisse gesucht, die
+Ihre Hypothese \emph{bestätigen}? Welche Befunde könnten Ihre Hypothese
+\emph{herausfordern}? Nennen Sie mindestens eine Weggabelung Ihrer
+eigenen Auswertung und legen Sie fest, wie Sie sich dort entscheiden --
+bevor Sie weitere Daten ansehen.
+\schreiblinien{5}
 
 \aufgabe{Tagebuch des Staunens}[Hausaufgabe]
-Suchen Sie in einem eigenen Text (Seminararbeit, Essay aus LE~1) einen
-Satz, den Sie für sicher hielten und der der Frage \enquote{Woher weiß ich
-das?} nicht standhält. Notieren Sie ihn, die bessere Fassung und was Sie
-dabei überrascht hat.
+Beschreiben Sie eine Entscheidung, die sich frei anfühlte und es
+vielleicht nicht war. Was hat sie strukturiert?
 
 \begin{lehrhinweis}[Erwartungshorizont]
-\textbf{Aufgabe~1:} Mindestens fünf der sieben Regeln aus dem Skript
-sollten auftauchen. Gute Gruppen bemerken, dass der Satz \enquote{Je mehr
-Sie daran glauben \ldots} eine Immunisierung ist: Wenn das Seil nicht
-wächst, hat man eben nicht genug geglaubt.
+\textbf{Aufgabe~1} (Werte mit Python nachgerechnet).
+(a)~Alle 24: Pkt Mittelwert 36,17 ($s=7{,}72$, Median 36, Spannweite
+19--51); Tgb Mittelwert 7,25 ($s=2{,}91$); Anw Mittelwert 9,21
+($s=2{,}15$). Mindestens 8 Einträge ($n=12$): Pkt Mittelwert 41,33
+($s=5{,}73$, Median 39,5); weniger als 8 ($n=12$): 31,00 ($s=5{,}78$,
+Median 31,5). Differenz 10,3 Punkte, Cohens $d\approx1{,}80$;
+$t$-Test $p\approx0{,}0002$. Korrelation Tgb--Pkt $r=0{,}89$. Aber auch
+Anw--Pkt $r=0{,}90$ und Tgb--Anw $r=0{,}95$. Die Gruppe mit mindestens 8
+Einträgen war im Mittel an 10,92 Terminen anwesend, die andere an 7,50.
+(b)~Interpretation~1: Das Tagebuch fördert das Lernen (kausale Lesart der
+Studienleitung). Interpretation~2: Eine Drittvariable wie Engagement oder
+Motivation führt sowohl zu mehr Anwesenheit und mehr Tagebucheinträgen
+als auch zu mehr Punkten; denkbar ist auch, dass Anwesenheit selbst
+wirkt und Tagebucheinträge vor allem bei Anwesenheit entstehen. Die Daten
+können beides nicht trennen: Unter den zehn Personen mit höchstens 8
+Terminen hat niemand 8 oder mehr Einträge, unter den sieben mit
+mindestens 11 Terminen haben alle 8 oder mehr. Rechnet man die Anwesenheit
+heraus, sinkt der Zusammenhang Tgb--Pkt auf eine Partialkorrelation von
+0,29 -- bei $n=24$ und dieser Kollinearität kein belastbarer Wert.
+(c)~Zufällige Zuteilung zum Tagebuch (Experiment); Vorleistungen (z.\,B.\
+Noten vor dem Kurs); Lernzeit außerhalb des Kurses; Inhalte der
+Tagebucheinträge (qualitativ, LE~10); Interviews zur Nutzung
+(Triangulation). Die Zeitfolge klären: Kamen die Einträge vor den
+Lernfortschritten?
+(d)~Grenze der Tagebuchgruppen (8, 10, Median, kontinuierlich); Punkte
+oder nur \enquote{bestanden}; Ausschluss von Nr.~18 (niedrigster Wert);
+Teilgruppe nach Studiengang (in beiden Studiengängen ist der Unterschied
+vorhanden: T 42,29 gegen 31,00, W 40,00 gegen 31,00); Kontrolle für
+Anwesenheit ja/nein; Wahl des Tests; einseitig oder zweiseitig. Wer fünf
+Gabelungen mit je zwei Optionen hat, hat bereits $2^5=32$ mögliche
+Auswertungen.
 
-\textbf{Aufgabe~2, Runde~1:} Der Absatz enthält mindestens fünf Thesen
-(Zaubern fördert Aufmerksamkeit; fördert Behalten; ist bewiesen; Staunen
-aktiviert das Gehirn; Spaß ist das Wichtigste) und keinen einzigen Beleg;
-die Anekdote vom Freund ist kein Beleg, der Satz über misslingende Tricks
-gehört nicht zum Argument. Eine sinnvolle Entscheidung ist, nur die These
-\enquote{Zaubertricks können Lernen fördern} zu vertreten und den
-Gegeneinwand (\enquote{nur Show}) ernst zu nehmen. \textbf{Runde~2},
-eine mögliche Endfassung:
-\enquote{Ob Zaubertricks im Unterricht das Lernen fördern, ist bislang
-wenig untersucht. Theoretisch ist ein Effekt plausibel: Neugier entsteht,
-wenn Lernende eine Lücke in ihrem Wissen bemerken \parencite{loewenstein1994},
-und in einem Experiment erinnerten Versuchspersonen die Antworten auf
-Wissensfragen besser, wenn die Fragen sie zuvor neugierig gemacht hatten
-\parencite{gruber2014}. Ein Zaubertrick könnte eine solche Lücke erzeugen.
-Dem steht entgegen, dass eine mitreißende Darbietung die gefühlte
-Lernleistung erhöhen kann, ohne dass mehr gelernt wird
-\parencite{naftulin1973drfox,peerbabad2014drfox}. Ob Zaubertricks mehr
-bewirken als Begeisterung, müsste daher mit Lerntests geprüft werden, nicht
-mit Zufriedenheitsurteilen.}
+\textbf{Aufgabe~2.} $\alpha=0{,}05$: $m=1$: 5,0\,\%; 3: 14,3\,\%; 5:
+22,6\,\%; 10: 40,1\,\%; 20: 64,2\,\%; 100: 99,4\,\%.
+$\alpha=0{,}005$: 0,5\,\%; 1,5\,\%; 2,5\,\%; 4,9\,\%; 9,5\,\%; 39,4\,\%.
+Ab $m=14$ Tests ist bei $\alpha=0{,}05$ ein Zufallstreffer
+wahrscheinlicher als keiner (51,2\,\%; bei $m=13$ sind es 48,7\,\%).
 
-\textbf{Aufgabe~3/4:} Häufigster Mangel ist eine unbelegte Lücke
-(\enquote{Dazu gibt es noch keine Forschung}); zweithäufigster eine Frage,
-die keine Frage ist (\enquote{Diese Arbeit befasst sich mit \ldots}).
-
-\textbf{Aufgabe~5:} A~=~Z. B~=~X (wörtliche Übernahme ohne
-Anführungszeichen; die Quellenangabe heilt das nicht). C~=~P. D~=~X
-(verschleiernde Paraphrase ohne Beleg). E~=~kein Bezug zu Berger,
-eigenständig belegt, also unproblematisch. F~=~G, in der Regel X: Ob
-Selbstplagiat vorliegt, regelt die Prüfungsordnung; ohne Hinweis und
-Absprache ist es unzulässig. G~=~G: In einer Arbeit über Predictive
-Processing ist der Satz Kernthese einer bestimmten Theorie und braucht einen
-Beleg (z.\,B.\ \textcite{clark2016}). H~=~X: Das Werkzeug ändert nichts
-daran, dass Bergers Gedanke ohne Beleg übernommen wird; ob die
-KI-Nutzung zusätzlich zu kennzeichnen ist, regeln Hochschule und Prüfende.
+\textbf{Aufgabe~3.} Erwartet ist eine konkrete, eigene Weggabelung mit
+einer vorab getroffenen Entscheidung, keine allgemeine Aussage.
 \end{lehrhinweis}
 \end{uebungsblattb}
