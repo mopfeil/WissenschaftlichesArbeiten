@@ -3,8 +3,9 @@
 % Vorlage: chapters/LE09.tex (bei Aenderungen beide pflegen).
 % Eingebunden ueber text_en.tex in docu_en.tex (Skript) und
 % slides_en.tex (Folien).
-% Staunmoment: Das Falten (FACH und PINK), Werkzeugkasten Staunen,
-%         Werkzeug 23. FACH ist deutsch ("subject"); die Vorhersage bleibt.
+% Staunmoment: Das Falten (HEAD und PINK), Werkzeugkasten Staunen,
+%         Werkzeug 23, englisch umgestellt: Raster ABDC/FEGH/IJKL/MNOP
+%         (deutsch ABCD/EFGH/... ergibt HEAD und PINK).
 % Englische Zitate woertlich, geprueft gegen die Originale (Dez. 2026);
 % Einstein im deutschen Original mit Uebersetzung.
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
@@ -27,7 +28,7 @@ style, citing, the four-step introduction and revision.
 \os{\begin{description}
 \item[{\rot\bf Today}]~\\[-\lblskip]
 \bi
-  \ite fold, cut, wonder: FACH and PINK
+  \ite fold, cut, wonder: HEAD and PINK
   \ite from wonder to sentence: writing an explanation precisely
   \ite building blocks: IMRaD, paragraph, argument, style, citing
   \ite four formats in real texts: communication, paper, thesis,
@@ -37,19 +38,18 @@ style, citing, the four-step introduction and revision.
 \end{description}
 \newpage}
 
-\begin{vorbereitung}[The folding: FACH and PINK]
+\begin{vorbereitung}[The folding: HEAD and PINK]
 \textbf{Source.} The trick is tool~23 from the \emph{Werkzeugkasten
 Staunen} (toolbox of wonder, MINKT teacher training, part~2). It works by
 itself, needs no sleight of hand, and its method is a mathematical theorem.
 It may therefore be discovered and explained in class (unlike commercial
 effects, cf.\ Unit~13).
 
-\textbf{Language.} FACH is German (\enquote{subject}, as in a school or
-academic subject), PINK is the same in both languages. The prediction stays
-as it is; in an English-speaking group, ask for \enquote{a German or English
-word} and give the translation when revealing. That FACH means
-\emph{subject} makes a good bridge: the result was fixed by the structure,
-just as a subject's conventions fix the form of its texts.
+\textbf{English grid.} The German original arranges the letters as
+ABCD/EFGH/IJKL/MNOP and yields HEAD and PINK. The English version swaps two
+pairs in the first half (ABDC/FEGH), so that the face-up squares spell HEAD
+and PINK; the other piles (B, C, F, G and J, L, M, O) give no word. Use only
+the grid from worksheet part~C of the English edition.
 
 \textbf{One week before}
 \begin{checkliste}
@@ -77,7 +77,7 @@ just as a subject's conventions fix the form of its texts.
 
 \textbf{On the day}
 \begin{checkliste}
-  \item Write the prediction on a card, face down: \enquote{FACH -- PINK}.
+  \item Write the prediction on a card, face down: \enquote{HEAD -- PINK}.
     Fold the card and put it visibly on the desk or tape it to the board.
     Nobody touches it until the reveal.
   \item Prepare the board: left \enquote{What happened?}, right \enquote{How
@@ -122,7 +122,7 @@ most important sentence of the later explanation.
 \end{ablauf}
 
 %==============================================================================
-\section{Moment of wonder: the folding -- FACH and PINK}
+\section{Moment of wonder: the folding -- HEAD and PINK}
 \label{sec:le09en-falten}
 %==============================================================================
 \begin{staunbox}{The folding}
@@ -155,15 +155,15 @@ along but walk around and make sure nobody folds diagonally.}
 \bi
   \ite \textbf{Sort}: squares with a visible letter on one pile, face-down
     squares on another. Four squares each.
-  \ite \textbf{Find words}: make a German or English word from each pile,
+  \ite \textbf{Find words}: make an English word from each pile,
     using all four letters, no names.
   \ite then the second half in the same way
 \ei
 \os{\newpage}
 \end{description}
 
-\nsl{One pile of each half gives no word; the other gives FACH (German for
-\enquote{subject}) for the left half and PINK for the right. Only when
+\nsl{One pile of each half gives no word; the other gives HEAD for the left
+half and PINK for the right. Only when
 everyone has found their word is the card turned over. Then ten seconds of
 silence and the question: \enquote{Was it your folding?} Neighbours compare
 their folding sequences: they were different, the result is the same. Now
@@ -183,7 +183,7 @@ squares separately.}
 \begin{center}
 \resizebox{!}{\ifslides0.6\else0.32\fi\textheight}{%
 \begin{tikzpicture}[x=1.3cm,y=1.3cm,font=\sffamily\bfseries\Large]
-  \foreach \c/\col in {0/{A,B,C,D},1/{E,F,G,H},2/{I,J,K,L},3/{M,N,O,P}}{
+  \foreach \c/\col in {0/{A,B,D,C},1/{F,E,G,H},2/{I,J,K,L},3/{M,N,O,P}}{
     \foreach \b [count=\r from 0] in \col {
       \pgfmathtruncatemacro{\parity}{mod(\c+\r,2)}
       \ifnum\parity=0
@@ -195,7 +195,7 @@ squares separately.}
     }}
   \draw[line width=0.6pt,step=1] (0,0) grid (4,-4);
   \draw[line width=1.6pt,dash pattern=on 3mm off 2mm] (2,0.15) -- (2,-4.15);
-  \node[text=rwuviolet] at (1,-4.55) {FACH};
+  \node[text=rwuviolet] at (1,-4.55) {HEAD};
   \node[text=rwuviolet] at (3,-4.55) {PINK};
 \end{tikzpicture}}
 \end{center}
@@ -219,8 +219,8 @@ way.}
 \nsl{In the mathematics of paper folding this is a basic theorem: the faces
 of a flat-folded crease pattern can always be coloured with two colours so
 that neighbouring faces differ, and each colour corresponds to one side of
-the paper \parencite{demaine2007folding}. On the left half A, C, F, H form
-one colour and B, D, E, G the other; on the right I, K, N, P and J, L, M, O.
+the paper \parencite{demaine2007folding}. On the left half A, D, E, H form
+one colour and B, C, F, G the other; on the right I, K, N, P and J, L, M, O.
 According to the toolbox, this has been checked for all 4\,288 folding
 sequences of one half (every line, both directions, every order).}
 
@@ -236,8 +236,8 @@ every folding: claim, evidence, scope.
 As with the prediction trick in Unit~11, the choice feels free and changes
 nothing about the outcome. Unlike there, the proof lies on the table here:
 students find it themselves when they put the squares back. So do not give
-the solution away; lead with questions (\enquote{What do A and C have in
-common? And F?}). The fruitless search in the \enquote{wrong} pile (B, D, E,
+the solution away; lead with questions (\enquote{What do A and D have in
+common? And E?}). The fruitless search in the \enquote{wrong} pile (B, C, F,
 G or J, L, M, O) makes the result stronger; ask for it explicitly before the
 reveal. Mathematics students often see the link to the domino argument: a
 chessboard with two opposite corners removed cannot be covered with
@@ -255,14 +255,14 @@ wrote in trial runs.}
 \begin{description}
 \item[{\rot\bf Three explanations (constructed)}]~\\[-\lblskip]
 \bi
-  \ite \textbf{A}: \enquote{The paper is somehow built so that FACH always
+  \ite \textbf{A}: \enquote{The paper is somehow built so that HEAD always
     comes out at the end, whatever you do. Totally crazy.}
   \ite \textbf{B}: \enquote{It is mathematically proven that folding can
     never give anything else.}
   \ite \textbf{C}: \enquote{If a grid is folded into a packet only along its
     lines, neighbouring squares end up facing opposite ways. Therefore all
     squares of one chessboard colour face the same way. In our group the
-    face-up squares spelled FACH in 23 of 24 cases; for one person a square
+    face-up squares spelled HEAD in 23 of 24 cases; for one person a square
     had been turned over while cutting.}
 \ei
 \os{\newpage}
@@ -364,7 +364,7 @@ recommendation first.}
 \bi
   \ite \enquote{Each person folded one half freely down to the size of one
     square.} $\to$ Methods
-  \ite \enquote{23 of 24 face-up piles spelled FACH.} $\to$ Results
+  \ite \enquote{23 of 24 face-up piles spelled HEAD.} $\to$ Results
   \ite \enquote{This suggests that the folding only chooses the colour.}
     $\to$ Discussion
   \ite \enquote{Whether learners understand invariants this way is open.}
@@ -393,7 +393,7 @@ folding.}
   b/.style={draw=rwuviolet,thick,fill=rwuviolet!8,rounded corners=2pt,
     minimum height=14mm,align=center,text width=40mm},
   c/.style={b,draw=rwucyan,fill=rwucyan40!40}]
-  \node[b] (d) at (0,0) {\textbf{Data}\\23 of 24: FACH};
+  \node[b] (d) at (0,0) {\textbf{Data}\\23 of 24: HEAD};
   \node[c] (q) at (5.5,0) {\textbf{Qualifier}\\only along the lines};
   \node[b] (t) at (11,0) {\textbf{Claim}\\folding only picks the colour};
   \node[b] (w) at (2.75,-3) {\textbf{Warrant}\\neighbours face opposite ways};
@@ -509,7 +509,7 @@ observed a transient gravitational-wave signal.}
 \ding{172}~If a 2$\times$4 paper grid is folded arbitrarily, but only along
 its lines, into a packet the size of one square and cut along all edges, it
 always falls into the same two piles of four. \ding{173}~In 24~runs with
-different folding sequences, the face-up pile showed the letters A, C, F, H
+different folding sequences, the face-up pile showed the letters A, D, E, H
 23~times; once a square had been flipped while cutting. \ding{174}~The
 finding follows from the two-colourability of flat-folded crease patterns
 (Demaine \& O'Rourke, 2007). \ding{175}~It does not hold for diagonal folds.
@@ -744,7 +744,7 @@ a trusted third party is still required to prevent double-spending.}
 \item[{\rot\bf The folding as a white paper (constructed)}]~\\[-\lblskip]
 \begin{quote}\nsl{\small}\os{\small}
 \textbf{Executive summary.} \ding{172}~We recommend using the folding
-experiment \enquote{FACH and PINK} in mathematics from year~7 as an
+experiment \enquote{HEAD and PINK} in mathematics from year~7 as an
 introduction to invariants. \ding{173}~Many learners experience proofs as a
 formality that explains nothing. \ding{174}~In the experiment everyone folds
 freely and still gets the same result; the reason is a theorem the class can

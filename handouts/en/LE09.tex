@@ -1,6 +1,7 @@
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 % Englische Fassung von Handout und Uebungsblatt zu Lehreinheit 9
 % (Scientific Writing), Teil A, B und C. Vorlage: handouts/LE09.tex.
+% Faltraster englisch ABDC/FEGH/IJKL/MNOP: ergibt HEAD und PINK.
 % In handouts.tex mit \def\wuzsprache{en}; im englischen Skript
 % (docu_en.tex) am Ende von chapters/en/LE09.tex.
 % Teil A verraet das Kunststueck nicht; Teil C ist das Faltraster.
@@ -9,7 +10,7 @@
 \begin{handout}{Scientific Writing}
 
 \textbf{What today was about.} Everyone folded a sheet freely and cut it
-up, and yet everyone ended up with FACH and PINK. The reason: when you fold
+up, and yet everyone ended up with HEAD and PINK. The reason: when you fold
 along the lines, neighbouring squares always end up facing opposite ways,
 so all squares of one chessboard colour face the same way. The folding only
 chooses which colour ends up on top. Scientific formats are different
@@ -298,7 +299,7 @@ backwards, until a packet the size of one square is left.\par}
 \vfill
 \begin{center}
 \begin{tikzpicture}[x=4.1cm,y=4.1cm]
-  \foreach \c/\col in {0/{A,B,C,D},1/{E,F,G,H},2/{I,J,K,L},3/{M,N,O,P}}{
+  \foreach \c/\col in {0/{A,B,D,C},1/{F,E,G,H},2/{I,J,K,L},3/{M,N,O,P}}{
     \foreach \b [count=\r from 0] in \col {
       \node[font=\sffamily\bfseries\fontsize{80}{80}\selectfont] at (\c+0.5,-\r-0.5) {\b};
     }}
