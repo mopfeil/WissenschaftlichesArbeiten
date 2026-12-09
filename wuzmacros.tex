@@ -11,14 +11,22 @@
 %   \nsl{...} / \os{...}         nur Skript / nur Folien (wie Embedded Computing)
 %************************************************************************
 
+% ---- Beschriftungen (englische Fassung: vorher per \def setzen) ---------
+\providecommand{\wuzstaunname}{Staunmoment}
+\providecommand{\wuzmerkname}{Merke}
+\providecommand{\wuzvorbereitungname}{Vorbereitung vor der Stunde}
+\providecommand{\wuzablaufname}{Ablauf der Doppelstunde (90 Min.)}
+\providecommand{\wuzhinweisname}{Hinweis für Lehrende}
+\providecommand{\wuzbuchname}{WuZ-Buch}
+
 % ---- Staunmoment: die Staun-Intervention der Lehreinheit -------------
 \newtcolorbox{staunbox}[1]{enhanced,breakable,
   colback=rwuviolet!6,colframe=rwuviolet,boxrule=0.6pt,arc=2pt,
   fonttitle=\bfseries,coltitle=white,colbacktitle=rwuviolet,
-  title={$\bigstar$\enspace Staunmoment: #1}}
+  title={$\bigstar$\enspace \wuzstaunname: #1}}
 
 % ---- Merksatz ---------------------------------------------------------
-\newtcolorbox{merkbox}[1][Merke]{enhanced,breakable,
+\newtcolorbox{merkbox}[1][\wuzmerkname]{enhanced,breakable,
   colback=rwucyan40!25,colframe=rwucyan,boxrule=0.6pt,arc=2pt,
   fonttitle=\bfseries,coltitle=black,colbacktitle=rwucyan40,
   title={#1}}
@@ -33,12 +41,12 @@
     colback=black!3,colframe=rwugray,boxrule=0.5pt,arc=2pt,
     borderline west={3pt}{0pt}{rwucyan},
     fonttitle=\bfseries,coltitle=white,colbacktitle=rwugray,
-    title={Vorbereitung vor der Stunde\ifx&#1&\else: #1\fi}}
-  \newtcolorbox{ablauf}[1][Ablauf der Doppelstunde (90 Min.)]{enhanced,breakable,
+    title={\wuzvorbereitungname\ifx&#1&\else: #1\fi}}
+  \newtcolorbox{ablauf}[1][\wuzablaufname]{enhanced,breakable,
     colback=rwucyan40!12,colframe=rwucyandark,boxrule=0.5pt,arc=2pt,
     fonttitle=\bfseries,coltitle=white,colbacktitle=rwucyandark,
     title={#1}}
-  \newtcolorbox{lehrhinweis}[1][Hinweis für Lehrende]{enhanced,breakable,
+  \newtcolorbox{lehrhinweis}[1][\wuzhinweisname]{enhanced,breakable,
     colback=rwuviolet!3,colframe=rwuvioletlight,boxrule=0.5pt,arc=2pt,
     fonttitle=\bfseries\small,coltitle=black,colbacktitle=rwuvioletlight!40,
     title={#1}}
@@ -109,4 +117,4 @@
 
 % ---- Kleinkram -------------------------------------------------------------
 \newcommand{\LE}[1]{LE~#1}
-\newcommand{\buch}[1]{\emph{WuZ-Buch}, #1}   % Verweis auf das Begleitbuch
+\newcommand{\buch}[1]{\emph{\wuzbuchname}, #1}   % Verweis auf das Begleitbuch

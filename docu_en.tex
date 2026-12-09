@@ -1,0 +1,74 @@
+\documentclass[a4paper,11pt,twoside,openany]{book}
+\newif\ifslides \newif\ifhandouts
+\PassOptionsToPackage{main=english}{babel}
+\input{wuz_en_labels}
+\input{preamble}
+\usepackage[colorlinks=true,pdfpagemode=UseNone]{hyperref}
+\hypersetup{linkcolor=rwuviolet,citecolor=rwucyandark,urlcolor=rwucyandark,
+  pdftitle={Academic Research Methods (WuZ) -- Lecture Notes},pdfauthor={Markus Pfeil}}
+
+% RWU-Look: violette Ueberschriften, graue Kopfzeile und Seitenzahl
+\usepackage{titlesec}
+\titleformat{\chapter}[hang]{\sffamily\Huge\bfseries\color{rwuviolet}}{\thechapter}{0.6em}{}
+\titlespacing*{\chapter}{0pt}{0pt}{18pt}
+\titleformat*{\section}{\sffamily\Large\bfseries\color{rwuviolet}}
+\titleformat*{\subsection}{\sffamily\large\bfseries\color{rwucyandark}}
+\titleformat*{\subsubsection}{\sffamily\normalsize\bfseries\color{rwucyandark}}
+\usepackage{fancyhdr}
+\fancypagestyle{rwu}{%
+  \fancyhf{}%
+  \fancyhead[LE,RO]{\color{rwugray}\small\nouppercase{\leftmark}}%
+  \fancyfoot[LE,RO]{\color{rwugray}\small\thepage}%
+  \renewcommand{\headrulewidth}{0pt}}
+\fancypagestyle{plain}{%
+  \fancyhf{}%
+  \fancyfoot[LE,RO]{\color{rwugray}\small\thepage}%
+  \renewcommand{\headrulewidth}{0pt}}
+\renewcommand{\chaptermark}[1]{\markboth{\thechapter\ \ #1}{}}
+\textwidth 170mm
+\textheight 250mm
+\topmargin -20mm
+\headheight 15pt
+\evensidemargin -5mm
+\oddsidemargin -5mm
+\parindent 0mm
+\parskip 0.6ex
+\counterwithin{figure}{chapter}
+
+\input ./mathmacros
+\input macros
+\input wuzmacros
+\pagestyle{rwu}
+
+\begin{document}
+\begin{titlepage}
+\sffamily
+\rwulogo[height=1.6cm]
+\vspace*{2cm}
+
+{\color{rwuviolet}\rule{\textwidth}{0.7mm}}
+
+\vspace*{8mm}
+{\fontsize{30}{36}\selectfont\bfseries\color{rwuviolet} Academic Research Methods}
+
+\vspace*{3mm}
+{\Large\color{rwucyandark} Science and Magic -- Lecture Notes (English units)}
+
+\vspace*{10mm}
+{\large Prof.\ Dr.\ Markus Pfeil}
+
+\vspace*{3mm}
+{\large Winter semester 2026/27}
+
+\vfill
+{\small\color{rwugray} Unit numbers follow the German lecture notes; the
+English edition so far contains Unit~9 (Scientific Writing).}
+\end{titlepage}
+
+\setcounter{tocdepth}{1}
+\tableofcontents
+
+\input{text_en.tex}
+
+\printbibliography[heading=bibintoc,title={References}]
+\end{document}

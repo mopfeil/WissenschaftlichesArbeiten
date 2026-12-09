@@ -9,7 +9,7 @@ else
 LATEXMK = latexmk -lualatex -interaction=nonstopmode -halt-on-error
 endif
 
-.PHONY: all script slides handouts einzeln english kapitel publish druck clean
+.PHONY: all script slides handouts einzeln english script_en slides_en kapitel publish druck clean
 
 all: script slides handouts
 
@@ -64,13 +64,13 @@ pdf/WuZ_WissArbeiten_Uebungsblaetter_B.pdf: handouts/*.tex $(HDEPS)
 pdf/WuZ_WissArbeiten_Zusammenfassungen.pdf: handouts/*.tex $(HDEPS)
 	$(call teil,Zusammenfassungen,,handout,$@)
 
-# Englische Uebungsblaetter (Worksheets) aus handouts/en/, bisher LE 1-8
-LES_EN  = 01 02 03 04 05 06 07 08
+# Englische Uebungsblaetter (Worksheets) aus handouts/en/, bisher LE 1-9
+LES_EN  = 01 02 03 04 05 06 07 08 09
 UEB_EN  = $(patsubst %,pdf/Worksheets_EN/LE%_Worksheet_A.pdf,$(LES_EN)) \
           $(patsubst %,pdf/Worksheets_EN/LE%_Worksheet_B.pdf,$(LES_EN)) \
           pdf/Worksheets_EN/LE04_Worksheet_C.pdf pdf/Worksheets_EN/LE06_Worksheet_C.pdf \
-          pdf/Worksheets_EN/LE08_Worksheet_C.pdf \
-          pdf/Worksheets_EN/LE06_Handout.pdf
+          pdf/Worksheets_EN/LE08_Worksheet_C.pdf pdf/Worksheets_EN/LE09_Worksheet_C.pdf \
+          pdf/Worksheets_EN/LE06_Handout.pdf pdf/Worksheets_EN/LE09_Handout.pdf
 
 english: $(UEB_EN)
 
@@ -86,9 +86,17 @@ PPTXPY ?= $(HOME)/.local/share/lecture-tools/venv/bin/python
 pdf/Worksheets_EN/LE%_Worksheet_C.pdf: handouts/en/LE%.tex $(HDEPS)
 	$(call teil,LE$*_Worksheet_C,$(patsubst 0%,%,$*),uebungc,$@,\def\wuzsprache{en})
 
-# englische Handouts (bisher nur LE 6)
+# englische Handouts (bisher LE 6 und LE 9)
 pdf/Worksheets_EN/LE%_Handout.pdf: handouts/en/LE%.tex $(HDEPS)
 	$(call teil,LE$*_Handout,$(patsubst 0%,%,$*),handout,$@,\def\wuzsprache{en})
+
+# Englisches Skript und englische Folien (bisher nur LE 9), aus
+# docu_en.tex / slides_en.tex mit den Kapiteln in text_en.tex
+script_en:
+	$(LATEXMK) docu_en.tex
+
+slides_en:
+	$(LATEXMK) slides_en.tex
 
 # Skript und Folien kapitelweise (LE00-LE13, Anhang, Literatur) zum Hochladen,
 # geschnitten aus docu.pdf und slides.pdf anhand der Seitenzahlen in der .toc
@@ -98,8 +106,11 @@ kapitel: script slides
 	python3 tools/kapitel_pdfs.py slides pdf/Folien_Kapitel Folien
 
 # Kopiert die PDFs nach pdf/ (versionierte Fassungen, verlinkt in README.md)
-publish: all einzeln english kapitel
+publish: all einzeln english kapitel script_en slides_en
 	cp docu.pdf pdf/WuZ_WissArbeiten_Skript.pdf
+	cp docu_en.pdf pdf/WuZ_AcademicResearch_Script_EN.pdf
+	cp slides_en.pdf pdf/WuZ_AcademicResearch_Slides_EN.pdf
+	$(PPTXPY) tools/pdf2pptx.py slides_en.pdf pdf/WuZ_AcademicResearch_Slides_EN.pptx
 	cp slides.pdf pdf/WuZ_WissArbeiten_Folien.pdf
 	$(PPTXPY) tools/pdf2pptx.py slides.pdf pdf/WuZ_WissArbeiten_Folien.pptx
 	$(PPTXPY) tools/pptx_live_einfuegen.py pdf/WuZ_WissArbeiten_Folien.pptx \
@@ -114,5 +125,5 @@ druck: handouts/LE08.tex handouts/en/LE08.tex $(HDEPS)
 	$(call teil,LE08_Worksheet_A_Druck,8,uebunga,druck/LE08_Worksheet_A_with_texts.pdf,\def\wuzsprache{en}\def\wuzdruck{})
 
 clean:
-	latexmk -c docu.tex slides.tex handouts.tex
+	latexmk -c docu.tex slides.tex handouts.tex docu_en.tex slides_en.tex
 	rm -rf build
